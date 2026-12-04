@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Akito Nose — Ancestry Deep Narrative</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --parchment:#f5efe4;--parchment-dark:#ede3d0;--ink:#1c1610;--ink-mid:#4a3f30;
+  --ink-light:#8a7a65;--accent:#7a3a1a;--accent-light:#c4845a;--gold:#b89a5a;
+  --gold-light:#e8d5a0;--steppe:#6b8a6b;--sea:#3a6b8a;--stone:#8a8a7a;
+  --cinnabar:#8a2a1a;--era-line:#c8b89a;--east:#2a6b5a;
+}
+body{background:var(--parchment);color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.9}
+
+.lang-bar{position:fixed;top:1rem;right:1.2rem;z-index:200;display:flex;gap:.4rem}
+.lang-btn{font-family:'Inter',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-decoration:none;padding:.3rem .7rem;border-radius:3px;background:rgba(28,22,16,.85);color:var(--ink-light);border:1px solid #3a3020;backdrop-filter:blur(4px);transition:color .15s,border-color .15s}
+.lang-btn:hover{color:var(--gold-light);border-color:var(--gold)}
+.lang-btn--active{color:var(--gold);border-color:var(--gold);pointer-events:none}
+
+.cover{background:var(--ink);color:var(--parchment);padding:6rem 4rem 5rem;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,.015) 40px,rgba(255,255,255,.015) 41px);pointer-events:none}
+.cover-eyebrow{font-family:'Inter',sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.cover h1{font-size:3.5rem;font-weight:400;letter-spacing:-.02em;color:var(--parchment);line-height:1.1;margin-bottom:.5rem}
+.cover-sub{font-size:1.3rem;font-style:italic;color:var(--gold-light);margin-bottom:.8rem}
+.cover-sub2{font-family:'Inter',sans-serif;font-size:.78rem;color:#a09070;letter-spacing:.08em;margin-bottom:3.5rem}
+.cover-meta{font-family:'Inter',sans-serif;font-size:.78rem;color:var(--ink-light);border-top:1px solid #3a3020;padding-top:1.5rem;display:flex;gap:2.5rem;flex-wrap:wrap}
+.cover-stat{display:flex;flex-direction:column}
+.cover-stat-val{font-size:1.8rem;font-weight:600;color:var(--gold-light);font-family:'EB Garamond',serif}
+.cover-stat-label{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-light)}
+
+.nav-sidebar{position:fixed;left:0;top:0;bottom:0;width:200px;background:var(--ink);padding:2rem 1rem;overflow-y:auto;z-index:100}
+.nav-sidebar h4{font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:1px solid #3a3020}
+.nav-link{display:block;font-family:'Inter',sans-serif;font-size:.73rem;color:var(--ink-light);text-decoration:none;padding:.3rem .4rem;border-radius:3px;margin-bottom:.1rem;line-height:1.4;transition:color .15s,background .15s}
+.nav-link:hover{color:var(--gold-light);background:rgba(255,255,255,.05)}
+.nav-divider{border:none;border-top:1px solid #2a2218;margin:.8rem 0}
+.main-content{margin-left:200px}
+
+.era-block{display:flex;gap:0;padding:3.5rem 4rem 3.5rem 0;border-bottom:1px solid var(--parchment-dark);max-width:1100px;margin:0 auto}
+.era-marker{width:120px;flex-shrink:0;position:relative;padding-top:.35rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.era-marker::before{content:'';position:absolute;left:50%;top:0;bottom:-3.5rem;width:1px;background:var(--era-line);transform:translateX(-50%);z-index:0}
+.era-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--parchment);box-shadow:0 0 0 3px var(--gold);align-self: center;z-index:1;flex-shrink:0}
+.era-dot--mid{background:var(--steppe);box-shadow:0 0 0 3px var(--steppe)}
+.era-dot--ancient{background:var(--stone);box-shadow:0 0 0 3px var(--stone)}
+.era-dot--special{background:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.era-label{font-family:'Inter',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-light);text-align:center;line-height:1.4;background-color: var(--parchment);z-index:1}
+.era-content{flex:1;padding-left:2.5rem}
+.era-content h2{font-size:1.7rem;font-weight:600;color:var(--ink);margin-bottom:1.2rem;letter-spacing:-.01em;line-height:1.2}
+.era-content p{margin-bottom:1.1rem;color:var(--ink-mid);font-size:1rem;line-height:1.85}
+.sub-heading{font-size:1.15rem;font-weight:600;color:var(--ink);margin:2rem 0 .8rem;padding-bottom:.3rem;border-bottom:1px solid var(--parchment-dark)}
+.descent-note{font-style:italic;color:var(--ink-light)!important;font-size:.95rem!important;margin-bottom:1.6rem!important;padding-bottom:1rem;border-bottom:1px dashed var(--era-line)}
+
+.insight-box{background:var(--parchment-dark);border-left:4px solid var(--gold);padding:1.1rem 1.4rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+.insight-box--final{background:var(--ink);color:var(--parchment);border-color:var(--gold)}
+.insight-label{font-family:'Inter',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.5rem}
+.plain-box{background:rgba(58,107,138,.07);border-left:4px solid var(--sea);padding:1.1rem 1.4rem;margin:1.6rem 0;border-radius:0 6px 6px 0;color:var(--ink-mid)}
+.plain-box strong{color:var(--ink);font-weight:600}
+.plain-box em{font-style:italic;color:var(--ink)}
+.plain-box mark{background:var(--gold-light);color:var(--ink);padding:.05em .25em;border-radius:3px;font-style:normal}
+.plain-label{font-family:'Inter',sans-serif;font-style:normal;font-size:.63rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);display:block;margin-bottom:.45rem}
+.insight-label--white{color:var(--gold-light)}
+.equation{font-family:'Inter',sans-serif;font-size:.88rem;line-height:2.1;color:var(--gold-light)}
+.equation strong{color:#fff;font-size:1rem}
+
+.dist-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:1.2rem 0}
+.dist-table th{font-family:'Inter',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);padding:.4rem .5rem;border-bottom:2px solid var(--parchment-dark);text-align:left}
+.dist-table td{padding:.32rem .5rem;border-bottom:1px solid var(--parchment-dark);vertical-align:middle}
+.dist-table tr:first-child td{font-weight:600;color:var(--ink)}
+.dist-bar-bg{width:160px;height:6px;background:var(--parchment-dark);border-radius:3px;display:inline-block;vertical-align:middle;margin-right:.5rem}
+.dist-bar-fill{height:100%;border-radius:3px;background:var(--gold);display:block}
+.dist-bar-fill--steppe{background:var(--steppe)}
+.dist-bar-fill--stone{background:var(--stone)}
+.dist-val{font-family:'Inter',monospace;font-size:.78rem;color:var(--ink-light)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:1.5rem 0}
+.table-heading{font-family:'Inter',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.6rem}
+.data-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.data-table td{padding:.3rem .4rem;border-bottom:1px solid var(--parchment-dark);vertical-align:middle}
+.pct-cell{width:70%}
+.pct-bar{display:inline-block;height:6px;background:var(--gold);border-radius:3px;vertical-align:middle;margin-right:.4rem;opacity:.75}
+.pct-val{font-family:'Inter',sans-serif;font-size:.8rem;color:var(--ink-light)}
+
+.snp-table-wrap{margin:1.5rem 0;overflow-x:auto}
+.snp-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.snp-table th{font-family:'Inter',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);padding:.4rem .5rem;border-bottom:2px solid var(--parchment-dark);text-align:left}
+.snp-table td{padding:.35rem .5rem;border-bottom:1px solid var(--parchment-dark);vertical-align:top}
+.snp-rsid{font-family:'Inter',monospace;font-size:.78rem;color:var(--accent)}
+.snp-gene{font-family:'Inter',sans-serif;font-weight:600;font-size:.82rem}
+.snp-geno{font-family:'Inter',monospace;font-weight:700;font-size:.9rem}
+.snp-found{color:var(--steppe)}
+.snp-missing{color:var(--ink-light);font-weight:400;font-size:.78rem}
+.snp-desc{font-size:.82rem;color:var(--ink-light)}
+
+.disclaimer{font-family:'Inter',sans-serif;font-size:.78rem;color:var(--ink-light);background:var(--parchment-dark);padding:1rem 1.4rem;margin:0;line-height:1.6;border-top:1px solid var(--era-line)}
+
+/* ═══ GENETIC STRATIGRAPHY — CHRONOLOGICAL FIELD ═══ */
+.genetic-stratigraphy{margin:3.5rem 0 0;padding:1.5rem 0 0;background:transparent;border:none;border-radius:0}
+.strat-intro{max-width:720px;margin:0 auto 3rem;text-align:center}
+.strat-kicker{display:block;font-family:'Inter',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.strat-intro h2{font-size:clamp(1.3rem,2.6vw,1.7rem);margin-bottom:.5rem}
+.strat-intro p{color:var(--ink-light);font-size:.95rem;line-height:1.6}
+.band-label{min-width:0}
+.band-label strong{display:block;font-size:.84rem;line-height:1.2;font-weight:600}
+.band-label span{display:block;margin-top:.12rem;font-size:.66rem;line-height:1.25;color:var(--ink-light)}
+.band-distance{flex-shrink:0;font-family:'Inter',sans-serif;font-size:.63rem;color:var(--ink-light);white-space:nowrap}
+.band-slavic{border-left-color:var(--cinnabar)}.band-thracian{border-left-color:var(--accent)}.band-modern{border-left-color:var(--gold)}
+.band-steppe{border-left-color:var(--steppe)}
+.band-farmer{border-left-color:var(--sea)}
+.band-whg{border-left-color:var(--stone)}
+.band-ehg{border-left-color:#5a7a5a}.band-chg{border-left-color:#7a6a4a}
+.band-deep{min-height:70px;background:rgba(28,22,16,.035);border:none;border-left:4px solid var(--ink);box-shadow:none}
+.deep-note{max-width:430px;margin-left:auto;font-size:.66rem;line-height:1.4;color:var(--ink-light);font-style:italic}
+@media (max-width:700px){
+.genetic-stratigraphy{padding:2rem 0 2.5rem}
+.band-label strong{font-size:.75rem}.band-label span{font-size:.60rem}.band-distance{font-size:.56rem}.deep-note{display:none}}
+ 
+.strata-zone{position:absolute;left:0;width:100%}
+.strata-zone--modern{background:var(--gold)}
+.strata-zone--slavic{background:var(--cinnabar)}.strata-zone--thracian{background:var(--accent)}
+.strata-zone--steppe{background:var(--steppe)}.strata-zone--farmer{background:var(--sea)}
+.strata-zone--whg{background:var(--stone)}.strata-zone--ehg{background:#5a7a5a}.strata-zone--chg{background:#7a6a4a}
+.strata-zone--deep{background:var(--ink)}
+
+/* ═══════════════════════════════════════════════════════════════
+   GENETIC STRATIGRAPHY — DUAL LINEAGE
+   ═══════════════════════════════════════════════════════════════ */
+.genetic-stratigraphy { margin: 3.5rem 0 0rem; padding: 2.5rem 0 0rem; background: transparent; border: none; --rail-w: 10px; --hg-w: 15px; --axis-w: 120px; }
+
+/* ── INTRO ── */
+.strat-intro { max-width: 720px; margin: 0 auto 2.5rem; text-align: center; }
+.strat-kicker { display: block; font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: .35rem; }
+.strat-intro h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-bottom: .5rem; }
+.strat-intro p { color: var(--ink-light); font-size: .95rem; line-height: 1.6; }
+
+/* ── SHARED MAP CONTAINER ── */
+.dual-heads, .dual-field { --axis-half: 60px; max-width: 1100px; margin: 0 auto; position: relative; }
+
+/* ── COLUMN HEADERS ── */
+.dual-heads { display: grid; grid-template-columns: 1fr calc(var(--axis-half) * 2) 1fr; align-items: end; margin-bottom: 1rem; max-width: 920px; padding: 0 2rem; box-sizing: border-box; }
+.dual-head strong { display: block; font-size: .9rem; letter-spacing: .04em; }
+.dual-head span { display: block; font-size: 1rem; color: var(--ink-light); margin-top: .15rem; }
+.dual-head--paternal { text-align: right; padding-right: 1rem; }
+.dual-head--time { position: relative; top: auto; left: auto; margin-bottom: 1rem; text-align: center; font-family: Inter, sans-serif; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--ink-light); }
+
+/* ── MAIN STRATIGRAPHY FIELD ── */
+.dual-field { position: relative; z-index: 5; width: 100%; height: 1900px; --rail-w: 10px; --hg-w: 15px; --axis-w: 120px; --card-inset: 28px; --line-width: 55%; --connector-w: 24px; }
+.summary-images-container { display: flex; flex-direction: column; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2.35rem 1.5rem; position: absolute; top: 46%; left: -8.25rem; transform: translate(-50%, -50%); width: max-content; z-index: 5; }
+.summary-image { display: flex; flex-direction: column; align-items: center; width: 140px; flex-shrink: 0; }
+.summary-image img { width: 130px; height: 130px; object-fit: contain; object-position: center top; background: #f5f0e6; box-sizing: border-box; display: block; }
+.summary-image-text { margin-top: 0.55rem; color: var(--ink, #3c3226); font-weight: 600; text-align: center; font-size: 0.78rem; line-height: 1.25; letter-spacing: 0.02em; z-index: 5;background-color: var(--parchment); }
+.summary-image--portrait { width: 180px; margin: 1rem 0 0 0; }
+.summary-image--portrait img { width: 160px; height: 150px; object-fit: contain; object-position: center top; background: #f5f0e6; box-sizing: border-box; display: block; z-index: 5; }
+.summary-image--portrait .summary-image-text { margin-top: 0.55rem; }
+
+/* ── TIMELINE MARKERS ── */
+.dual-marker { position: absolute; inset: 0; z-index: auto; pointer-events: none; }
+.marker-left { position: absolute; right: calc(var(--rail-w) + var(--hg-w)); width: calc(var(--rail-w) + var(--line-width) + 50px); border-top: 1px dotted var(--era-line); z-index: 0; }
+.marker-bc { position: absolute; right: calc(var(--rail-w) + var(--hg-w) + -45px); width: 50px; border-top: 1px dotted var(--era-line); z-index: 0; }
+.dual-marker > span { position: absolute; left: auto; right: calc(var(--rail-w) + var(--hg-w) - 80px); width: var(--axis-w); transform: translateY(-50%); text-align: center; font-family: 'Inter', sans-serif; font-size: .65rem; font-weight: 600; letter-spacing: .05em; color: var(--ink-light); white-space: nowrap; z-index: 2; background: rgba(245, 239, 228, .95); padding: 0 .35rem; box-sizing: border-box; }
+
+/* ── LINEAGE COLUMNS ── */
+.dual-col { position: absolute; top: 0; bottom: 0; width: calc(50% - var(--axis-half)); z-index: 1; }
+.dual-col--p { right: 0; width: calc(50% - var(--axis-half)); }
+
+/* ── STRATIGRAPHIC RAILS ── */
+.dual-rail { position: absolute; top: 0; bottom: 0; width: var(--rail-w); min-height: 100%; z-index: 10; border-radius: 3px; overflow: hidden; background: transparent; display: block; }
+.dual-col--p .dual-rail { right: 0; background: transparent; }
+
+/* ── STRATIGRAPHIC BANDS ── */
+.strata-zone { position: absolute; left: 0; width: 100%; min-height: 1px; box-shadow: inset 0 1px 0 rgba(245, 239, 228, .75); }
+.strata-zone--modern { background: var(--gold); }
+.strata-zone--slavic { background: var(--cinnabar); }
+.strata-zone--byzantine { background: #6b3a5c; }
+.strata-zone--thracian { background: var(--accent); }
+.strata-zone--steppe { background: #7a5a8a; }
+.strata-zone--farmer { background: var(--sea); }
+.strata-zone--kofun { background: #d08a5b; }
+.strata-zone--yayoi { background: var(--cinnabar); }
+.strata-zone--jomon { background: var(--east); }
+.strata-zone--hg { background-color: #b9c0c7; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.45) 0px, rgba(255,255,255,.45) 2px, transparent 2px, transparent 8px); }
+.strata-zone--whg { background: #8fa3ac; }
+.strata-zone--ehg { background: #4a7a52; }
+.strata-zone--chg { background: #7a6a4a; }
+.strata-zone--deep { background: var(--ink); }
+.strata-zone--deep2 { background-color: #4a3d31; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.45) 0px, rgba(255,255,255,.45) 2px, transparent 2px, transparent 8px); }
+.strata-zone--grey { background: grey; }
+.strata-tick { position: absolute; left: -4px; width: calc(var(--rail-w) + 8px); height: 2px; background: var(--ink-light); opacity: .9; z-index: 2; }
+.strat-map-wrap { position: relative; width: 100%; max-width: 920px; margin: 0 auto; padding: 0 2rem; box-sizing: border-box; }
+.annotation-lane { position: absolute; left: 2rem; top: 0; bottom: 0; width: 50px; z-index: 5; pointer-events: none; }
+
+/* ── HUNTER-GATHERER SUB-LANES ── */
+.dual-hg-block { position: absolute; top: 0; bottom: 0; z-index: 2; }
+.dual-col--p .dual-hg-block { right: var(--rail-w); }
+.dual-col--m .dual-hg-block { left: var(--rail-w); }
+.dual-hg-lane { position: absolute; top: 0; bottom: 0; width: 5px; border-radius: 2px; overflow: hidden; }
+.dual-hg-lane--0 { left: 0; }
+.dual-hg-lane--1 { left: 5px; }
+.dual-hg-lane--2 { left: 10px; }
+.dual-hg-lane--3 { left: -5px; }
+
+/* ── ANCESTRY CARDS ── */
+.dual-card { --bc: var(--ink-mid); --bw: 3px; --bs: solid; position: absolute; transform: translateY(-50%); width: calc(100% - var(--rail-w) - var(--hg-w) - 60px); min-height: 40px; padding: .45rem .7rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; background: rgba(245, 239, 228, .82); border: none; border-radius: 2px; z-index: 2; }
+.dual-col--p .dual-card { right: calc(var(--rail-w) + var(--hg-w) + var(--card-inset)); width: calc(100% - var(--rail-w) - var(--hg-w) - var(--card-inset) - 8px); border-right: var(--bw) var(--bs) var(--bc); }
+
+/* ── CARD CONTENT ── */
+.band-label { min-width: 0; }
+.band-label strong { display: block; font-size: 1rem; line-height: 1.2; font-weight: 600; }
+.band-label span { display: block; margin-top: .12rem; font-size: .8rem; line-height: 1.25; color: var(--ink-light); }
+.band-distance { flex-shrink: 0; font-family: 'Inter', sans-serif; font-size: .63rem; color: var(--ink-light); white-space: nowrap; }
+.deep-note { flex-basis: 100%; font-size: .66rem; line-height: 1.4; color: var(--ink-light); font-style: italic; }
+
+/* ── CARD TYPES ── */
+.band-slavic { --bc: var(--cinnabar); }
+.band-byzantine { --bc: #6b3a5c; }
+.band-thracian { --bc: var(--accent); }
+.band-modern { --bc: var(--gold); }
+.band-steppe { --bc: #7a5a8a; }
+.band-farmer { --bc: var(--sea); }
+.band-kofun { --bc: var(--accent-light); }
+.band-yayoi { --bc: var(--cinnabar); }
+.band-whg { --bc: #8fa3ac; }
+.band-jomon { --bc: var(--east); }
+.band-ehg { --bc: #4a7a52; }
+.band-chg { --bc: #7a6a4a; }
+.band-deep { --bc: var(--ink); --bw: 4px; background: rgba(28, 22, 16, .2); }
+.band-deep::before { content: ""; position: absolute; inset: 0; background: rgba(245, 239, 228, .82); z-index: -1; }
+.band-deep2 { --bc: #4a3d31; --bw: 4px; background: rgba(28, 22, 16, .2); }
+.band-deep2::before { content: ""; position: absolute; inset: 0; background: rgba(245, 239, 228, .82); z-index: -1; }
+
+/* ── SHARED / BOTH-LINEAGES BAND ── */
+.dual-shared { position: absolute; left: 0; right: 0; width: 85%; transform: translateY(-50%); z-index: 1; display: grid; grid-template-columns: 1fr calc(var(--axis-half) * 2 + 30px) 1fr; align-items: center; min-height: 70px; padding: .45rem .7rem; border-left: none; border-right: 4px solid var(--ink); border-radius: 2px; }
+.dual-field .band-deep { border-left: none; border-right: 4px solid var(--ink); }
+.dual-shared .deep-note { flex-basis: auto; }
+  
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE OPTIMIZATION
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 700px) {
+  html, body { overflow-x: hidden; }
+  .main-content, .cover { width: 100%; margin-left: 0; box-sizing: border-box; }
+  .main-content { padding: 0; }
+  h1 { font-size: clamp(2rem, 9vw, 3rem); line-height: 1.05; }
+  h2 { font-size: 1.35rem; line-height: 1.2; }
+  h3 { font-size: 1.05rem; line-height: 1.25; }
+  p { font-size: 0.92rem; line-height: 1.65; }
+  .cover { padding: 4rem 1.2rem 3rem; text-align: center; }
+  .era-block { padding: 2rem 1.2rem; flex-direction: column; }
+  .era-marker { width: 100%; flex-direction: column; align-items: center; margin-bottom: 1.25rem; gap: 0.6rem; }
+  .era-marker::before { display: none; }
+  .era-content { padding-left: 0; }
+  .summary-image--portrait { width: 130px; margin: 0.4rem auto 0; }
+  .summary-image--portrait img { width: 120px; height: 160px; }
+  .summary-images-container { display: none !important; } /* omit circular images on mobile */
+  .genetic-stratigraphy { padding: 2rem 0.75rem 2.5rem; }
+  .strat-intro { padding: 0 0.5rem; margin-bottom: 1.5rem; }
+  .strat-intro h2 { font-size: 1.3rem; }
+  .strat-intro p { font-size: 0.82rem; line-height: 1.5; }
+  .dual-rail, .dual-hg-block, .annotation-lane { display: none !important; }
+  .dual-field { height: auto !important; position: static; }
+  .dual-card { position: static !important; right: auto !important; left: auto !important; top: auto !important; width: 100% !important; margin: 0 0 1rem 0; padding: 0.7rem 0.85rem; border-left: 3px solid var(--era-line); background: rgba(245,239,228,0.6); border-radius: 0 4px 4px 0; }
+  .dual-shared-gap, .dual-shared .deep-note, .deep-note { display: none; }
+  .dual-head--time { position: static; top: auto; left: auto; font-size: 0.7rem; margin: 0 0 1.2rem; text-align: center; }
+  .lang-bar { padding: 0.4rem 0.6rem; gap: 0.3rem; }
+  .lang-btn { padding: 0.3rem 0.5rem; font-size: 0.65rem; }
+ .genetic-stratigraphy { overflow: visible; padding: 2rem 0.75rem 2.5rem; }
+
+  /* Kill the fixed height and absolute layout */
+  .dual-field { height: auto !important; min-height: 0 !important; position: relative !important; }
+
+  /* Hide only the pure decorative / absolute pieces */
+  .dual-rail,
+  .dual-hg-block,
+  .annotation-lane,
+  .dual-marker,
+  .marker-left,
+  .marker-bc { display: none !important; }
+
+  /* Force cards into normal document flow */
+  .dual-col { position: static !important; width: 100% !important; height: auto !important; }
+  .dual-card,
+  .dual-shared { 
+    position: static !important; 
+    top: auto !important; 
+    right: auto !important; 
+    left: auto !important; 
+    transform: none !important; 
+    width: 100% !important; 
+    margin: 0 0 1rem 0 !important;
+    display: block !important;
+  }
+
+  .summary-images-container { display: none !important; }
+  .dual-head--time { position: static; text-align: center; margin-bottom: 1rem; }
+}
+  
+@media print{.nav-sidebar,.lang-bar{display:none}.main-content,.cover{margin-left:0}}
+@media(max-width:900px){.nav-sidebar{display:none}.main-content,.cover{margin-left:0}.era-block{padding:2rem 1.5rem;flex-direction:column}.era-marker{width:100%;flex-direction:row;padding-top:0}.era-marker::before{display:none}.era-content{padding-left:0}.two-col{grid-template-columns:1fr}}
+
+/* story panels: no fill; four frame lines in the layer colour that run past the corners */
+body{color:var(--ink)}
+.era-block{--ext:.5rem;--lw:1px}
+.era-content .story-panel{position:relative;background:none;color:var(--ink);padding:1.5rem 1.7rem 1.35rem;margin-top:.55rem}
+.era-content .story-panel::after{content:"";position:absolute;inset:-3px;background:color-mix(in srgb,var(--pc)5%,transparent);z-index:-1;pointer-events:none;}
+.era-content .story-panel::before{content:"";position:absolute;inset:calc(-1 * var(--ext));pointer-events:none;background:
+ linear-gradient(var(--pc),var(--pc)) left 0 top var(--ext)/100% var(--lw) no-repeat,
+ linear-gradient(var(--pc),var(--pc)) left 0 bottom var(--ext)/100% var(--lw) no-repeat,
+ linear-gradient(var(--pc),var(--pc)) left var(--ext) top 0/var(--lw) 100% no-repeat,
+ linear-gradient(var(--pc),var(--pc)) right var(--ext) top 0/var(--lw) 100% no-repeat}
+.era-content .story-panel h2{color:var(--ink);font-size:1.3rem;line-height:1.25;margin-bottom:.9rem}
+.era-content .story-panel p{color:var(--ink);font-size:1rem;line-height:1.85;margin-bottom:1rem}
+.era-content .story-panel a{color:var(--accent);text-underline-offset:3px}
+.era-content .story-panel .sure{font-family:'Inter',sans-serif;font-size:.78rem;color:var(--ink-mid);display:flex;align-items:center;gap:.65rem;margin:.2rem 0 0}
+.meter{display:inline-flex;gap:3px;flex:none}
+.story-panel .meter i{width:.95rem;height:.38rem;background:var(--ink);opacity:.2;border-radius:1px}
+.story-panel .m3 i,.story-panel .m2 i:nth-child(-n+2),.story-panel .m1 i:first-child{opacity:.85}
+.era-block>.era-marker>.era-dot{background:var(--pc);box-shadow:0 0 0 3px var(--pc)}
+.pn-s_summary{--pc:var(--sea)}
+.pn-s_surface{--pc:var(--stone)}
+.pn-s_modern{--pc:var(--gold)}
+.pn-s_medieval{--pc:var(--cinnabar)}
+.pn-s_bronze{--pc:var(--steppe)}
+.pn-s_neolithic{--pc:var(--sea)}
+.pn-s_mesolithic{--pc:var(--ink-light)}
+.pn-s_archaic{--pc:var(--accent)}
+.pn-s_surprises{--pc:var(--accent-light)}
+.pn-s_snps{--pc:var(--gold)}
+.pn-s_synthesis{--pc:var(--ink-mid)}
+.curious-label{display:flex;align-items:center;gap:.8rem;margin:2rem 0 1.3rem;font-family:'EB Garamond',Georgia, serif;font-style:italic;font-size:.82rem;font-weight:600;color:var(--accent)}
+.curious-label::after{content:"";flex:1;border-top:1px dotted var(--ink-light)}
+.disclaimer a{color:var(--accent)}
+@media(max-width:900px){.era-block{--ext:.9rem}.era-content .story-panel{margin-top:0}}
+.band-comparative{--bc:#9a8a6a;--bs:dashed}
+.pn-s_methods{--pc:var(--sea)}
+
+.pn-s_fingerprint{--pc:var(--gold)}
+.pn-s_paternal{--pc:var(--east)}
+.pn-s_historic{--pc:var(--cinnabar)}
+.pn-s_jomon{--pc:var(--ink-light)}
+</style>
+</head>
+<body>
+  <nav class="nav-sidebar">
+    <h4>The Dig</h4>
+    <a href="#s_summary" class="nav-link">Executive Summary</a>
+    <a href="#s_surface" class="nav-link"> 0 — The Surface</a>
+    <a href="#s_fingerprint" class="nav-link"> 1 — Living Populations</a>
+    <a href="#s_paternal" class="nav-link"> 2 — Paternal Line</a>
+    <a href="#s_historic" class="nav-link"> 3 — Farmers and State-builders</a>
+    <a href="#s_jomon" class="nav-link"> 4 — Jomon</a>
+    <a href="#s_archaic" class="nav-link"> 5 — Archaic</a>
+    <hr class="nav-divider">
+    <a href="#s_surprises" class="nav-link">Notable Findings</a>
+    <a href="#s_snps" class="nav-link">Ancestry SNPs</a>
+    <a href="#s_synthesis" class="nav-link">The Full Picture</a>
+    <a href="#s_methods" class="nav-link">Appendix: Methods and Data</a>
+  </nav>
+
+<div class="main-content">
+
+<div class="cover">
+  <p class="cover-eyebrow">Deep Ancestry Report</p>
+  <h1>Akito Nose</h1>
+  <p class="cover-sub">An Archaeological Excavation of One Genome</p>
+  <p class="cover-sub2">East Asia · The Japanese Archipelago · What the Data Can and Cannot Say</p>
+  <div class="cover-meta">
+    <div class="cover-stat">
+      <span class="cover-stat-val">O1b2a1</span>
+      <span class="cover-stat-label">Paternal line (Y-DNA, read from the file)</span>
+    </div>
+    <div class="cover-stat">
+      <span class="cover-stat-val">593,345</span>
+      <span class="cover-stat-label">DNA positions in the raw file</span>
+    </div>
+    <div class="cover-stat">
+      <span class="cover-stat-val">6</span>
+      <span class="cover-stat-label">Layers of time</span>
+    </div>
+    <div class="cover-stat">
+      <span class="cover-stat-val">December 2026</span>
+      <span class="cover-stat-label">Generated</span>
+    </div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <strong>Sources and methods:</strong> This is an independent analysis of Akito’s own MyHeritage raw DNA file (format MHv1.0, low-pass whole-genome sequencing, human reference build 37, forward strand, 593,345 positions including 8,447 on the Y chromosome and none on the mitochondrial genome). Three kinds of result are read directly from that file: the paternal Y-chromosome haplogroup (called with the open-source yhaplo program against the ISOGG 2016 tree) a panel of single-gene genotypes, and a count of matches to published Neanderthal and Denisovan variant catalogues. A Global25-style coordinate simulated from four popular admixture calculators (HarappaWorld and Eurogenes K13, K15, K36) was compared, by straight-line distance, with the Global25 scaled population averages (1,083 modern and 1,916 ancient rows). Because the coordinate is simulated, not projected from the raw file, every distance is approximate, to within a few hundredths. A catalogue check against Vespasiani et al. (2022) supplied the archaic counts. <strong>No mixture model and no ancestry percentage is reported</strong>, and populations absent from the sheets (Yayoi-period samples, Okinawan and Ryukyuan averages) are not compared, with no figures invented to fill the gap. Ancient-DNA and population-history statements are taken from the published literature and are labeled as context, not as measurements on Akito. Genetic similarity is not family-tree descent, and no result here is a literal ancestry percentage. The MyHeritage estimate is the company’s own and was not reproduced. The appendix lists every data set, check and limitation, plus an audit of which conclusions are measured, reference-based or open. Main references: Hammer et al. 2006, Cooke et al. 2021, Poznik 2016, Yoshiura et al. 2006, Kamberov et al. 2013. Generated December 2026.
+</div>
+
+<!-- ══ EXECUTIVE SUMMARY ══ -->
+
+<div class="era-block pn-s_summary" id="s_summary">
+  <div class="era-marker">
+    <span class="era-dot era-dot--special"></span>
+    <span class="era-label">Before the Dig<br>Executive Summary</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>The View From Above</h2>
+<div class="story"><p>Akito’s DNA test came back as a short list: 91.3% Japanese and 8.7% Chinese. This report treats that list as the top of an excavation and asks what lies underneath it. The honest answer comes in three grades, and every finding below carries one of them: things <strong>read directly from his DNA file</strong>, things that only mean something when set against <strong>outside reference data</strong>, and things that are still <strong>open</strong>.</p><p>Three results hold up. His father’s line belongs to a Y-chromosome branch (O1b2a1, with the marker O-CTS713 at its tip) that is common among men in Japan and Korea. Ten single-gene checks all fit East Asian ancestry. And his whole-genome coordinate sits in one tight neighborhood: Korean, Japanese, Gimhae in Gaya-era Korea and Kofun-period Honshu are all within about 0.02–0.03 of him, too close together to rank. What this report does not do is say how much Jomon, Yayoi or Kofun-era ancestry he carries. Distances are not proportions, and no mixture model was run. Deeper still, a catalogue check found 233 Neanderthal and 179 Denisovan matching positions in his file, which are counts and not a percentage.</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>Fairly sure of the neighborhood; the finer layers are not resolved</p></div></div>
+
+<!-- ══ GENETIC STRATIGRAPHY ══ -->
+
+    <section class="genetic-stratigraphy">
+      <div class="strat-intro">
+        <span class="strat-kicker">Chronological Map</span>
+        <h2>Genetic Stratigraphy</h2>
+        <p>The layers of Japanese population history that frame this profile, and what has been measured in each.</p>
+        <p>
+          <strong>Top = today, bottom = deepest past.</strong>
+          The colored column is this report’s narrative order, not exact start and end dates on a calendar.
+          The layers follow the published model of Japanese origins: a Jomon base, a Yayoi continental layer and later East Asian arrivals.
+          Each card states what is actually known for Akito: a distance from his simulated coordinate where the reference sheet has a matching sample, and a plain note where it does not. No card is a percentage of ancestry.
+        </p>
+      </div>
+
+      <div class="strat-map-wrap">
+
+        <div class="dual-field">
+
+          <!-- images -->
+          <div class="summary-images-container" style="row-gap:7rem;">
+            <span class="era-dot era-dot--special"></span>
+            <div class="summary-image">
+              <img src="images/yayoi_female_03.webp" alt="Yayoi" width="130" height="130" loading="lazy">
+              <span class="summary-image-text">YAYOI<br>ANCESTRY</span>
+            </div>
+            <div class="summary-image">
+              <img src="images/henan_female.webp" alt="Yellow River reference" width="130" height="130" loading="lazy">
+              <span class="summary-image-text">YELLOW RIVER<br>REFERENCE</span>
+            </div>
+            <div class="summary-image">
+              <img src="images/jomon_female.webp" alt="Jomon" width="130" height="130" loading="lazy">
+              <span class="summary-image-text">JOMON<br>ANCESTRY</span>
+            </div>
+            <div class="summary-image">
+              <img src="images/neanderthal_female.webp" alt="Neanderthal" width="130" height="130" loading="lazy">
+              <span class="summary-image-text">NEANDERTHAL<br>ANCESTRY</span>
+            </div>
+            <div class="summary-image">
+              <img src="images/denisovan_female.webp" alt="Denisovan" width="130" height="130" loading="lazy">
+              <span class="summary-image-text">DENISOVAN<br>ANCESTRY</span>
+            </div>
+            <span class="era-dot era-dot--special"></span>
+          </div>
+          <!-- images end -->
+
+          <div class="dual-marker">
+            <div class="marker-left" style="top:5.5%;"></div>
+            <span style="top:0%;">TIME<br>↓</span>
+          </div>
+          <div class="dual-marker">
+            <div class="marker-left" style="top:5.5%;"></div>
+            <span style="top:5.5%;">TODAY</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-left" style="top:13%;"></div>
+            <span style="top:13%;">~3rd–7th c. AD</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-left" style="top:19.5%;"></div>
+            <span style="top:19.5%;">~300 BC – 300 AD</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-bc" style="top:27.75%;"></div>
+            <div class="marker-bc" style="top:29.25%;"></div>
+            <span style="top:28.5%;">~</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-left" style="top:51.5%;"></div>
+            <span style="top:51.5%;">~16k ya</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-left" style="top:69.5%;"></div>
+            <span style="top:69.5%;">~50–60k ya</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-left" style="top:82.5%;"></div>
+            <span style="top:82.5%;">~60–70k ya</span>
+          </div>
+
+          <div class="dual-shared band-deep" style="top:69.50%;">
+            <div class="band-label">
+              <strong>Neanderthal Admixture</strong>
+              <span>~50,000–60,000 ya · a population-level average of roughly 1–2% of the genome outside Africa</span>
+              <span class="band-epoch">Admixture window: ~50,000–60,000 ya</span>
+            </div>
+            <div class="dual-shared-gap"></div>
+            <div class="deep-note">
+              Shared by nearly everyone with ancestry from outside Africa. Catalogue check on Akito’s file: 233 matching positions among 1,070 covered (see Layer 5). Counts, not a percentage.</div>
+          </div>
+
+          <div class="dual-shared band-deep2" style="top:82.50%;">
+            <div class="band-label">
+              <strong>Denisovan-related Signal</strong>
+              <span>~60,000–70,000 ya · a small trace reported in East Asian populations</span>
+              <span class="band-epoch">Deep ancestry · catalogue counts only (Layer 5)</span>
+            </div>
+            <div class="dual-shared-gap"></div>
+            <div class="deep-note">
+              Catalogue check on Akito’s file: 179 matching positions among 428 covered, only 17 of them the informative derived kind (see Layer 5).</div>
+          </div>
+
+          <div class="dual-col dual-col--p" style="--hg-w:15px;">
+            <div class="dual-rail">
+              <div class="strata-zone strata-zone--modern" style="top:0.00%;height:13.00%;" title="East Asian modern continuum · formed ~300 BC – today"></div>
+              <div class="strata-zone strata-zone--kofun" style="top:11.00%;height:4.00%;" title="Kofun-period continental newcomers · ~3rd–7th century AD"></div>
+              <div class="strata-zone strata-zone--yayoi" style="top:15.00%;height:8.00%;" title="Yayoi continental layer · ~300 BC – 300 AD"></div>
+              <div class="strata-zone strata-zone--jomon" style="top:23.00%;height:4.75%;" title="Jomon hunter-gatherers · ~16,000–2,300 ya"></div>
+              <div class="strata-zone strata-zone--jomon" style="top:29.25%;height:40.25%;" title="Jomon hunter-gatherers · ~16,000–2,300 ya"></div>
+              <div class="strata-zone strata-zone--deep" style="top:69.50%;height:13.00%;" title="Neanderthal admixture · ~50,000–60,000 ya"></div>
+              <div class="strata-zone strata-zone--deep2" style="top:82.50%;height:18.00%;" title="Denisovan-related signal · deep ancestry, not measured"></div>
+            </div>
+            <div class="strata-tick" style="top:25.50%; left:auto; right:-4px; z-index:11;" title="Paternal line O1b2a1 · literature hypothesis only"></div>
+
+            <div class="dual-card band-modern" style="top:5.50%; right:80%; width:70%;">
+              <div class="band-label">
+                <strong>Modern Anchor · Korean, Japanese tied</strong>
+                <span>Closest living populations, essentially tied · Manchu and Han groups further · G25 = genetic distance, lower = closer</span>
+                <span class="band-epoch">Continuum formed: ~300 BC – today</span>
+              </div>
+              <div class="band-distance">G25: 0.026 Korean / 0.027 Japanese (sim.)</div>
+            </div>
+
+            <div class="dual-card band-kofun" style="top:12.50%; right:100%; width:70%;">
+              <div class="band-label">
+                <strong>Kofun-period Newcomers</strong>
+                <span>Burial-mound era · Kofun Honshu and Gimhae (Gaya-era Korea) lie almost on top of each other</span>
+                <span class="band-epoch">Kofun period: ~3rd–7th century AD</span>
+              </div>
+              <div class="band-distance">G25: 0.019 Gimhae / 0.022 Kofun.SG (sim.)</div>
+            </div>
+
+            <div class="dual-card band-yayoi" style="top:20.00%; right:120%; width:70%;">
+              <div class="band-label">
+                <strong>Yayoi Layer · Rice Farmers</strong>
+                <span>~2,300 years ago · continental wet-rice farming reaching the archipelago</span>
+                <span class="band-epoch">Yayoi period: ~300 BC – 300 AD</span>
+              </div>
+              <div class="band-distance">No Yayoi row in the reference sheet</div>
+            </div>
+
+            <div class="dual-card band-comparative" style="top:26.00%; right:100%; width:70%;">
+              <div class="band-label">
+                <strong>Paternal Line · O1b2a1</strong>
+                <span>Read from Akito’s file · the branch literature has tied to the Yayoi arrival (a hypothesis, one lineage only)</span>
+                <span class="band-epoch">Y branch expansion estimated ~4,000 ya</span>
+              </div>
+              <div class="band-distance">Measured: 239 derived markers, 0 conflicts</div>
+            </div>
+
+            <div class="dual-card band-jomon" style="top:51.50%; right:120%; width:70%;">
+              <div class="band-label">
+                <strong>Jomon Hunter-Gatherers</strong>
+                <span>The archipelago’s earliest settled population · the expected deep substrate of Japanese ancestry</span>
+                <span class="band-epoch">Jomon period: ~16,000–2,300 ya</span>
+              </div>
+              <div class="band-distance">G25: 0.168–0.175 (sim.) · Y-line is not the Jomon type</div>
+            </div>
+
+          </div> <!-- end dual-col -->
+        </div> <!-- end dual-field -->
+      </div> <!-- end strat-map-wrap -->
+    </section>
+
+
+<div class="curious"><p class="curious-label">The Dig</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">What the whole excavation shows</h3>
+
+    <p class="descent-note">Six layers follow, each deeper than the last. First, the whole excavation in one pass, with the grade of evidence behind each.</p>
+
+    <p>At the surface sits the company estimate. Below it, Akito’s file offers three things that can be tested. The paternal line: of 8,447 Y-chromosome positions, 7,179 were read, and they place him on O1b2a1 with 239 branch-defining markers in the derived state and none contradicting. The single-gene positions: none of the ten contradicts East Asian ancestry, and three (EDAR, ABCC11 and OCA2) are variants concentrated in East Asia. And the whole-genome coordinate, compared with the Global25 reference sheets.</p>
+
+    <p>Among living populations, Akito’s blended coordinate lands at 0.026 from Korean, 0.027 from Japanese and 0.036 from Manchu, with the Han groups further out (0.040 and up). Among ancient samples, the nearest are Gimhae in Gaya-era Korea (0.019 and 0.020) and Kofun-period Honshu (0.022). The calculators the coordinate was built from disagree with one another by more than those gaps, so the ranking among the front-runners is not resolved. Further out, the Jomon samples sit at 0.168–0.175, much further than anything above. That is distance, not proportion: no mixture model was run, and the sheets contain no Yayoi-period or Ryukyuan rows.</p>
+
+    <table class="dist-table">
+      <thead><tr><th>Layer</th><th>What it rests on</th><th>Grade</th></tr></thead>
+      <tbody>
+        <tr><td>0 · Surface</td><td>MyHeritage’s own estimate</td><td>Company estimate; not reproduced here</td></tr>
+        <tr><td>1 · Living populations</td><td>Simulated coordinate versus Global25 modern averages</td><td>Reference-based; approximate; front-runners tied</td></tr>
+        <tr><td>2 · Paternal line</td><td>Y markers read from the file, ISOGG 2016 tree</td><td>Read directly; interpretation from literature</td></tr>
+        <tr><td>3 · Farmers and state-builders</td><td>Distances to Kofun, Gimhae, Nagabaka and Yellow River samples; published studies</td><td>Reference-based; Yayoi not in the sheet</td></tr>
+        <tr><td>4 · Jomon</td><td>Distances to Jomon samples; Y-marker check on the file</td><td>Distance and one lineage test; proportion open</td></tr>
+        <tr><td>5 · Archaic</td><td>Catalogue check of his file against Vespasiani et al. 2022</td><td>Counts measured; amount of archaic ancestry not</td></tr>
+        <tr><td>Ancestry SNPs</td><td>Ten single-gene positions from the file</td><td>Read directly</td></tr>
+      </tbody>
+    </table>
+
+    <div class="insight-box">
+      <span class="insight-label">How to Read This Report</span>
+      <strong>Read directly</strong> means the result comes from Akito’s own letters of DNA and a published tree or table. <strong>Reference-based</strong> means it depends on outside population data, which has to be cited and has its own limits. <strong>Open</strong> means the evidence does not settle it, and the report does not force an answer. No number in this report is a percentage of ancestry.
+    </div>
+
+    <p style="margin-top:1.5rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>Takeaway:</strong> The firm findings are his paternal branch, an East Asian single-gene pattern, and a position in the Japanese–Korean neighborhood. Which of those neighbors is closest, and the layer-by-layer proportions, stay open.</span></p>
+</div></div>
+  </div>
+</div>
+
+<!-- ══ LAYER 0 ══ -->
+
+<div class="era-block pn-s_surface" id="s_surface">
+  <div class="era-marker">
+    <span class="era-dot era-dot--ancient"></span>
+    <span class="era-label">Layer 0<br>The Surface</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>The label on the box is the least interesting part</h2>
+<div class="story"><p>The test says: Japanese 91.3%, Chinese 8.7%. That doesn’t mean Akito has a Chinese grandparent. The test compares his DNA with people alive today and reports who he resembles. “Chinese” here means part of his profile looks more like the mainland reference group than the Japanese one, which is common for people from Japan, because Japanese ancestry itself includes continental farmers who arrived over the last 2,300 years.</p><p>Run the same DNA through a different test and the labels change. The DNA doesn’t. So the labels get set aside, and the dig begins.</p><p class="sure"><span class="meter m3"><i></i><i></i><i></i></span>Solid as a description of the label; the label itself is not a finding</p></div></div>
+
+<div class="curious"><p class="curious-label">The Dig</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">What the Labels Are Telling Us, and What They Are Not</h3>
+    <p>Every dig starts at the surface. Here the surface is the ethnicity estimate a standard DNA test hands back, and it is the least reliable part of the whole report. MyHeritage’s estimate for this kit:</p>
+
+    <table class="dist-table">
+      <thead><tr><th>Group</th><th>Estimate</th><th>Panel clusters named</th></tr></thead>
+      <tbody>
+        <tr><td>Japanese</td><td class="dist-val">91.3%</td><td>Japan (Okinawa) · Japan and South Korea #5 · Japan and South Korea #2</td></tr>
+        <tr><td>Chinese</td><td class="dist-val">8.7%</td><td>None listed</td></tr>
+      </tbody>
+    </table>
+
+    <p>MyHeritage also lists two Additional Genetic Groups: a grouping of Vietnam, Indonesia, the Philippines, Cambodia, Thailand and Malaysia, and Vietnam on its own. They sit apart from the main estimate, and the confidence marker that goes with them could not be read from the pasted result. They are the names an algorithm attaches to very small signals. They are not evidence of ancestry from those places, and nothing in this report treats them that way.</p>
+
+    <p><strong>“Japanese (Japan, Okinawa)”</strong> is the name of the company’s reference cluster that Akito’s DNA matches best. It describes the panel the company built, not a family origin, and it does not by itself point to the Ryukyu Islands. The two numbered “Japan and South Korea” clusters appear to be further sub-groups inside that panel; their definitions are not published in detail, so they are not read as regions here. <strong>“Chinese (8.7%)”</strong> means part of his profile resembles the company’s China panel. That is in line with the continental ancestry that modern Japanese people carry generally, but it is not a count of Chinese ancestors, and this report has no way of saying whether 8.7% is high or low for a person from Japan.</p>
+
+    <div class="plain-box">
+      <span class="plain-label">The Bottom Line</span>
+      Read properly, the MyHeritage result says one thing: his DNA resembles the Japanese reference group far more than any other, with a smaller continental-leaning share. The exact percentages belong to MyHeritage’s panel and would change with another tool.
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>Takeaway:</strong> The label is not the finding. Country names are modern reference tags, not a family tree.</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_fingerprint" id="s_fingerprint">
+  <div class="era-marker">
+    <span class="era-dot "></span>
+    <span class="era-label">Layer 1<br>Living<br>Populations</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>A fingerprint, and the faces it resembles</h2>
+<div class="story"><p>Akito’s DNA can be summarized as a fingerprint of 25 numbers and compared with the same fingerprint for populations around Asia. It lands closest to Korean and Japanese populations, almost exactly tied, with Manchu groups next and the northern Han groups further out. The southern Han groups are far away.</p><p>The tie is real. The tools that built the fingerprint disagree by more than the gap between Japanese and Korean, so the safe reading is “in the Japanese–Korean neighborhood,” not “closest to Japanese.”</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>Fairly sure of the neighborhood; the exact ranking is not resolved</p></div></div>
+
+<div class="curious"><p class="curious-label">The Dig</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">Where the Coordinate Lands</h3>
+    <p>Akito’s file set includes a coordinate built from four widely used admixture calculators (HarappaWorld and Eurogenes K13, K15 and K36), blended into one “consensus” row of 25 numbers. Think of it as a fingerprint: the Global25 system gives every population the same kind of 25-number row, and the distance between two rows says how alike they are. Lower is closer, and under about 0.03 counts as a very close match.</p>
+
+    <p>Distances from Akito’s coordinate to the modern reference populations (1,083 rows):</p>
+
+    <table class="dist-table">
+      <thead><tr><th>Population</th><th>Distance</th></tr></thead>
+      <tbody>
+        <tr><td>Korean_Antu</td><td class="dist-val">0.0255</td></tr>
+        <tr><td>Korean</td><td class="dist-val">0.0256</td></tr>
+        <tr><td>Japanese</td><td class="dist-val">0.0266</td></tr>
+        <tr><td>Manchu</td><td class="dist-val">0.0363</td></tr>
+        <tr><td>Han_Shanxi</td><td class="dist-val">0.0393</td></tr>
+        <tr><td>Han_Henan</td><td class="dist-val">0.0400</td></tr>
+        <tr><td>Han_Shandong</td><td class="dist-val">0.0403</td></tr>
+        <tr><td>Han_Fujian</td><td class="dist-val">0.0779</td></tr>
+        <tr><td>Han_Guangdong</td><td class="dist-val">0.1028</td></tr>
+      </tbody>
+    </table>
+
+    <p>The three closest are Korean_Antu, Korean and Japanese, within 0.001 of each other. That is too small a gap to call, because the calculators behind the coordinate disagree with one another by more than that. Three of the four put Japanese first on their own; the fourth leans toward northern Chinese and Manchu groups instead. Rerunning the comparison without the finest-scale number moves Japanese to first place (0.018, with Korean_Antu next at 0.024). So the safe reading is that Akito sits in the Japanese–Korean neighborhood, with Japanese-first favored and not established. Manchu groups come next (0.036), the northern Han groups after that (0.040), and the southern Han groups are far away (0.078 and 0.103 for Fujian and Guangdong).</p>
+
+    <div class="insight-box">
+      <span class="insight-label">What Was Not Done</span>
+      The reference sheets contain no Okinawan or Ryukyuan average, so the southern question cannot be tested here. No mixture model was run, because a coordinate simulated from calculators cannot carry one reliably and the fitted weights would invite being read as ancestry percentages. A coordinate projected straight from his raw file would replace the simulated one and is the most useful next step. Technical checks on the blend are in the appendix.
+    </div>
+
+    <div class="plain-box">
+      <span class="plain-label">In Plain Terms</span>
+      Akito’s DNA, summarized as 25 numbers, lands in the neighborhood shared by Japanese and Korean reference populations, with Manchu and northern Han groups next and southern Han groups far off. Within that neighborhood the numbers do not pick a single closest group.
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>Takeaway:</strong> A Japanese–Korean-neighborhood profile with Han and Manchu groups further out. Japanese-first is favored but not established.</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_paternal" id="s_paternal">
+  <div class="era-marker">
+    <span class="era-dot era-dot--mid"></span>
+    <span class="era-label">Layer 2<br>The Paternal Line</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>One thread, followed all the way back</h2>
+<div class="story"><p>Every man inherits his Y chromosome from his father, who inherited it from his, and so on. Akito’s file includes it, and reading it is one of the few things that can be done properly from this data alone. It places his paternal line on a branch called O1b2a1, with a marker named O-CTS713 near its tip. Of 239 markers along the path to that branch, every single one is in the mutated state and none contradicts it.</p><p>This branch is common among men in Japan and Korea. Researchers have tied it to the arrival of rice farmers from the continent, but that is a reasoned guess about one family line, not a measurement of Akito’s whole ancestry.</p><p class="sure"><span class="meter m3"><i></i><i></i><i></i></span>Solid, read straight from the DNA; the Yayoi link is a hypothesis</p></div></div>
+
+<div class="curious"><p class="curious-label">The Dig</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">The Short Version of the Call</h3>
+    <p>The Y chromosome passes from father to son almost unchanged, so its mutations form a branching tree of male lines. Akito’s file holds 8,447 Y positions, 7,179 of which could be read. Following the tree from the root, every one of 239 branch-defining markers on the way to O1b2a1 is in the mutated state, and none on any other branch is. That is the pattern of a clean call.</p>
+
+    <p>This branch is common in Japan and Korea and rare in most of China. In the large 2006 survey by Hammer and colleagues, two Y lineages dominated Japan: D (34.7% of men, the one linked to the Jomon) and O (51.8%). Their O-47z sub-branch, which matches Akito’s O1b2a1, began expanding only about 4,000 years ago, and they proposed it came with the Yayoi. A different sub-branch is more common in Korea. About 31% of Korean men belong to the wider O1b2 family.</p>
+
+    <p>That Yayoi link is a hypothesis built on modern distributions and dating, not on ancient Y chromosomes from the period, and ancient DNA has since added a third, Kofun-era wave (Cooke et al. 2021). Which wave brought which branch is unresolved. The call also leaves a few of the branch’s textbook markers untested, because they are not on the array; the neighboring markers carry the placement (details in the appendix).</p>
+
+    <div class="insight-box">
+      <span class="insight-label">What One Y Chromosome Can and Cannot Say</span>
+      The paternal line is a single thread out of thousands. Going back a few dozen generations, a person has thousands of ancestors, and the Y chromosome follows only the father’s father’s father line. So O1b2a1 says <em>nothing</em> about the proportions of Jomon, Yayoi or Kofun ancestry in the rest of the genome.
+    </div>
+
+    <div class="plain-box">
+      <span class="plain-label">In Plain Terms</span>
+      Akito’s father’s line sits on a branch of the male family tree that is common in Japan and Korea and is usually linked in the literature to the arrival of rice farmers about 2,300 years ago. That link is a reasoned hypothesis, not a proof, and it describes one lineage only.
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>Takeaway:</strong> A solid call from the DNA. The Yayoi-era arrival is the best-supported but unproven story, and it says nothing about the rest of the genome.</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_historic" id="s_historic">
+  <div class="era-marker">
+    <span class="era-dot era-dot--mid"></span>
+    <span class="era-label">Layer 3<br>Farmers and<br>State-builders</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>Two waves from the mainland, and a cluster that sits across a strait</h2>
+<div class="story"><p>Around 2,300 years ago, wet-rice farming reached the archipelago from the continent (the Yayoi period). Between roughly the third and seventh centuries AD, in the Kofun period, a second continental pulse arrived alongside burial mounds and the first centralized states. A 2021 study of twelve ancient genomes argued that modern Japanese combine three ingredients: the Jomon, the Yayoi farmers, and these later East Asian newcomers.</p><p>Akito’s coordinate lands closest to a tight trio from about 1,700 years ago: two individuals from Gimhae in Gaya-era Korea (0.019 and 0.020) and Kofun-period Honshu (0.022). That fits the published story. It does not say how big any layer is, and the reference sheet has no Yayoi samples, so the farmer layer itself cannot be placed.</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>Fairly sure of the neighborhood; layer sizes and Yayoi are open</p></div></div>
+
+<div class="curious"><p class="curious-label">The Dig</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">The Published Picture</h3>
+    <p>Archaeologists divide Japanese prehistory into the Jomon (hunter-gatherer-fishers, roughly 16,000 to 3,000 years ago), the Yayoi (wet-rice farming from about 300 BC to 300 AD) and the Kofun (the burial-mound and state-forming era, about the third to seventh century AD). The older “dual-structure” model said modern mainland Japanese are a mix of Jomon and Yayoi. The 2021 study of twelve ancient genomes added a third layer: a later influx of East Asian ancestry during the Kofun period.</p>
+
+    <table class="dist-table">
+      <thead><tr><th>Study</th><th>Samples</th><th>What it found</th></tr></thead>
+      <tbody>
+        <tr><td>Cooke et al. 2021, <em>Science Advances</em> 7: eabh2419</td><td>12 newly sequenced ancient Japanese genomes (Jomon, Yayoi, Kofun periods)</td><td>Modern Japanese combine three ancestral components: Jomon, Yayoi and a later Kofun-era East Asian one. The Jomon kept a small population of about 1,000 over millennia.</td></tr>
+        <tr><td>Gakuhari et al. 2020, <em>Communications Biology</em> 3: 437</td><td>One Jomon individual (Ikawazu shell mound)</td><td>A whole-genome sequence from one Jomon individual, used to place the Jomon within East Asian population history.</td></tr>
+        <tr><td>Gelabert et al. 2022, <em>Current Biology</em> 32</td><td>Individuals from the Three Kingdoms-period site of Gimhae, Korea</td><td>Northeast Asian ancestry with a Jomon-related component on the Korean side of the strait, a reminder that the Korean peninsula was part of the same network.</td></tr>
+        <tr><td>Robbeets et al. 2021, <em>Nature</em> 599: 616–621</td><td>Language, archaeology and ancient genomes from across Northeast Asia</td><td>A combined case for the spread of farming and the Transeurasian languages from the Liaodong region; Japan is one downstream part of that story.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">Where Akito’s Coordinate Sits Against These Samples</h3>
+    <p>Distances from Akito’s coordinate to the Global25 ancient averages (1,916 rows). Sample counts behind each label are not recorded in the sheet, so each row is a population average of unknown size, and the “Global25” labels are the sheet’s own.</p>
+
+    <table class="dist-table">
+      <thead><tr><th>Reference sample</th><th>Describes</th><th>Distance</th></tr></thead>
+      <tbody>
+        <tr><td>SouthKorea_Gimhae_DaeseongDong_ThreeKingdoms.SG</td><td>Gaya-era Korea</td><td class="dist-val">0.0188</td></tr>
+        <tr><td>SouthKorea_Gimhae_YuhaRi_ThreeKingdoms.SG</td><td>Gaya-era Korea</td><td class="dist-val">0.0200</td></tr>
+        <tr><td>Japan_Honshu_Kofun.SG</td><td>Kofun-period Honshu</td><td class="dist-val">0.0218</td></tr>
+        <tr><td>Japan_Nagabaka_historic</td><td>Historic Miyako Island</td><td class="dist-val">0.0423</td></tr>
+        <tr><td>China_YR_LBIA</td><td>Yellow River, Late Bronze–Iron Age</td><td class="dist-val">0.0451</td></tr>
+        <tr><td>China_YR_LN</td><td>Yellow River, Late Neolithic</td><td class="dist-val">0.0508</td></tr>
+        <tr><td>Korea_Changhang</td><td>Korean Neolithic</td><td class="dist-val">0.1014</td></tr>
+      </tbody>
+    </table>
+
+    <p>The nearest ancient samples to the blend are the two Gimhae individuals from Gaya-era Korea (0.019 and 0.020) and Kofun-period Honshu (0.022): three samples from roughly the same 1,700-year-old world on both sides of the strait, sitting almost on top of each other. The order among them shifts depending on which calculator is used, so they are best read as one cluster. That result is what the layered history predicts, because Kofun-era Japan and Gaya-era Korea shared much of their ancestry. It does not mean Akito descends from either group.</p>
+
+    <p>The historic Miyako Island average (Nagabaka) is further at 0.042, and the Yellow River samples are further still (0.045 to 0.051); the Yellow River samples are a landmark on the continental map, not a source. <strong>The sheet has no Yayoi-period samples</strong>, so the Yayoi layer cannot be placed from this data at all.</p>
+
+    <h3 class="sub-heading">What Akito’s Data Adds, and Where It Stops</h3>
+    <table class="dist-table">
+      <thead><tr><th>Question</th><th>What the data show</th><th>Grade</th></tr></thead>
+      <tbody>
+        <tr><td>Which known ancient samples is he nearest?</td><td>Gimhae (Gaya-era Korea) and Kofun Honshu, tied (0.019–0.022)</td><td>Reference-based; approximate</td></tr>
+        <tr><td>Is there a continental-leaning signal?</td><td>Yes, in the company estimate (8.7% Chinese) and in the nearness of Kofun and Gimhae samples. Han groups are further out than Japanese or Korean ones</td><td>Reference-based</td></tr>
+        <tr><td>Does the paternal line fit a farming-era or later arrival?</td><td>O1b2a1 is the branch the literature links with Yayoi-era arrival (Layer 2)</td><td>Hypothesis; one lineage</td></tr>
+        <tr><td>Closer to Yayoi or to Kofun samples?</td><td>Not testable: no Yayoi row in the sheet</td><td>Open</td></tr>
+        <tr><td>How large is each layer?</td><td>Not measured: no mixture model, and distance is not proportion</td><td>Open</td></tr>
+        <tr><td>Japanese or Korean references nearer?</td><td>Tied (Layer 1)</td><td>Open</td></tr>
+      </tbody>
+    </table>
+
+    <div class="plain-box">
+      <span class="plain-label">In Plain Terms</span>
+      Akito’s DNA lands beside the people of the Kofun period in Japan and Gaya-era Korea, which is just where a Japanese profile with a continental layer on top should land. The comparison cannot say how much of each ingredient he carries, and the Yayoi layer is not in the data.
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>Takeaway:</strong> Closest to a Kofun–Gimhae cluster, as the published history predicts. The size of each layer is not measured.</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_jomon" id="s_jomon">
+  <div class="era-marker">
+    <span class="era-dot era-dot--ancient"></span>
+    <span class="era-label">Layer 4<br>Jomon</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>The people who were already here</h2>
+<div class="story"><p>Before the farmers came, the archipelago belonged to the Jomon: hunter-gatherer-fishers who lived there for more than ten thousand years, in a small, isolated population, making some of the oldest pottery in the world. They did not vanish. Their ancestry still runs through modern Japanese people, more strongly in the far north and far south.</p><p>Two things can be checked. His Y-chromosome is not the type found in all the Jomon men sequenced so far, which says little about the rest of his ancestry because one father’s line is one thread among thousands. And his whole-genome coordinate sits far from the Jomon samples (about 0.17), much further than from Kofun-era or Gaya-era samples. That reflects how distinctive the Jomon were, not how little of them he carries.</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>Distances and one lineage test measured; the Jomon share is open</p></div></div>
+
+<div class="curious"><p class="curious-label">The Dig</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">The People Who Were Already There</h3>
+    <p>The Jomon lived in the archipelago for many thousands of years. Cooke et al. (2021) estimated that their effective population stayed around 1,000 over several millennia, with a deep split from continental populations dated to about 20,000–15,000 years ago, a period when rising seas isolated the islands. Their pottery is among the oldest known in the world. Jomon ancestry survives in modern Japanese in regionally varying amounts, and it is most visible in the Ainu of the north and the Ryukyuan peoples of the south, where Hammer et al. (2006) found the highest frequencies of the Jomon-associated Y lineage.</p>
+
+    <h3 class="sub-heading">A Direct Test That Can Be Run: The Jomon Y Lineage</h3>
+    <p>Cooke et al. found that all three Jomon males in their data set carried Y haplogroup D1b1 (the same lineage elsewhere called D-M55), which is present in modern Japanese but almost absent in other East Asians. Akito’s file allows a clean check for it, because haplogroup D shares its upstream markers with haplogroup E (“DE”), and those markers sit on the array.</p>
+
+    <table class="dist-table">
+      <thead><tr><th>Check</th><th>Result</th><th>Reading</th></tr></thead>
+      <tbody>
+        <tr><td>Markers that define the DE branch</td><td>17 read, all ancestral</td><td>Not on the D branch</td></tr>
+        <tr><td>Markers that define his own branch (O)</td><td>42 read, all derived</td><td>On the O branch</td></tr>
+      </tbody>
+    </table>
+
+    <p>Akito’s father’s line is therefore not the Jomon-associated type. That is a measured fact, and it says one thing only: his Y chromosome did not descend from Jomon men in the male line. Most Japanese men with Jomon ancestry also carry other Y types, and the Jomon contributed through mothers and through every other line just as much as through the Y. Haplogroup D, which in Japan is almost entirely D-M55, was found in 34.7% of Japanese men in Hammer et al., so a non-D father’s line is the more common situation, not an unusual one.</p>
+
+    <h3 class="sub-heading">What Cannot Be Said</h3>
+    <p>The Jomon reference samples in the Global25 sheet sit far from Akito’s coordinate: 0.168 for the Jomon hunter-gatherer average, 0.171–0.175 for the other Jomon samples (Honshu early and mid-late, Shikoku initial and late), and 0.175 for the 2,800-year-old Nagabaka sample. The calculators agree on this. For scale, that is roughly eight times the distance to Kofun-period Honshu. But distance is not proportion. Nearly all East Asian people are far from the Jomon in this space, because the Jomon split from continental populations very early, and in the published tripartite model a population can carry a real Jomon component and still sit near the continental-leaning end. No mixture model was run, so <strong>the overall Jomon share of Akito’s genome is not measured here</strong>. Neither does the MyHeritage cluster named “Japan (Okinawa)” count as Jomon evidence: it is the name of a commercial reference group, and the southern Ryukyu question, how much Okinawan-specific ancestry a person carries, needs dedicated Ryukyuan reference genomes that were not part of this analysis. The question is left open.</p>
+
+    <div class="plain-box">
+      <span class="plain-label">In Plain Terms</span>
+      Two things were measured for the Jomon layer: his father’s line is not the Jomon type, and his whole-genome coordinate sits far from every Jomon sample, as nearly all East Asian coordinates do. Neither says how large his Jomon share is.
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>Takeaway:</strong> His paternal line is not the Jomon type, and his coordinate is far from every Jomon sample. Both are real measurements, and neither is a Jomon percentage.</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_archaic" id="s_archaic">
+  <div class="era-marker">
+    <span class="era-dot era-dot--ancient"></span>
+    <span class="era-label">Layer 5<br>Archaic</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>Older than any population on this page</h2>
+<div class="story"><p>Almost everyone with ancestry from outside Africa carries a small amount of Neanderthal DNA, about 1–2% of the genome on average, from interbreeding some 50,000 to 60,000 years ago. East Asian populations also carry a faint trace of Denisovan DNA.</p><p>Akito’s file was checked against published lists of Neanderthal-like and Denisovan-like variants. It matches many of the positions that could be read, 233 for Neanderthal and 179 for Denisovan, and the more telling kind of match is far commoner for Neanderthal (135) than for Denisovan (17). These are counts from a partial sample, not a percentage of ancestry.</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>Counts measured; the amount of archaic ancestry is not</p></div></div>
+
+<div class="curious"><p class="curious-label">The Dig</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">Population-Level Background</h3>
+    <p>People with ancestry from outside Africa carry roughly 1–2% Neanderthal-derived DNA on average, a legacy of interbreeding about 50,000–60,000 years ago (Green et al. 2010; Prüfer et al. 2014). East Asian populations also carry a small additional trace of Denisovan-related ancestry, well under one percent (Browning et al. 2018). These are properties of populations.</p>
+
+    <h3 class="sub-heading">What Akito’s File Shows</h3>
+    <p>His raw file was checked against the published catalogues of Neanderthal-like and Denisovan-like variants compiled by Vespasiani et al. (2022), using human reference build 37. For each catalogue position the check asks: is it in his file, and does he carry the archaic allele? Every covered genotype was cross-checked against the raw file and agreed.</p>
+
+    <table class="dist-table">
+      <thead><tr><th></th><th>Neanderthal catalogue</th><th>Denisovan catalogue</th></tr></thead>
+      <tbody>
+        <tr><td>Catalogue positions</td><td>88,625</td><td>140,916</td></tr>
+        <tr><td>Positions present in Akito’s file</td><td>1,070 (1.2%)</td><td>428 (0.3%)</td></tr>
+        <tr><td>Positions where he carries the archaic allele</td><td>233 (94 two copies, 139 one copy)</td><td>179 (117 two copies, 62 one copy)</td></tr>
+        <tr><td>Positions covered but without the archaic allele</td><td>837</td><td>249</td></tr>
+        <tr><td>Matches where the archaic allele is the derived (new) one</td><td>135 (23 two copies, 112 one copy)</td><td>17 (4 two copies, 13 one copy)</td></tr>
+        <tr><td>Matches where it is the ancestral (old, widely shared) one</td><td>94</td><td>161</td></tr>
+        <tr><td>Matches with undetermined state</td><td>4</td><td>1</td></tr>
+      </tbody>
+    </table>
+
+    <p>Most catalogue positions simply are not in the file, because the array covers only a small slice of the genome, so these are counts from a sample and not a total. The matches also come in two kinds. When the archaic allele is the <em>derived</em> one, it is a newer variant that could well have come from the archaic population, and that is the informative kind. When it is the <em>ancestral</em> one, it is the old state that most humans share, so carrying it is not a distinctive archaic signal. Seen that way, the two catalogues look different: 135 of Akito’s 233 Neanderthal matches are the informative kind, while only 17 of his 179 Denisovan matches are. The Denisovan matches are mostly ancestral-state variants. That fits a small, faint Denisovan trace, but the two catalogues differ in size and coverage, so the counts should not be compared as amounts.</p>
+
+    <p>A few matches sit close together on a chromosome. Four derived Denisovan matches, all single copies, fall within about 24,000 bases on chromosome 12 (around 40.80–40.83 million), and six of ten covered Neanderthal positions on chromosome 16 (around 57.1–57.7 million) are matches, all derived. Neighbors matching together is more suggestive than isolated matches, but a run of matching letters does not prove that an archaic stretch was inherited.</p>
+
+    <div class="insight-box">
+      <span class="insight-label">How Far These Counts Can Go</span>
+      The catalogues were built from Papuan genomes, so they are not complete lists of archaic variants in East Asians. Positions missing from the file do not show absence from his genome. No genotype quality scores were available. No percentage of Neanderthal or Denisovan ancestry is calculated, and none should be inferred from the counts.
+    </div>
+
+    <div class="plain-box">
+      <span class="plain-label">In Plain Terms</span>
+      The general facts about Neanderthal and Denisovan inheritance in East Asians are well established. Akito’s file shows matches to both catalogues, more of the informative kind for Neanderthal than for Denisovan. That is about as far as a partial sample of the genome can go: counts, not amounts.
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>Takeaway:</strong> Matches to both archaic catalogues were found: 135 informative Neanderthal and 17 informative Denisovan. They are counts from a partial sample and not an ancestry percentage.</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_surprises" id="s_surprises">
+  <div class="era-marker">
+    <span class="era-dot era-dot--ancient"></span>
+    <span class="era-label">Notable<br>Findings</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>The details that stand out</h2>
+<div class="story"><p>Most of this report confirms what the label suggested. A few details deserve a closer look: a tie between Japanese and Korean references that comes from disagreement between calculators, a paternal line that is cleanly on a Japan-and-Korea branch, and a single copy of a famous East Asian gene variant.</p><p class="sure"><span class="meter m3"><i></i><i></i><i></i></span>Solid as observations; the Japanese–Korean tie is open</p></div></div>
+
+<div class="curious"><p class="curious-label">The Dig</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">Six Things Worth Noticing</h3>
+    <table class="dist-table">
+      <thead><tr><th>Finding</th><th>What it is</th><th>Grade</th></tr></thead>
+      <tbody>
+        <tr><td>Japanese and Korean are tied</td><td>Akito sits 0.0255–0.0266 from Korean_Antu, Korean and Japanese. The calculators behind the coordinate disagree by more than that gap, so no ranking is supported. Dropping the finest-scale number puts Japanese first (0.018)</td><td>Reference-based</td></tr>
+        <tr><td>The paternal line is not the Jomon type</td><td>All 17 DE-branch markers read ancestral; 239 O-path markers read derived. Y type is common in Japan and Korea, and about a third of Japanese men carry the Jomon-associated D</td><td>Read directly</td></tr>
+        <tr><td>One copy of the EDAR variant, not two</td><td>Genotype AG at rs3827760. The variant is very common in East Asia, so carrying a single copy is an ordinary result and not a sign of mixed ancestry</td><td>Read directly</td></tr>
+        <tr><td>More informative Neanderthal matches than Denisovan</td><td>135 derived-allele matches against the Neanderthal catalogue and 17 against the Denisovan one. Different catalogue sizes, so the counts are not amounts</td><td>Reference-based</td></tr>
+        <tr><td>All missing calls sit on the Y chromosome</td><td>The file has 1,268 no-calls, every one on the Y (15.0% of Y positions). The autosomes and X are fully called, and the Y call is robust to the gaps</td><td>Measured</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:1rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>Takeaway:</strong> The two surprises are the Japanese–Korean tie, which comes from the calculators rather than the DNA, and how clean the paternal call is.</span></p>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_snps" id="s_snps">
+  <div class="era-marker">
+    <span class="era-dot "></span>
+    <span class="era-label">Ancestry<br>SNPs</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>Clues written in single letters</h2>
+<div class="story"><p>Some clues are single letters in the DNA, read straight from Akito’s raw file. A few of the best-studied ones differ sharply between continents: a gene variant for thicker hair, one for dry earwax, one for lighter skin pigmentation in East Asia, and the European versions of the skin, eye and lactase genes.</p><p>These are direct readings, not estimates. They all fit East Asian ancestry, with one small detail: he carries one copy of the thick-hair variant, not two.</p><p class="sure"><span class="meter m3"><i></i><i></i><i></i></span>Solid, read straight from the DNA</p></div></div>
+
+<div class="curious"><p class="curious-label">The Dig</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">Key Ancestry-Informative Genotypes</h3>
+    <p class="descent-note">Direct calls from the MyHeritage raw file (build 37, forward strand). Interpretations rest on published allele-frequency studies, which are cited in the appendix.</p>
+
+    <div class="snp-table-wrap">
+      <table class="snp-table">
+        <thead><tr><th>rsID</th><th>Gene</th><th>Genotype</th><th>Significance</th></tr></thead>
+        <tbody>
+          <tr><td class="snp-rsid">rs3827760</td><td class="snp-gene">EDAR</td><td class="snp-geno snp-found">AG</td><td class="snp-desc">The East Asian variant (EDAR 370A, linked to thicker hair shafts, more sweat glands and shovel-shaped incisors) is common across East Asia and near-absent in Europeans and Africans. One copy here (G is the East Asian allele on the forward strand). With the variant this common, a sizeable minority of East Asians carry just one copy.</td></tr>
+          <tr><td class="snp-rsid">rs17822931</td><td class="snp-gene">ABCC11</td><td class="snp-geno snp-found">TT</td><td class="snp-desc">Earwax gene: two copies of the dry-earwax variant (T), the majority type in East Asia and rare in Europeans and Africans. It also goes with weaker underarm odor.</td></tr>
+          <tr><td class="snp-rsid">rs671</td><td class="snp-gene">ALDH2</td><td class="snp-geno snp-found">GG</td><td class="snp-desc">The common version. The A allele (the East Asian alcohol-flush variant) is not carried. Absence is informative only weakly, since many East Asians lack it too.</td></tr>
+          <tr><td class="snp-rsid">rs1800414</td><td class="snp-gene">OCA2</td><td class="snp-geno snp-found">CC</td><td class="snp-desc">Two copies of C, the derived allele (His615Arg) that is limited to East Asia and associated with lighter skin pigmentation there (Edwards et al. 2010; Donnelly et al. 2011).</td></tr>
+          <tr><td class="snp-rsid">rs1426654</td><td class="snp-gene">SLC24A5</td><td class="snp-geno snp-found">GG</td><td class="snp-desc">Major European skin-lightening locus: the ancestral version, as expected outside Europe and South Asia.</td></tr>
+          <tr><td class="snp-rsid">rs16891982</td><td class="snp-gene">SLC45A2</td><td class="snp-geno snp-found">CC</td><td class="snp-desc">Second European skin-lightening locus: also the ancestral version.</td></tr>
+          <tr><td class="snp-rsid">rs1042602</td><td class="snp-gene">TYR</td><td class="snp-geno snp-found">CC</td><td class="snp-desc">Tyrosinase: ancestral. The derived (A) allele is common in Europeans and rare in East Asians.</td></tr>
+          <tr><td class="snp-rsid">rs12913832</td><td class="snp-gene">HERC2</td><td class="snp-geno snp-found">AA</td><td class="snp-desc">The blue-eye switch: AA is the ancestral brown-eye genotype, the usual one in East Asia.</td></tr>
+          <tr><td class="snp-rsid">rs4988235</td><td class="snp-gene">LCT/MCM6</td><td class="snp-geno snp-found">GG</td><td class="snp-desc">The European lactase-persistence variant (A allele) is not present. This is the usual pattern in East Asia, where lactase persistence is uncommon.</td></tr>
+          <tr><td class="snp-rsid">rs2814778</td><td class="snp-gene">DARC</td><td class="snp-geno snp-found">TT</td><td class="snp-desc">The usual non-African version. The C allele (Duffy-null) is near-universal in sub-Saharan Africa and not carried.</td></tr>
+          <tr><td class="snp-rsid">rs1805007</td><td class="snp-gene">MC1R</td><td class="snp-geno snp-missing">NOT IN FILE</td><td class="snp-desc">Red-hair variant. This position is not on the MyHeritage array.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The file holds 560,853 positions on the 22 numbered chromosomes, 24,045 on the X and 8,447 on the Y. Eleven well-studied positions were checked; ten were present. Three of them (EDAR, ABCC11 and OCA2) carry variants concentrated in East Asia, and Akito has the East Asian allele at all three. The other seven are ancestral at loci where a derived allele would point to European, South Asian or African ancestry, and none does. These are single loci, so they can rule out large shares from some regions but cannot exclude small ones.</p>
+
+    <div class="plain-box">
+      <span class="plain-label">In Plain Terms</span>
+      Ten positions were read, and all fit East Asian ancestry. Nothing in them suggests European, South Asian or African admixture, though ten letters out of half a million cannot measure small shares.
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>Takeaway:</strong> Single-gene clues match East Asian ancestry. They are hints, not a measurement, but they agree with the Y chromosome and the whole-genome coordinate.</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_synthesis" id="s_synthesis">
+  <div class="era-marker">
+    <span class="era-dot "></span>
+    <span class="era-label">The Full<br>Picture</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>A Japanese profile in a neighborhood that spans a strait</h2>
+<div class="story"><p>Hunter-gatherers who were here first, rice farmers who arrived from the continent, and later newcomers who came with mounded tombs and states: that is the published history of the archipelago, and it is the frame Akito’s DNA fits.</p><p>His father’s line is on a branch common to Japan and Korea. His whole genome sits where Japanese and Korean populations meet, closest among ancient samples to Kofun-era Japan and Gaya-era Korea together. The sizes of the layers, and whether he is a little nearer one side of the strait, are not settled by this data.</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>Fairly sure overall</p></div></div>
+
+<div class="curious"><p class="curious-label">The Dig</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">The Complete Excavation: What All Six Layers Tell Together</h3>
+    <p>At the surface, MyHeritage describes Akito as Japanese with a smaller Chinese-leaning share. Underneath, the evidence that can be tested converges. His Y chromosome sits on a branch common in Japan and Korea. His single-gene variants match East Asia. His whole-genome coordinate lies in the neighborhood shared by Japanese and Korean populations, closest among ancient samples to a Kofun-Gimhae cluster about 1,700 years old.</p>
+
+    <p>The published history of the archipelago supplies the structure: Jomon hunter-gatherers, Yayoi rice farmers, and Kofun-era newcomers. Akito’s data are consistent with that history and do not contradict it, but they do not yet measure it. The Jomon samples are far from him in the coordinate space, as they are from nearly every East Asian. The sheet has no Yayoi row. And no mixture model was run, so the size of any layer is unknown.</p>
+
+    <p>Two questions remain open, not because the evidence is unclear but because it is missing or tied: whether Akito is nearer Japanese or Korean references (the calculators disagree by more than the gap), and whether he carries Ryukyuan or Okinawan-specific ancestry (no reference in the sheet, and the “Japan (Okinawa)” label is only a company cluster name).</p>
+
+    <div class="plain-box">
+      <span class="plain-label">In Plain Terms: The Whole Excavation, Start to Finish</span>
+      <p>Read the layers from the top down and they thin from label to evidence. The label says Japanese with a continental share. The father’s line is on a Japan-and-Korea branch. The whole genome sits where Japanese and Korean populations meet, beside Kofun-era Japan and Gaya-era Korea. Under that lie the farmers and the Jomon, known from the published record but not sized in Akito’s DNA, and beneath them the archaic traces everyone outside Africa shares.</p>
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>Takeaway:</strong> A Japanese–Korean-neighborhood profile that fits the layered history of the archipelago, with a firm paternal branch. Sizes of the layers and the finer rankings are open.</span></p>
+    </div>
+
+    <div class="insight-box insight-box--final">
+      <span class="insight-label insight-label--white">The Evidence Ledger</span>
+      Read directly from the file: Y branch O1b2a1 (O-CTS713, 239 derived markers, 0 conflicts) · ten single-gene positions all consistent with East Asia<br>
+        Reference-based, approximate: Korean 0.026 · Japanese 0.027 (tied) · Manchu 0.036 · northern Han 0.040 · Gimhae 0.019 / 0.020 · Kofun Honshu 0.022 · Jomon samples 0.168–0.175<br>
+        Company estimate: Japanese 91.3% · Chinese 8.7%<br>
+        Archaic counts: Neanderthal 233 matches (135 derived) · Denisovan 179 matches (17 derived)<br>
+        Open: Japanese versus Korean ranking · Yayoi layer · Ryukyuan question · layer sizes · amount of archaic ancestry<br>
+        <strong>All distances come from simulated coordinates; none is a percentage of ancestry</strong>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_methods" id="s_methods" style="border-bottom:none">
+  <div class="era-marker">
+    <span class="era-dot era-dot--special"></span>
+    <span class="era-label">Appendix<br>Methods<br>and Data</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>How the measurements were made</h2>
+<div class="story"><p>Everything in the layers above rests on one raw DNA file, five coordinate rows, two reference sheets and one published tree of Y-chromosome branches. This appendix lists them, the checks run before trusting them, and an audit of which conclusions are firm, approximate or open.</p></div></div>
+
+<div class="curious"><p class="curious-label">Appendix</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">Data Sets and Their Origins</h3>
+    <table class="dist-table">
+      <thead><tr><th>Data</th><th>What it is</th><th>How far to trust it</th></tr></thead>
+      <tbody>
+        <tr><td>Raw DNA file</td><td>MyHeritage MHv1.0, low-pass whole-genome sequencing, build 37, forward strand, timestamp 2026-11-15; 593,345 records</td><td>Direct readings. No mitochondrial positions, so no mtDNA haplogroup.</td></tr>
+        <tr><td>Akito coordinates</td><td>Four calculator rows (HarappaWorld, K13, K15, K36), each with scaled and unscaled values, plus Akito_Consensus_G25_v1_sim_scaled (RTF-wrapped text, parsed)</td><td>Simulated, not projected from the raw file. Margin of a few hundredths.</td></tr>
+        <tr><td>Modern reference</td><td>Global25_PCA_modern_pop_averages_scaled.txt, 1,083 population averages</td><td>Population averages; sample counts not in the file.</td></tr>
+        <tr><td>Ancient reference</td><td>Global25_PCA_pop_averages_scaled.txt, 1,916 population averages</td><td>Sample counts not in the file. No Yayoi-labeled or Okinawan/Ryukyuan rows.</td></tr>
+        <tr><td>Archaic audit</td><td>Neanderthal_full_audit.csv (88,625 rows), Denisovan_full_audit.csv (140,916 rows) and Audit_summary.txt, built from Vespasiani et al. 2022 Supplementary S3 and S2, GRCh37, against 593,341 unique export positions (4 duplicates)</td><td>Partial coverage; Papuan-derived catalogues. The summary file’s header mislabels the position count as Julian’s.</td></tr>
+        <tr><td>Y-haplogroup caller</td><td>yhaplo (Poznik 2016, 23andMe), ISOGG tree snapshot 4 January 2016, run on Y genotypes in sample-major text format</td><td>Tree is dated; later releases renamed branches. SNP names are stable.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">File Quality Checks</h3>
+    <table class="dist-table">
+      <thead><tr><th>Check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Records</td><td>593,345 (560,853 autosomal, 24,045 X, 8,447 Y)</td></tr>
+        <tr><td>No-calls</td><td>1,268, all on the Y (15.0% of Y positions); none elsewhere</td></tr>
+        <tr><td>X chromosome</td><td>24,045 positions, 0 heterozygous calls (consistent with a single X)</td></tr>
+        <tr><td>Autosomal heterozygous calls</td><td>98,838 of 560,853 (17.6%); array-selected positions, not a genome-wide rate</td></tr>
+        <tr><td>Mitochondrial positions</td><td>0</td></tr>
+        <tr><td>Coordinate scaling</td><td>Scaled-to-unscaled ratio is constant per dimension across files, so all rows share one format</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">How the Distances Were Computed</h3>
+    <p>Each distance is the ordinary straight-line (Euclidean) distance across all 25 Global25 numbers between a coordinate row and a population-average row. Lower is closer. Rankings were rerun using the first 24 and first 10 numbers to see which results depend on the least certain end of the coordinate. Calculator rows were also run one at a time. No mixture fit, principal-components plot or admixture percentage was produced.</p>
+
+    <h3 class="sub-heading">Technical Checks on the Coordinate</h3>
+    <p>The consensus row equals 35% of the K15 row, 30% of K13, 25% of HarappaWorld and 10% of K36 to within rounding. The four calculator rows are 0.010–0.047 apart; HarappaWorld is the outlier (0.035–0.047 from the others), mostly through the 25th and finest-scale number, which it places near zero while the others place it near −0.03. Ancient and modern rankings were also rerun on the first 24 and first 10 numbers.</p>
+
+    <h3 class="sub-heading">Y-Chromosome Call in Detail</h3>
+    <table class="dist-table">
+      <thead><tr><th>Branch</th><th>Example markers read in the derived state</th><th>Derived calls</th></tr></thead>
+      <tbody>
+        <tr><td>O (and above)</td><td>P186, P196, F171 …</td><td class="dist-val">42</td></tr>
+        <tr><td>O1</td><td>F265, F75, F429, F465</td><td class="dist-val">4</td></tr>
+        <tr><td>O1b</td><td>M268, P31, L463, L690 …</td><td class="dist-val">8</td></tr>
+        <tr><td>O1b2</td><td>Page92 (= F1942)</td><td class="dist-val">1</td></tr>
+        <tr><td>O1b2a</td><td>K10, F3356, F1805, F2634 …</td><td class="dist-val">8</td></tr>
+        <tr><td>O1b2a1</td><td>CTS713, CTS10341, CTS10674, CTS11723</td><td class="dist-val">4</td></tr>
+      </tbody>
+    </table>
+    <p>Neighboring branches read ancestral, as they should: M95 (O1b1a1a), L682 (O1b2a2), CTS10687 (O1b2a3) and CTS562 (O1b2b). Not on the file: M176, P49 (O1b2), F1204 (O1b2a), CTS11986 and K7 (the 47z markers) and M122 (O2). The ISOGG 2016 names are used because that is the tree yhaplo bundles; later trees rename many O branches, so search by marker name.</p>
+
+    <h3 class="sub-heading">Audit of Conclusions</h3>
+    <table class="dist-table">
+      <thead><tr><th>Conclusion</th><th>Basis</th><th>Dependence and limits</th><th>Standing</th></tr></thead>
+      <tbody>
+        <tr><td>Y haplogroup O1b2a1 (O-CTS713)</td><td>Read directly from genotypes</td><td>Tree and nomenclature are external (ISOGG 2016); M176, P49, CTS11986 not on file</td><td>Firm</td></tr>
+        <tr><td>Single-gene pattern fits East Asia</td><td>Read directly from genotypes</td><td>Interpretation uses published allele-frequency studies</td><td>Firm; ten loci only</td></tr>
+        <tr><td>Coordinate blend is a 35/30/25/10 weighted average of the four calculators, which differ by up to 0.047</td><td>Measured on the supplied vectors</td><td>None</td><td>Firm</td></tr>
+        <tr><td>Nearest living populations: Korean, Japanese, then Manchu and northern Han</td><td>Reference sheet (Global25 modern averages)</td><td>Simulated coordinate; ±a few hundredths</td><td>Supported; Japanese–Korean order uncertain</td></tr>
+        <tr><td>Nearest ancient samples: Gimhae, Kofun Honshu</td><td>Reference sheet (Global25 ancient averages)</td><td>Sample counts per label not in sheet; simulated coordinate</td><td>Supported; order within the trio uncertain</td></tr>
+        <tr><td>Jomon samples far from the coordinate (0.168–0.175)</td><td>Reference sheet</td><td>Distance is not proportion</td><td>Supported as a distance only</td></tr>
+        <tr><td>Paternal line links to a Yayoi-era arrival</td><td>Literature (Hammer et al. 2006)</td><td>Modern-distribution and STR-dating hypothesis; few ancient Y data</td><td>Uncertain</td></tr>
+        <tr><td>MyHeritage 91.3% Japanese / 8.7% Chinese</td><td>Company estimate</td><td>Not reproduced; panel-specific</td><td>Not tested here</td></tr>
+        <tr><td>Size of Jomon, Yayoi, Kofun layers</td><td>Not measured</td><td>No mixture model; no Yayoi row</td><td>Open</td></tr>
+        <tr><td>Okinawan or Ryukyuan ancestry</td><td>Not measurable here</td><td>No reference in the sheet</td><td>Open</td></tr>
+        <tr><td>233 Neanderthal and 179 Denisovan catalogue matches (135 and 17 derived)</td><td>Catalogue audit (Vespasiani et al. 2022) of the raw file</td><td>Papuan-derived catalogues; 1.2% and 0.3% of positions covered; no quality scores</td><td>Firm as counts</td></tr>
+        <tr><td>Amount of Neanderthal or Denisovan ancestry</td><td>Not measured</td><td>Counts are not percentages</td><td>Open</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">What Would Settle the Open Questions</h3>
+    <div class="insight-box">
+      <span class="insight-label">Next Steps</span>
+      A genuine Global25 coordinate projected from the raw file would remove the largest unknown, the simulated coordinate. Yayoi-period and Okinawan or Ryukyuan reference rows would let the farmer layer and the southern question be tested. Genotype quality scores would sharpen the archaic counts. A mitochondrial haplogroup needs a different test, because the file has no mitochondrial positions.
+    </div>
+
+    <h3 class="sub-heading">References</h3>
+    <p>Hammer MF, Karafet TM, Park H, Omoto K, Harihara S, Stoneking M, Horai S (2006). Dual origins of the Japanese: common ground for hunter-gatherer and farmer Y chromosomes. <em>Journal of Human Genetics</em> 51: 47–58. doi:10.1007/s10038-005-0322-0.</p>
+    <p>Cooke NP, Mattiangeli V, Cassidy LM, Okazaki K, Stokes CA, Onbe S, Hatakeyama S, Machida K, Kasai K, Tomioka N, Matsumoto A, Ito M, Kojima Y, Bradley DG, Gakuhari T, Nakagome S (2021). Ancient genomics reveals tripartite origins of Japanese populations. <em>Science Advances</em> 7: eabh2419. doi:10.1126/sciadv.abh2419.</p>
+    <p>Poznik GD (2016). Identifying Y-chromosome haplogroups in arbitrarily large samples of sequenced or genotyped men. bioRxiv. doi:10.1101/088716.</p>
+    <p>Gakuhari T, et al. (2020). Ancient Jomon genome sequence analysis sheds light on migration patterns of early East Asian populations. <em>Communications Biology</em> 3: 437.</p>
+    <p>Gelabert P, et al. (2022). Northeastern Asian and Jomon-related genetic structure in the Three Kingdoms period of Gimhae, Korea. <em>Current Biology</em> 32. Source of the Gimhae genomes.</p>
+    <p>Robbeets M, et al. (2021). Triangulation supports agricultural spread of the Transeurasian languages. <em>Nature</em> 599: 616–621.</p>
+    <p>Y-haplogroup O2b-SRY465 survey of Korean men. <em>Investigative Genetics</em> 2: 10. doi:10.1186/2041-2223-2-10. Source of the 31.4% figure (authors not verified for this report).</p>
+    <p>Yoshiura K, et al. (2006). A SNP in the ABCC11 gene is the determinant of human earwax type. <em>Nature Genetics</em> 38: 324–330.</p>
+    <p>Kamberov YG, et al. (2013). Modeling recent human evolution in mice by expression of a selected EDAR variant. <em>Cell</em> 152: 691–702.</p>
+    <p>Edwards M, et al. (2010). Association of the OCA2 polymorphism His615Arg with melanin content in East Asian populations. <em>PLoS Genetics</em> 6: e1000867. doi:10.1371/journal.pgen.1000867. Donnelly MP, et al. (2011). A global view of the OCA2-HERC2 region and pigmentation. <em>Human Genetics</em>.</p>
+    <p>Brooks PJ, et al. (2009). The alcohol flushing response: an unrecognized risk factor for esophageal cancer from alcohol consumption. <em>PLoS Medicine</em> 6: e50.</p>
+    <p>Green RE, et al. (2010). A draft sequence of the Neandertal genome. <em>Science</em> 328: 710–722. Prüfer K, et al. (2014). The complete genome sequence of a Neanderthal from the Altai Mountains. <em>Nature</em> 505: 43–49. Browning SR, et al. (2018). Analysis of human sequence data reveals two pulses of archaic Denisovan admixture. <em>Cell</em> 173: 53–61.</p>
+    <p>Global25 datasheets (Davidski, Eurogenes blog) and Vahaduo tools, used as the reference frame. Per-sample provenance is not recorded in the population-average sheets.</p>
+</div></div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
