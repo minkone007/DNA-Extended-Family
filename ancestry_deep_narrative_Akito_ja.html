@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ノセ・アキト — 発掘、ストーリー版</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --parchment:#f5efe4;--parchment-dark:#ede3d0;--ink:#1c1610;--ink-mid:#4a3f30;
+  --ink-light:#8a7a65;--accent:#7a3a1a;--accent-light:#c4845a;--gold:#b89a5a;
+  --gold-light:#e8d5a0;--steppe:#6b8a6b;--sea:#3a6b8a;--stone:#8a8a7a;
+  --cinnabar:#8a2a1a;--era-line:#c8b89a;--east:#2a6b5a;
+}
+body{background:var(--parchment);color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.9}
+
+.lang-bar{position:fixed;top:1rem;right:1.2rem;z-index:200;display:flex;gap:.4rem}
+.lang-btn{font-family:'Inter',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-decoration:none;padding:.3rem .7rem;border-radius:3px;background:rgba(28,22,16,.85);color:var(--ink-light);border:1px solid #3a3020;backdrop-filter:blur(4px);transition:color .15s,border-color .15s}
+.lang-btn:hover{color:var(--gold-light);border-color:var(--gold)}
+.lang-btn--active{color:var(--gold);border-color:var(--gold);pointer-events:none}
+
+.cover{background:var(--ink);color:var(--parchment);padding:6rem 4rem 5rem;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,.015) 40px,rgba(255,255,255,.015) 41px);pointer-events:none}
+.cover-eyebrow{font-family:'Inter',sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.cover h1{font-size:3.5rem;font-weight:400;letter-spacing:-.02em;color:var(--parchment);line-height:1.1;margin-bottom:.5rem}
+.cover-sub{font-size:1.3rem;font-style:italic;color:var(--gold-light);margin-bottom:.8rem}
+.cover-sub2{font-family:'Inter',sans-serif;font-size:.78rem;color:#a09070;letter-spacing:.08em;margin-bottom:3.5rem}
+.cover-meta{font-family:'Inter',sans-serif;font-size:.78rem;color:var(--ink-light);border-top:1px solid #3a3020;padding-top:1.5rem;display:flex;gap:2.5rem;flex-wrap:wrap}
+.cover-stat{display:flex;flex-direction:column}
+.cover-stat-val{font-size:1.8rem;font-weight:600;color:var(--gold-light);font-family:'EB Garamond',serif}
+.cover-stat-label{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-light)}
+
+.nav-sidebar{position:fixed;left:0;top:0;bottom:0;width:200px;background:var(--ink);padding:2rem 1rem;overflow-y:auto;z-index:100}
+.nav-sidebar h4{font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:1px solid #3a3020}
+.nav-link{display:block;font-family:'Inter',sans-serif;font-size:.73rem;color:var(--ink-light);text-decoration:none;padding:.3rem .4rem;border-radius:3px;margin-bottom:.1rem;line-height:1.4;transition:color .15s,background .15s}
+.nav-link:hover{color:var(--gold-light);background:rgba(255,255,255,.05)}
+.nav-divider{border:none;border-top:1px solid #2a2218;margin:.8rem 0}
+.main-content{margin-left:200px}
+
+.era-block{display:flex;gap:0;padding:3.5rem 4rem 3.5rem 0;border-bottom:1px solid var(--parchment-dark);max-width:1100px;margin:0 auto}
+.era-marker{width:120px;flex-shrink:0;position:relative;padding-top:.35rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.era-marker::before{content:'';position:absolute;left:50%;top:0;bottom:-3.5rem;width:1px;background:var(--era-line);transform:translateX(-50%);z-index:0}
+.era-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--parchment);box-shadow:0 0 0 3px var(--gold);align-self: center;z-index:1;flex-shrink:0}
+.era-dot--mid{background:var(--steppe);box-shadow:0 0 0 3px var(--steppe)}
+.era-dot--ancient{background:var(--stone);box-shadow:0 0 0 3px var(--stone)}
+.era-dot--special{background:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.era-label{font-family:'Inter',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-light);text-align:center;line-height:1.4;background-color: var(--parchment);z-index:1}
+.era-content{flex:1;padding-left:2.5rem}
+.era-content h2{font-size:1.7rem;font-weight:600;color:var(--ink);margin-bottom:1.2rem;letter-spacing:-.01em;line-height:1.2}
+.era-content p{margin-bottom:1.1rem;color:var(--ink-mid);font-size:1rem;line-height:1.85}
+.sub-heading{font-size:1.15rem;font-weight:600;color:var(--ink);margin:2rem 0 .8rem;padding-bottom:.3rem;border-bottom:1px solid var(--parchment-dark)}
+.descent-note{font-style:italic;color:var(--ink-light)!important;font-size:.95rem!important;margin-bottom:1.6rem!important;padding-bottom:1rem;border-bottom:1px dashed var(--era-line)}
+
+.insight-box{background:var(--parchment-dark);border-left:4px solid var(--gold);padding:1.1rem 1.4rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+.insight-box--final{background:var(--ink);color:var(--parchment);border-color:var(--gold)}
+.insight-label{font-family:'Inter',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.5rem}
+.plain-box{background:rgba(58,107,138,.07);border-left:4px solid var(--sea);padding:1.1rem 1.4rem;margin:1.6rem 0;border-radius:0 6px 6px 0;color:var(--ink-mid)}
+.plain-box strong{color:var(--ink);font-weight:600}
+.plain-box em{font-style:italic;color:var(--ink)}
+.plain-box mark{background:var(--gold-light);color:var(--ink);padding:.05em .25em;border-radius:3px;font-style:normal}
+.plain-label{font-family:'Inter',sans-serif;font-style:normal;font-size:.63rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);display:block;margin-bottom:.45rem}
+.insight-label--white{color:var(--gold-light)}
+.equation{font-family:'Inter',sans-serif;font-size:.88rem;line-height:2.1;color:var(--gold-light)}
+.equation strong{color:#fff;font-size:1rem}
+
+.dist-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:1.2rem 0}
+.dist-table th{font-family:'Inter',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);padding:.4rem .5rem;border-bottom:2px solid var(--parchment-dark);text-align:left}
+.dist-table td{padding:.32rem .5rem;border-bottom:1px solid var(--parchment-dark);vertical-align:middle}
+.dist-table tr:first-child td{font-weight:600;color:var(--ink)}
+.dist-bar-bg{width:160px;height:6px;background:var(--parchment-dark);border-radius:3px;display:inline-block;vertical-align:middle;margin-right:.5rem}
+.dist-bar-fill{height:100%;border-radius:3px;background:var(--gold);display:block}
+.dist-bar-fill--steppe{background:var(--steppe)}
+.dist-bar-fill--stone{background:var(--stone)}
+.dist-val{font-family:'Inter',monospace;font-size:.78rem;color:var(--ink-light)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:1.5rem 0}
+.table-heading{font-family:'Inter',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.6rem}
+.data-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.data-table td{padding:.3rem .4rem;border-bottom:1px solid var(--parchment-dark);vertical-align:middle}
+.pct-cell{width:70%}
+.pct-bar{display:inline-block;height:6px;background:var(--gold);border-radius:3px;vertical-align:middle;margin-right:.4rem;opacity:.75}
+.pct-val{font-family:'Inter',sans-serif;font-size:.8rem;color:var(--ink-light)}
+
+.snp-table-wrap{margin:1.5rem 0;overflow-x:auto}
+.snp-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.snp-table th{font-family:'Inter',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);padding:.4rem .5rem;border-bottom:2px solid var(--parchment-dark);text-align:left}
+.snp-table td{padding:.35rem .5rem;border-bottom:1px solid var(--parchment-dark);vertical-align:top}
+.snp-rsid{font-family:'Inter',monospace;font-size:.78rem;color:var(--accent)}
+.snp-gene{font-family:'Inter',sans-serif;font-weight:600;font-size:.82rem}
+.snp-geno{font-family:'Inter',monospace;font-weight:700;font-size:.9rem}
+.snp-found{color:var(--steppe)}
+.snp-missing{color:var(--ink-light);font-weight:400;font-size:.78rem}
+.snp-desc{font-size:.82rem;color:var(--ink-light)}
+
+.disclaimer{font-family:'Inter',sans-serif;font-size:.78rem;color:var(--ink-light);background:var(--parchment-dark);padding:1rem 1.4rem;margin:0;line-height:1.6;border-top:1px solid var(--era-line)}
+
+/* ═══ GENETIC STRATIGRAPHY — CHRONOLOGICAL FIELD ═══ */
+.genetic-stratigraphy{margin:3.5rem 0 0;padding:1.5rem 0 0;background:transparent;border:none;border-radius:0}
+.strat-intro{max-width:720px;margin:0 auto 3rem;text-align:center}
+.strat-kicker{display:block;font-family:'Inter',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.strat-intro h2{font-size:clamp(1.3rem,2.6vw,1.7rem);margin-bottom:.5rem}
+.strat-intro p{color:var(--ink-light);font-size:.95rem;line-height:1.6}
+.band-label{min-width:0}
+.band-label strong{display:block;font-size:.84rem;line-height:1.2;font-weight:600}
+.band-label span{display:block;margin-top:.12rem;font-size:.66rem;line-height:1.25;color:var(--ink-light)}
+.band-distance{flex-shrink:0;font-family:'Inter',sans-serif;font-size:.63rem;color:var(--ink-light);white-space:nowrap}
+.band-slavic{border-left-color:var(--cinnabar)}.band-thracian{border-left-color:var(--accent)}.band-modern{border-left-color:var(--gold)}
+.band-steppe{border-left-color:var(--steppe)}
+.band-farmer{border-left-color:var(--sea)}
+.band-whg{border-left-color:var(--stone)}
+.band-ehg{border-left-color:#5a7a5a}.band-chg{border-left-color:#7a6a4a}
+.band-deep{min-height:70px;background:rgba(28,22,16,.035);border:none;border-left:4px solid var(--ink);box-shadow:none}
+.deep-note{max-width:430px;margin-left:auto;font-size:.66rem;line-height:1.4;color:var(--ink-light);font-style:italic}
+@media (max-width:700px){
+.genetic-stratigraphy{padding:2rem 0 2.5rem}
+.band-label strong{font-size:.75rem}.band-label span{font-size:.60rem}.band-distance{font-size:.56rem}.deep-note{display:none}}
+ 
+.strata-zone{position:absolute;left:0;width:100%}
+.strata-zone--modern{background:var(--gold)}
+.strata-zone--slavic{background:var(--cinnabar)}.strata-zone--thracian{background:var(--accent)}
+.strata-zone--steppe{background:var(--steppe)}.strata-zone--farmer{background:var(--sea)}
+.strata-zone--whg{background:var(--stone)}.strata-zone--ehg{background:#5a7a5a}.strata-zone--chg{background:#7a6a4a}
+.strata-zone--deep{background:var(--ink)}
+
+/* ═══════════════════════════════════════════════════════════════
+   GENETIC STRATIGRAPHY — DUAL LINEAGE
+   ═══════════════════════════════════════════════════════════════ */
+.genetic-stratigraphy { margin: 3.5rem 0 0rem; padding: 2.5rem 0 0rem; background: transparent; border: none; --rail-w: 10px; --hg-w: 15px; --axis-w: 120px; }
+
+/* ── INTRO ── */
+.strat-intro { max-width: 720px; margin: 0 auto 2.5rem; text-align: center; }
+.strat-kicker { display: block; font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: .35rem; }
+.strat-intro h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-bottom: .5rem; }
+.strat-intro p { color: var(--ink-light); font-size: .95rem; line-height: 1.6; }
+
+/* ── SHARED MAP CONTAINER ── */
+.dual-heads, .dual-field { --axis-half: 60px; max-width: 1100px; margin: 0 auto; position: relative; }
+
+/* ── COLUMN HEADERS ── */
+.dual-heads { display: grid; grid-template-columns: 1fr calc(var(--axis-half) * 2) 1fr; align-items: end; margin-bottom: 1rem; max-width: 920px; padding: 0 2rem; box-sizing: border-box; }
+.dual-head strong { display: block; font-size: .9rem; letter-spacing: .04em; }
+.dual-head span { display: block; font-size: 1rem; color: var(--ink-light); margin-top: .15rem; }
+.dual-head--paternal { text-align: right; padding-right: 1rem; }
+.dual-head--time { position: relative; top: auto; left: auto; margin-bottom: 1rem; text-align: center; font-family: Inter, sans-serif; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--ink-light); }
+
+/* ── MAIN STRATIGRAPHY FIELD ── */
+.dual-field { position: relative; z-index: 5; width: 100%; height: 1900px; --rail-w: 10px; --hg-w: 15px; --axis-w: 120px; --card-inset: 28px; --line-width: 55%; --connector-w: 24px; }
+.summary-images-container { display: flex; flex-direction: column; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2.35rem 1.5rem; position: absolute; top: 46%; left: -8.25rem; transform: translate(-50%, -50%); width: max-content; z-index: 5; }
+.summary-image { display: flex; flex-direction: column; align-items: center; width: 140px; flex-shrink: 0; }
+.summary-image img { width: 130px; height: 130px; object-fit: contain; object-position: center top; background: #f5f0e6; box-sizing: border-box; display: block; }
+.summary-image-text { margin-top: 0.55rem; color: var(--ink, #3c3226); font-weight: 600; text-align: center; font-size: 0.78rem; line-height: 1.25; letter-spacing: 0.02em; z-index: 5;background-color: var(--parchment); }
+.summary-image--portrait { width: 180px; margin: 1rem 0 0 0; }
+.summary-image--portrait img { width: 160px; height: 150px; object-fit: contain; object-position: center top; background: #f5f0e6; box-sizing: border-box; display: block; z-index: 5; }
+.summary-image--portrait .summary-image-text { margin-top: 0.55rem; }
+
+/* ── TIMELINE MARKERS ── */
+.dual-marker { position: absolute; inset: 0; z-index: auto; pointer-events: none; }
+.marker-left { position: absolute; right: calc(var(--rail-w) + var(--hg-w)); width: calc(var(--rail-w) + var(--line-width) + 50px); border-top: 1px dotted var(--era-line); z-index: 0; }
+.marker-bc { position: absolute; right: calc(var(--rail-w) + var(--hg-w) + -45px); width: 50px; border-top: 1px dotted var(--era-line); z-index: 0; }
+.dual-marker > span { position: absolute; left: auto; right: calc(var(--rail-w) + var(--hg-w) - 80px); width: var(--axis-w); transform: translateY(-50%); text-align: center; font-family: 'Inter', sans-serif; font-size: .65rem; font-weight: 600; letter-spacing: .05em; color: var(--ink-light); white-space: nowrap; z-index: 2; background: rgba(245, 239, 228, .95); padding: 0 .35rem; box-sizing: border-box; }
+
+/* ── LINEAGE COLUMNS ── */
+.dual-col { position: absolute; top: 0; bottom: 0; width: calc(50% - var(--axis-half)); z-index: 1; }
+.dual-col--p { right: 0; width: calc(50% - var(--axis-half)); }
+
+/* ── STRATIGRAPHIC RAILS ── */
+.dual-rail { position: absolute; top: 0; bottom: 0; width: var(--rail-w); min-height: 100%; z-index: 10; border-radius: 3px; overflow: hidden; background: transparent; display: block; }
+.dual-col--p .dual-rail { right: 0; background: transparent; }
+
+/* ── STRATIGRAPHIC BANDS ── */
+.strata-zone { position: absolute; left: 0; width: 100%; min-height: 1px; box-shadow: inset 0 1px 0 rgba(245, 239, 228, .75); }
+.strata-zone--modern { background: var(--gold); }
+.strata-zone--slavic { background: var(--cinnabar); }
+.strata-zone--byzantine { background: #6b3a5c; }
+.strata-zone--thracian { background: var(--accent); }
+.strata-zone--steppe { background: #7a5a8a; }
+.strata-zone--farmer { background: var(--sea); }
+.strata-zone--kofun { background: #d08a5b; }
+.strata-zone--yayoi { background: var(--cinnabar); }
+.strata-zone--jomon { background: var(--east); }
+.strata-zone--hg { background-color: #b9c0c7; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.45) 0px, rgba(255,255,255,.45) 2px, transparent 2px, transparent 8px); }
+.strata-zone--whg { background: #8fa3ac; }
+.strata-zone--ehg { background: #4a7a52; }
+.strata-zone--chg { background: #7a6a4a; }
+.strata-zone--deep { background: var(--ink); }
+.strata-zone--deep2 { background-color: #4a3d31; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.45) 0px, rgba(255,255,255,.45) 2px, transparent 2px, transparent 8px); }
+.strata-zone--grey { background: grey; }
+.strata-tick { position: absolute; left: -4px; width: calc(var(--rail-w) + 8px); height: 2px; background: var(--ink-light); opacity: .9; z-index: 2; }
+.strat-map-wrap { position: relative; width: 100%; max-width: 920px; margin: 0 auto; padding: 0 2rem; box-sizing: border-box; }
+.annotation-lane { position: absolute; left: 2rem; top: 0; bottom: 0; width: 50px; z-index: 5; pointer-events: none; }
+
+/* ── HUNTER-GATHERER SUB-LANES ── */
+.dual-hg-block { position: absolute; top: 0; bottom: 0; z-index: 2; }
+.dual-col--p .dual-hg-block { right: var(--rail-w); }
+.dual-col--m .dual-hg-block { left: var(--rail-w); }
+.dual-hg-lane { position: absolute; top: 0; bottom: 0; width: 5px; border-radius: 2px; overflow: hidden; }
+.dual-hg-lane--0 { left: 0; }
+.dual-hg-lane--1 { left: 5px; }
+.dual-hg-lane--2 { left: 10px; }
+.dual-hg-lane--3 { left: -5px; }
+
+/* ── ANCESTRY CARDS ── */
+.dual-card { --bc: var(--ink-mid); --bw: 3px; --bs: solid; position: absolute; transform: translateY(-50%); width: calc(100% - var(--rail-w) - var(--hg-w) - 60px); min-height: 40px; padding: .45rem .7rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; background: rgba(245, 239, 228, .82); border: none; border-radius: 2px; z-index: 2; }
+.dual-col--p .dual-card { right: calc(var(--rail-w) + var(--hg-w) + var(--card-inset)); width: calc(100% - var(--rail-w) - var(--hg-w) - var(--card-inset) - 8px); border-right: var(--bw) var(--bs) var(--bc); }
+
+/* ── CARD CONTENT ── */
+.band-label { min-width: 0; }
+.band-label strong { display: block; font-size: 1rem; line-height: 1.2; font-weight: 600; }
+.band-label span { display: block; margin-top: .12rem; font-size: .8rem; line-height: 1.25; color: var(--ink-light); }
+.band-distance { flex-shrink: 0; font-family: 'Inter', sans-serif; font-size: .63rem; color: var(--ink-light); white-space: nowrap; }
+.deep-note { flex-basis: 100%; font-size: .66rem; line-height: 1.4; color: var(--ink-light); font-style: italic; }
+
+/* ── CARD TYPES ── */
+.band-slavic { --bc: var(--cinnabar); }
+.band-byzantine { --bc: #6b3a5c; }
+.band-thracian { --bc: var(--accent); }
+.band-modern { --bc: var(--gold); }
+.band-steppe { --bc: #7a5a8a; }
+.band-farmer { --bc: var(--sea); }
+.band-kofun { --bc: var(--accent-light); }
+.band-yayoi { --bc: var(--cinnabar); }
+.band-whg { --bc: #8fa3ac; }
+.band-jomon { --bc: var(--east); }
+.band-ehg { --bc: #4a7a52; }
+.band-chg { --bc: #7a6a4a; }
+.band-deep { --bc: var(--ink); --bw: 4px; background: rgba(28, 22, 16, .2); }
+.band-deep::before { content: ""; position: absolute; inset: 0; background: rgba(245, 239, 228, .82); z-index: -1; }
+.band-deep2 { --bc: #4a3d31; --bw: 4px; background: rgba(28, 22, 16, .2); }
+.band-deep2::before { content: ""; position: absolute; inset: 0; background: rgba(245, 239, 228, .82); z-index: -1; }
+
+/* ── SHARED / BOTH-LINEAGES BAND ── */
+.dual-shared { position: absolute; left: 0; right: 0; width: 85%; transform: translateY(-50%); z-index: 1; display: grid; grid-template-columns: 1fr calc(var(--axis-half) * 2 + 30px) 1fr; align-items: center; min-height: 70px; padding: .45rem .7rem; border-left: none; border-right: 4px solid var(--ink); border-radius: 2px; }
+.dual-field .band-deep { border-left: none; border-right: 4px solid var(--ink); }
+.dual-shared .deep-note { flex-basis: auto; }
+  
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE OPTIMIZATION
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 700px) {
+  html, body { overflow-x: hidden; }
+  .main-content, .cover { width: 100%; margin-left: 0; box-sizing: border-box; }
+  .main-content { padding: 0; }
+  h1 { font-size: clamp(2rem, 9vw, 3rem); line-height: 1.05; }
+  h2 { font-size: 1.35rem; line-height: 1.2; }
+  h3 { font-size: 1.05rem; line-height: 1.25; }
+  p { font-size: 0.92rem; line-height: 1.65; }
+  .cover { padding: 4rem 1.2rem 3rem; text-align: center; }
+  .era-block { padding: 2rem 1.2rem; flex-direction: column; }
+  .era-marker { width: 100%; flex-direction: column; align-items: center; margin-bottom: 1.25rem; gap: 0.6rem; }
+  .era-marker::before { display: none; }
+  .era-content { padding-left: 0; }
+  .summary-image--portrait { width: 130px; margin: 0.4rem auto 0; }
+  .summary-image--portrait img { width: 120px; height: 160px; }
+  .summary-images-container { display: none !important; } /* omit circular images on mobile */
+  .genetic-stratigraphy { padding: 2rem 0.75rem 2.5rem; }
+  .strat-intro { padding: 0 0.5rem; margin-bottom: 1.5rem; }
+  .strat-intro h2 { font-size: 1.3rem; }
+  .strat-intro p { font-size: 0.82rem; line-height: 1.5; }
+  .dual-rail, .dual-hg-block, .annotation-lane { display: none !important; }
+  .dual-field { height: auto !important; position: static; }
+  .dual-card { position: static !important; right: auto !important; left: auto !important; top: auto !important; width: 100% !important; margin: 0 0 1rem 0; padding: 0.7rem 0.85rem; border-left: 3px solid var(--era-line); background: rgba(245,239,228,0.6); border-radius: 0 4px 4px 0; }
+  .dual-shared-gap, .dual-shared .deep-note, .deep-note { display: none; }
+  .dual-head--time { position: static; top: auto; left: auto; font-size: 0.7rem; margin: 0 0 1.2rem; text-align: center; }
+  .lang-bar { padding: 0.4rem 0.6rem; gap: 0.3rem; }
+  .lang-btn { padding: 0.3rem 0.5rem; font-size: 0.65rem; }
+ .genetic-stratigraphy { overflow: visible; padding: 2rem 0.75rem 2.5rem; }
+
+  /* Kill the fixed height and absolute layout */
+  .dual-field { height: auto !important; min-height: 0 !important; position: relative !important; }
+
+  /* Hide only the pure decorative / absolute pieces */
+  .dual-rail,
+  .dual-hg-block,
+  .annotation-lane,
+  .dual-marker,
+  .marker-left,
+  .marker-bc { display: none !important; }
+
+  /* Force cards into normal document flow */
+  .dual-col { position: static !important; width: 100% !important; height: auto !important; }
+  .dual-card,
+  .dual-shared { 
+    position: static !important; 
+    top: auto !important; 
+    right: auto !important; 
+    left: auto !important; 
+    transform: none !important; 
+    width: 100% !important; 
+    margin: 0 0 1rem 0 !important;
+    display: block !important;
+  }
+
+  .summary-images-container { display: none !important; }
+  .dual-head--time { position: static; text-align: center; margin-bottom: 1rem; }
+}
+  
+@media print{.nav-sidebar,.lang-bar{display:none}.main-content,.cover{margin-left:0}}
+@media(max-width:900px){.nav-sidebar{display:none}.main-content,.cover{margin-left:0}.era-block{padding:2rem 1.5rem;flex-direction:column}.era-marker{width:100%;flex-direction:row;padding-top:0}.era-marker::before{display:none}.era-content{padding-left:0}.two-col{grid-template-columns:1fr}}
+
+/* story panels: no fill; four frame lines in the layer colour that run past the corners */
+body{color:var(--ink)}
+.era-block{--ext:.5rem;--lw:1px}
+.era-content .story-panel{position:relative;background:none;color:var(--ink);padding:1.5rem 1.7rem 1.35rem;margin-top:.55rem}
+.era-content .story-panel::after{content:"";position:absolute;inset:-3px;background:color-mix(in srgb,var(--pc)5%,transparent);z-index:-1;pointer-events:none;}
+.era-content .story-panel::before{content:"";position:absolute;inset:calc(-1 * var(--ext));pointer-events:none;background:
+ linear-gradient(var(--pc),var(--pc)) left 0 top var(--ext)/100% var(--lw) no-repeat,
+ linear-gradient(var(--pc),var(--pc)) left 0 bottom var(--ext)/100% var(--lw) no-repeat,
+ linear-gradient(var(--pc),var(--pc)) left var(--ext) top 0/var(--lw) 100% no-repeat,
+ linear-gradient(var(--pc),var(--pc)) right var(--ext) top 0/var(--lw) 100% no-repeat}
+.era-content .story-panel h2{color:var(--ink);font-size:1.3rem;line-height:1.25;margin-bottom:.9rem}
+.era-content .story-panel p{color:var(--ink);font-size:1rem;line-height:1.85;margin-bottom:1rem}
+.era-content .story-panel a{color:var(--accent);text-underline-offset:3px}
+.era-content .story-panel .sure{font-family:'Inter',sans-serif;font-size:.78rem;color:var(--ink-mid);display:flex;align-items:center;gap:.65rem;margin:.2rem 0 0}
+.meter{display:inline-flex;gap:3px;flex:none}
+.story-panel .meter i{width:.95rem;height:.38rem;background:var(--ink);opacity:.2;border-radius:1px}
+.story-panel .m3 i,.story-panel .m2 i:nth-child(-n+2),.story-panel .m1 i:first-child{opacity:.85}
+.era-block>.era-marker>.era-dot{background:var(--pc);box-shadow:0 0 0 3px var(--pc)}
+.pn-s_continental{--pc:var(--cinnabar)}
+.pn-s_summary{--pc:var(--sea)}
+.pn-s_surface{--pc:var(--stone)}
+.pn-s_modern{--pc:var(--gold)}
+.pn-s_medieval{--pc:var(--cinnabar)}
+.pn-s_bronze{--pc:var(--steppe)}
+.pn-s_neolithic{--pc:var(--sea)}
+.pn-s_mesolithic{--pc:var(--ink-light)}
+.pn-s_archaic{--pc:var(--accent)}
+.pn-s_surprises{--pc:var(--accent-light)}
+.pn-s_snps{--pc:var(--gold)}
+.pn-s_synthesis{--pc:var(--ink-mid)}
+.curious-label{display:flex;align-items:center;gap:.8rem;margin:2rem 0 1.3rem;font-family:'EB Garamond',Georgia, serif;font-style:italic;font-size:.82rem;font-weight:600;color:var(--accent)}
+.curious-label::after{content:"";flex:1;border-top:1px dotted var(--ink-light)}
+.disclaimer a{color:var(--accent)}
+@media(max-width:900px){.era-block{--ext:.9rem}.era-content .story-panel{margin-top:0}}
+.band-comparative{--bc:#9a8a6a;--bs:dashed}
+.pn-s_methods{--pc:var(--sea)}
+
+.pn-s_fingerprint{--pc:var(--gold)}
+.pn-s_paternal{--pc:var(--east)}
+.pn-s_historic{--pc:var(--cinnabar)}
+.pn-s_jomon{--pc:var(--ink-light)}
+</style>
+</head>
+<body>
+<div class="lang-bar">
+  <a class="lang-btn" href="ancestry_deep_narrative_Akito.html">EN</a>
+  <a class="lang-btn" href="ancestry_deep_narrative_Akito_bg.html">БГ</a>
+  <a class="lang-btn lang-btn--active" href="ancestry_deep_narrative_Akito_ja.html">日本語</a>
+</div>
+  <nav class="nav-sidebar">
+    <h4>発掘</h4>
+    <a href="#s_summary" class="nav-link">要約</a>
+    <a href="#s_surface" class="nav-link"> 層0 — 表層</a>
+    <a href="#s_fingerprint" class="nav-link"> 層1 — 現代集団</a>
+    <a href="#s_paternal" class="nav-link"> 層2 — 父系</a>
+    <a href="#s_historic" class="nav-link"> 層3 — 農耕民と国家の担い手</a>
+    <a href="#s_continental" class="nav-link"> 層4 — 大陸のルーツ</a>
+    <a href="#s_jomon" class="nav-link"> 層5 — 縄文</a>
+    <a href="#s_archaic" class="nav-link"> 層6 — 古代人類</a>
+    <hr class="nav-divider">
+    <a href="#s_surprises" class="nav-link">注目すべき発見</a>
+    <a href="#s_snps" class="nav-link">祖先SNPマーカー</a>
+    <a href="#s_synthesis" class="nav-link">全体像</a>
+    <a href="#s_methods" class="nav-link">付録：方法とデータ</a>
+  </nav>
+
+<div class="main-content">
+
+<div class="cover">
+  <p class="cover-eyebrow">深層祖先記録</p>
+  <h1>ノセ・アキト</h1>
+  <p class="cover-sub">一つのゲノムの考古学的発掘</p>
+  <p class="cover-sub2">東アジア · 日本列島 · データが語れることと語れないこと</p>
+  <div class="cover-meta">
+    <div class="cover-stat">
+      <span class="cover-stat-val">O1b2a1</span>
+      <span class="cover-stat-label">父系（Y-DNA、ファイルから直接読み取り）</span>
+    </div>
+    <div class="cover-stat">
+      <span class="cover-stat-val">593,345</span>
+      <span class="cover-stat-label">生ファイル内のDNA位置</span>
+    </div>
+    <div class="cover-stat">
+      <span class="cover-stat-val">7</span>
+      <span class="cover-stat-label">時代の層</span>
+    </div>
+    <div class="cover-stat">
+      <span class="cover-stat-val">2026年12月</span>
+      <span class="cover-stat-label">作成日</span>
+    </div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <strong>資料出典と方法：</strong>これはアキト自身のMyHeritage生DNAファイル（形式MHv1.0、低カバレッジ全ゲノムシーケンス、ヒト参照ゲノムbuild 37、順方向鎖、Y染色体の8,447位置を含む593,345位置、ミトコンドリアゲノムは0位置）の独立した分析です。三種類の結果がそのファイルから直接読み取られています。父系のY染色体ハプログループ（オープンソースのyhaploプログラムをISOGG 2016系統樹に対して実行して判定）、単一遺伝子の遺伝子型の一覧、そして公表されているネアンデルタール人・デニソワ人の変異カタログとの一致数です。四つの一般的な混合計算機（HarappaWorldとEurogenes K13・K15・K36）からシミュレーションしたGlobal25形式の座標を、Global25のスケール済み集団平均（現代1,083行、古代1,916行）と直線距離で比較しました。座標は生ファイルから投影したものではなくシミュレーションであるため、すべての距離は近似的で、数百分の一程度の誤差の幅があります。古代人類の数は、Vespasiani et al.（2022）のカタログとの照合から得ました。<strong>混合モデルも祖先のパーセンテージも報告していません</strong>。また、シートにない集団（弥生時代のサンプル、沖縄・琉球人の平均）は比較せず、その空白を埋める数値を作ることもしていません。古代DNAと集団史に関する記述は公表された文献に基づくもので、アキトに対する測定値ではなく背景情報として示しています。遺伝的な類似性は家系図上の血縁関係ではなく、ここに示すどの結果も文字どおりの祖先のパーセンテージではありません。MyHeritageの推定は同社独自のもので、再現していません。付録には、すべてのデータセット、確認作業、限界、そしてどの結論が測定されたもの・参照データに基づくもの・未解決のものかの監査を示しています。主な参考文献：Hammer et al. 2006、Cooke et al. 2021、Poznik 2016、Yoshiura et al. 2006、Kamberov et al. 2013。作成：2026年12月
+</div>
+
+<!-- ══ EXECUTIVE SUMMARY ══ -->
+
+<div class="era-block pn-s_summary" id="s_summary">
+  <div class="era-marker">
+    <span class="era-dot era-dot--special"></span>
+    <span class="era-label">発掘の前に<br>要約</span>
+    <div class="summary-image summary-image--portrait">
+      <img src="images/akito.webp" alt="アキト" width="160" height="210">
+      <span class="summary-image-text">アキト<br>ノセ</span>
+    </div>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>上空からの眺め</h2>
+<div class="story"><p>アキトのDNA検査は、短い一覧として返ってきました：日本人91.3%、中国人8.7%。この報告書は、その一覧を発掘の最上部とみなし、その下に何が横たわっているのかを問います。正直な答えは三つの段階に分かれ、以下のすべての発見には、そのうちの一つが付いています。<strong>DNAファイルから直接読み取ったもの</strong>、<strong>外部の参照データと並べて初めて意味を持つもの</strong>、そして今も<strong>未解決のもの</strong>です。</p><p>三つの結果は確かです。父系は、日本と韓国の男性に多いY染色体の枝（O1b2a1、先端のマーカーはO-CTS713）に属しています。十個の単一遺伝子の検査は、すべて東アジア系祖先と一致します。そしてゲノム全体の座標は、一つの狭い近傍に位置しています。韓国人、日本人、加耶時代の韓国・金海、古墳時代の本州は、いずれも彼から約0.02〜0.03以内にあり、互いに近すぎて順位をつけられません。この報告書が行わないのは、彼が縄文、弥生、古墳時代の祖先をどれだけ持っているかを述べることです。距離は割合ではなく、混合モデルも実行していません。さらに深いところでは、カタログとの照合により、彼のファイルにネアンデルタール人との一致が233位置、デニソワ人との一致が179位置見つかりました。これらは数であって、パーセンテージではありません。</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>近傍についてはほぼ確実。より細かい層は未解決</p></div></div>
+
+<!-- ══ GENETIC STRATIGRAPHY ══ -->
+
+    <section class="genetic-stratigraphy">
+      <div class="strat-intro">
+        <span class="strat-kicker">年代マップ</span>
+        <h2>遺伝的層序</h2>
+        <p>このプロフィールを位置づける日本の集団史の層と、それぞれで何が測定されたか。</p>
+        <p>
+          <strong>上が現在、下が最も深い過去です。</strong>色付きの縦の列は、この報告書の語りの順序を表すもので、暦上の正確な開始・終了年ではありません。層は、公表されている日本人の起源モデル——縄文の基層、弥生の大陸系の層、そして後の東アジア系の到来——に沿っています。各カードは、アキトについて実際に分かっていることを示します。参照シートに対応するサンプルがある場合は、シミュレーションによる彼の座標からの距離を、ない場合はその旨を簡潔に記しています。どのカードも祖先のパーセンテージではありません。
+        </p>
+      </div>
+
+      <div class="strat-map-wrap">
+
+        <div class="dual-field">
+
+          <!-- images -->
+          <div class="summary-images-container" style="row-gap:9rem;">
+            <span class="era-dot era-dot--special"></span>
+            <div class="summary-image">
+              <img src="images/yayoi.webp" alt="弥生系" width="130" height="130" loading="lazy">
+              <span class="summary-image-text">弥生系<br>祖先</span>
+            </div>
+            <div class="summary-image">
+              <img src="images/henan.webp" alt="朝鮮半島と日本列島の参照集団" width="130" height="130" loading="lazy">
+              <span class="summary-image-text">朝鮮半島<br>と<br>日本列島<br>の参照集団</span> 
+            </div>
+            <div class="summary-image">
+              <img src="images/jomon.webp" alt="縄文系" width="130" height="130" loading="lazy">
+              <span class="summary-image-text">縄文系<br>祖先</span>
+            </div>
+            <div class="summary-image">
+              <img src="images/neanderthal01.webp" alt="ネアンデルタール人" width="130" height="130" loading="lazy">
+              <span class="summary-image-text">ネアンデルタール系<br>祖先</span>
+            </div>
+            <div class="summary-image">
+              <img src="images/denisovan.webp" alt="デニソワ人" width="130" height="130" loading="lazy">
+              <span class="summary-image-text">デニソワ系<br>祖先</span>
+            </div>
+            <span class="era-dot era-dot--special"></span>
+          </div>
+          <!-- images end -->
+
+          <div class="dual-marker">
+            <div class="marker-left" style="top:5.5%;"></div>
+            <span style="top:0%;">時間<br>↓</span>
+          </div>
+          <div class="dual-marker">
+            <div class="marker-left" style="top:5.5%;"></div>
+            <span style="top:5.5%;">現在</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-left" style="top:13%;"></div>
+            <span style="top:13%;">西暦約3〜7世紀</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-left" style="top:19.5%;"></div>
+            <div class="marker-left" style="top:28.5%;"></div>
+            <span style="top:19.5%;">紀元前約300年〜西暦300年</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-bc" style="top:34.75%;"></div>
+            <div class="marker-bc" style="top:36.25%;"></div>
+            <span style="top:35.5%;">~</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-bc" style="top:54.75%;"></div>
+            <div class="marker-bc" style="top:56.25%;"></div>
+            <span style="top:55.5%;">~</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-left" style="top:45.5%;"></div>
+            <span style="top:45.5%;">約1万6000年前</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-left" style="top:63.5%;"></div>
+            <span style="top:63.5%;">約5万〜6万年前</span>
+          </div>
+
+          <div class="dual-marker">
+            <div class="marker-left" style="top:79.5%;"></div>
+            <span style="top:79.5%;">約6万〜7万年前</span>
+          </div>
+
+          <div class="dual-shared band-deep" style="top:63.50%;">
+            <div class="band-label">
+              <strong>ネアンデルタール人との混血</strong>
+              <span>約5万〜6万年前 · アフリカ以外では、ゲノムの平均約1〜2%という集団レベルの値</span>
+              <span class="band-epoch">混血の時期：約5万〜6万年前</span>
+            </div>
+            <div class="dual-shared-gap"></div>
+            <div class="deep-note">
+              アフリカ以外にルーツを持つほぼすべての人に共通しています。アキトのファイルのカタログ照合：カバーされた1,070位置のうち233位置が一致（層6を参照）。数であり、パーセンテージではありません。</div>
+          </div>
+
+          <div class="dual-shared band-deep2" style="top:79.50%;">
+            <div class="band-label">
+              <strong>デニソワ人関連のシグナル</strong>
+              <span>約6万〜7万年前 · 東アジアの集団で報告されているごくわずかな痕跡</span>
+              <span class="band-epoch">深い祖先 · カタログの数のみ（層6）</span>
+            </div>
+            <div class="dual-shared-gap"></div>
+            <div class="deep-note">
+              アキトのファイルのカタログ照合：カバーされた428位置のうち179位置が一致し、そのうち情報量の多い派生型は17位置のみ（層6を参照）。</div>
+          </div>
+
+          <div class="dual-col dual-col--p" style="--hg-w:15px;">
+            <div class="dual-rail">
+              <div class="strata-zone strata-zone--modern" style="top:0.00%;height:13.00%;" title="東アジアの現代の連続体 · 紀元前約300年〜現在に形成"></div>
+              <div class="strata-zone strata-zone--kofun" style="top:11.00%;height:4.00%;" title="古墳時代の大陸からの渡来者 · 西暦約3〜7世紀"></div>
+              <div class="strata-zone strata-zone--yayoi" style="top:15.00%;height:8.00%;" title="弥生の大陸系の層 · 紀元前約300年〜西暦300年"></div>
+              <div class="strata-zone strata-zone--jomon" style="top:23.00%;height:11.75%;" title="縄文狩猟採集民 · 約1万6000〜2300年前"></div>
+              <div class="strata-zone strata-zone--jomon" style="top:36.25%;height:18.50%;" title="縄文狩猟採集民 · 約1万6000〜2300年前"></div>
+              <div class="strata-zone strata-zone--jomon" style="top:56.25%;height:7.25%;" title="縄文狩猟採集民 · 約1万6000〜2300年前"></div>
+              <div class="strata-zone strata-zone--deep" style="top:63.50%;height:16.00%;" title="ネアンデルタール人との混血 · 約5万〜6万年前"></div>
+              <div class="strata-zone strata-zone--deep2" style="top:79.50%;height:21.00%;" title="デニソワ人関連のシグナル · 深い祖先、未測定"></div>
+            </div>
+            <div class="strata-tick" style="top:28.50%; left:auto; right:-4px; z-index:11;" title="父系 O1b2a1 · 文献上の仮説のみ"></div>
+
+            <div class="dual-card band-modern" style="top:5.50%; right:80%; width:70%;">
+              <div class="band-label">
+                <strong>現代の基準点 · 韓国人と日本人はほぼ同点</strong>
+                <span>最も近い現代集団、実質的に同点 · 満洲族と漢族はさらに遠い · G25 = 遺伝的距離（小さいほど近い）</span>
+                <span class="band-epoch">連続体の形成：紀元前約300年〜現在</span>
+              </div>
+              <div class="band-distance">G25: 0.026 韓国人 / 0.027 日本人（模擬）</div>
+            </div>
+
+            <div class="dual-card band-kofun" style="top:12.50%; right:100%; width:70%;">
+              <div class="band-label">
+                <strong>古墳時代の渡来者</strong>
+                <span>墳丘墓の時代 · 古墳時代の本州と金海（加耶時代の韓国）はほとんど重なり合っている</span>
+                <span class="band-epoch">古墳時代：西暦約3〜7世紀</span>
+              </div>
+              <div class="band-distance">G25: 0.019 金海 / 0.022 Kofun.SG（模擬）</div>
+            </div>
+
+            <div class="dual-card band-yayoi" style="top:20.00%; right:120%; width:70%;">
+              <div class="band-label">
+                <strong>弥生の層 · 稲作民</strong>
+                <span>約2300年前 · 大陸の水田稲作が列島に到達</span>
+                <span class="band-epoch">弥生時代：紀元前約300年〜西暦300年</span>
+              </div>
+              <div class="band-distance">参照シートに弥生の行はありません</div>
+            </div>
+
+            <div class="dual-card band-comparative" style="top:29.00%; right:100%; width:70%;">
+              <div class="band-label">
+                <strong>父系 · O1b2a1</strong>
+                <span>アキトのファイルから読み取り · 日本と韓国に関連する父系。弥生時代の大陸からの移住との関連の可能性は、歴史上の仮説にとどまります。</span>
+                <span class="band-epoch">Yの枝の拡大は約4000年前と推定</span>
+              </div>
+              <div class="band-distance">測定：派生型マーカー239個、矛盾0</div>
+            </div>
+
+            <div class="dual-card band-jomon" style="top:45.50%; right:120%; width:70%;">
+              <div class="band-label">
+                <strong>縄文狩猟採集民</strong>
+                <span>列島で最も古くから知られる定住集団 · 日本人祖先の深い基層と考えられる</span>
+                <span class="band-epoch">縄文時代：約1万6000〜2300年前</span>
+              </div>
+              <div class="band-distance">G25: 0.168–0.175（模擬） · Y系統：縄文型ではない</div>
+            </div>
+
+          </div> <!-- end dual-col -->
+        </div> <!-- end dual-field -->
+      </div> <!-- end strat-map-wrap -->
+    </section>
+
+
+<div class="curious"><p class="curious-label">発掘</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">発掘全体が示すもの</h3>
+
+    <p class="descent-note">以下、七つの層が続きます。それぞれ前の層より深くなっていきます。まず、発掘全体を一度に見渡し、それぞれの発見がどの段階に属するかを示します。</p>
+
+    <p>表層には会社の推定があります。その下で、アキトのファイルは検証できる三つのことを示します。父系：Y染色体の8,447位置のうち7,179位置が読み取られ、彼をO1b2a1に位置づけます。この枝を定義するマーカー239個が派生型で、矛盾するものは一つもありません。単一遺伝子の位置：十のうち東アジア系祖先と矛盾するものはなく、三つ（EDAR、ABCC11、OCA2）は東アジアに集中している変異です。そしてゲノム全体の座標を、Global25の参照シートと比較したものです。</p>
+
+    <p>現代の集団と並べると、アキトの混合座標は韓国人から0.026、日本人から0.027、満洲族から0.036の位置にあり、漢族の集団はさらに遠く（0.040以上）にいます。古代のサンプルでは、加耶時代の韓国・金海（0.019と0.020）と古墳時代の本州（0.022）が最も近い位置にあります。座標のもとになった計算機どうしの食い違いは、これらの差より大きいため、先頭グループの順序は未解決です。その向こうでは、縄文のサンプルが0.168〜0.175にあり、ここまでに挙げたどれよりもはるかに遠い位置です。これは距離であって割合ではありません。混合モデルは実行しておらず、シートには弥生や琉球の行がありません。</p>
+
+    <table class="dist-table">
+      <thead><tr><th>層</th><th>根拠</th><th>確からしさ</th></tr></thead>
+      <tbody>
+        <tr><td>0 · 表層</td><td>MyHeritage独自の推定</td><td>会社の推定。ここでは再現していません</td></tr>
+        <tr><td>1 · 現代集団</td><td>シミュレーション座標とGlobal25の現代集団平均との比較</td><td>参照データに基づく。近似的。先頭は同点</td></tr>
+        <tr><td>2 · 父系</td><td>ファイルから読み取ったYマーカー、ISOGG 2016系統樹</td><td>直接読み取り。解釈は文献による</td></tr>
+        <tr><td>3 · 農耕民と国家の担い手</td><td>古墳、金海、ナガバカ、黄河のサンプルとの距離。公表された研究</td><td>参照データに基づく。弥生はシートにない</td></tr>
+        <tr><td>4 · 大陸のルーツ</td><td>黄河および北東アジアのサンプルとの距離。ストレステスト</td><td>参照データに基づく。わずかな大陸寄り、特定の供給源なし</td></tr>
+        <tr><td>5 · 縄文</td><td>縄文のサンプルとの距離。ファイルでのYマーカー確認</td><td>距離と一つの系統検査。割合は未解決</td></tr>
+        <tr><td>6 · 古代人類</td><td>彼のファイルとVespasiani et al. 2022のカタログとの照合</td><td>数は測定済み。古代人類由来の祖先の量は未測定</td></tr>
+        <tr><td>祖先SNPマーカー</td><td>ファイルから読み取った十の単一遺伝子位置</td><td>直接読み取り</td></tr>
+      </tbody>
+    </table>
+
+    <div class="insight-box">
+      <span class="insight-label">この報告書の読み方</span>
+      <strong>直接読み取り</strong>とは、結果がアキト自身のDNAの文字と、公表された系統樹や表から得られたことを意味します。<strong>参照データに基づく</strong>とは、外部の集団データに依存することを意味し、そのデータは出典を示す必要があり、固有の限界を持ちます。<strong>未解決</strong>とは、証拠だけでは決着がつかず、報告書も無理に答えを出さないことを意味します。この報告書のどの数値も、祖先のパーセンテージではありません。
+    </div>
+
+    <p style="margin-top:1.5rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>要点：</strong>確かな発見は、父系の枝、東アジア型の単一遺伝子のパターン、そして日本人と韓国人の近傍にあるという位置です。そのうち、どの隣人が最も近いか、そして層ごとの割合は、未解決のままです。</span></p>
+</div></div>
+  </div>
+</div>
+
+<!-- ══ LAYER 0 ══ -->
+
+<div class="era-block pn-s_surface" id="s_surface">
+  <div class="era-marker">
+    <span class="era-dot era-dot--ancient"></span>
+    <span class="era-label">層0<br>表層</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>箱のラベルは、いちばん面白くない部分です</h2>
+<div class="story"><p>検査結果は次の通りです。日本人91.3%、中国人8.7%。だからといって、アキトに中国人の祖父母がいるわけではありません。検査は彼のDNAを今生きている人々と比べ、誰に似ているかを報告しているだけです。ここでの「中国人」は、彼のプロフィールの一部が日本人の参照集団よりも大陸の参照集団に似ている、という意味です。これは日本の出身者によくあることで、日本人の祖先には、過去2300年の間に渡来した大陸の農耕民が含まれているからです。</p><p>同じDNAを別の検査にかければ、ラベルは変わります。DNAは変わりません。だからラベルは脇に置いて、発掘を始めます。</p><p class="sure"><span class="meter m3"><i></i><i></i><i></i></span>ラベルの説明としては確か。ラベルそのものは発見ではない</p></div></div>
+
+<div class="curious"><p class="curious-label">発掘</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">ラベルが伝えていること — そして伝えていないこと</h3>
+    <p>すべての発掘は表層から始まります。ここでの表層は、標準的なDNA検査が返してくる民族推定であり、この報告書全体の中で最も信頼性の低い部分です。このキットに対するMyHeritageの推定は次の通りです：</p>
+
+    <table class="dist-table">
+      <thead><tr><th>グループ</th><th>推定</th><th>挙げられたパネルのクラスター</th></tr></thead>
+      <tbody>
+        <tr><td>日本人</td><td class="dist-val">91.3%</td><td>日本（沖縄） · 日本と韓国 #5 · 日本と韓国 #2</td></tr>
+        <tr><td>中国人</td><td class="dist-val">8.7%</td><td>記載なし</td></tr>
+      </tbody>
+    </table>
+
+    <p>MyHeritageは、追加の遺伝的グループも二つ挙げています。ベトナム、インドネシア、フィリピン、カンボジア、タイ、マレーシアをまとめたグループと、ベトナム単独のグループです。これらは主要な推定とは別に示されており、確信度の表示は、貼り付けられた結果からは読み取れませんでした。これらは、アルゴリズムがごく小さなシグナルに付けた名前にすぎません。それらの地域に祖先がいる証拠ではなく、この報告書もそのようには扱っていません。</p>
+
+    <p><strong>「日本人（日本、沖縄）」</strong>は、アキトのDNAが最もよく一致する、会社の参照クラスターの名前です。それは会社が作ったパネルを表すもので、家系上の出身地ではなく、それだけで琉球列島を指すわけでもありません。番号付きの二つの「日本と韓国」クラスターは、そのパネル内のさらに細かい下位グループと思われますが、定義が詳しく公表されていないため、ここでは地域としては読みません。<strong>「中国人（8.7%）」</strong>は、彼のプロフィールの一部が、会社の中国パネルに似ているという意味です。これは現代の日本人が一般に持つ大陸系祖先と一致しますが、中国人の祖先の数を数えたものではなく、8.7%が日本出身の人として高いか低いかを、この報告書は判断できません。</p>
+
+    <div class="plain-box">
+      <span class="plain-label">結論</span>
+      正しく読めば、MyHeritageの結果が語ることは一つです。彼のDNAは、ほかのどの集団よりもはるかに日本人の参照集団に似ており、それに加えて大陸寄りの小さな割合がある、ということです。正確なパーセンテージはMyHeritageのパネルのものであり、別のツールを使えば変わります。
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>要点：</strong>ラベルは発見そのものではありません。国名は現代の参照用タグであり、家系図ではありません。</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_fingerprint" id="s_fingerprint">
+  <div class="era-marker">
+    <span class="era-dot "></span>
+    <span class="era-label">層1<br>現代<br>集団</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>指紋と、それが似ている顔</h2>
+<div class="story"><p>アキトのDNAは、25個の数字による指紋として要約でき、アジア各地の集団の同じ指紋と比較できます。最も近いのは韓国人と日本人の集団で、ほとんど同点です。次に満洲族の集団が続き、北方の漢族の集団はさらに遠い位置にあります。南方の漢族の集団ははるかに遠くにいます。</p><p>同点は本物です。指紋を作ったツールどうしの食い違いは、日本人と韓国人の差より大きいため、安全な読み方は「日本人に最も近い」ではなく、「日本人と韓国人の近傍にいる」です。</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>近傍についてはほぼ確実。正確な順位は未解決</p></div></div>
+
+<div class="curious"><p class="curious-label">発掘</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">座標が位置する場所</h3>
+    <p>アキトのファイル一式には、広く使われている四つの混合計算機（HarappaWorldとEurogenes K13・K15・K36）から作られた座標が含まれ、25個の数字からなる一つの「合意」行にまとめられています。指紋のようなものと考えてください。Global25の枠組みは、すべての集団に同じ種類の25個の数字の行を与え、二つの行の距離が、どれだけ似ているかを表します。小さいほど近く、約0.03未満は非常に近い一致とみなされます。</p>
+
+    <p>アキトの座標から現代の参照集団（1,083行）までの距離：</p>
+
+    <table class="dist-table">
+      <thead><tr><th>集団</th><th>距離</th></tr></thead>
+      <tbody>
+        <tr><td>韓国人（Antu）</td><td class="dist-val">0.0255</td></tr>
+        <tr><td>韓国人</td><td class="dist-val">0.0256</td></tr>
+        <tr><td>日本人</td><td class="dist-val">0.0266</td></tr>
+        <tr><td>満洲族</td><td class="dist-val">0.0363</td></tr>
+        <tr><td>漢族（山西）</td><td class="dist-val">0.0393</td></tr>
+        <tr><td>漢族（河南）</td><td class="dist-val">0.0400</td></tr>
+        <tr><td>漢族（山東）</td><td class="dist-val">0.0403</td></tr>
+        <tr><td>漢族（福建）</td><td class="dist-val">0.0779</td></tr>
+        <tr><td>漢族（広東）</td><td class="dist-val">0.1028</td></tr>
+      </tbody>
+    </table>
+
+    <p>最も近い三つは、韓国人（Antu）、韓国人、日本人で、互いの差は0.001以内です。これは優劣をつけるには小さすぎる差です。座標のもとになった計算機どうしが、それ以上に食い違っているからです。四つのうち三つは、単独で日本人を一位にしますが、残る一つは北方の中国人と満洲族の集団のほうに傾きます。最も細かい次元を除いて比較をやり直すと、日本人が一位になります（0.018、次が韓国人（Antu）で0.024）。したがって安全な読み方は、アキトは日本人と韓国人の近傍にあり、日本人が先という見方が有力だが確立されてはいない、というものです。満洲族の集団がそれに続き（0.036）、北方の漢族の集団がその次（0.040）で、南方の漢族の集団ははるかに遠くにいます（福建と広東で0.078と0.103）。</p>
+
+    <div class="insight-box">
+      <span class="insight-label">行っていないこと</span>
+      参照シートには沖縄や琉球人の平均が含まれていないため、南の問いはここでは検証できません。混合モデルは実行していません。計算機からシミュレーションした座標では確実に扱えず、当てはめた重みが祖先のパーセンテージとして読まれかねないからです。生ファイルから直接投影した座標が、シミュレーションのものに取って代わり、最も有益な次のステップになります。混合座標に関する技術的な確認は、付録にあります。
+    </div>
+
+    <div class="plain-box">
+      <span class="plain-label">簡単に言うと</span>
+      25個の数字に要約されたアキトのDNAは、日本人と韓国人の参照集団が共有する近傍に位置し、満洲族と北方の漢族の集団がその次で、南方の漢族の集団ははるかに遠くにいます。その近傍の中では、数字は最も近い一つの集団を選びません。
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>要点：</strong>日本人と韓国人の近傍にあるプロフィールで、漢族と満洲族の集団はさらに遠い位置にあります。日本人が先という見方が有力ですが、確立はされていません。</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_paternal" id="s_paternal">
+  <div class="era-marker">
+    <span class="era-dot era-dot--mid"></span>
+    <span class="era-label">層2<br>父系</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>一本の糸を、最後までたどる</h2>
+<div class="story"><p>どの男性も、Y染色体を父親から受け継ぎ、父親は自分の父親から受け継ぎ、さらにそのように続いています。アキトのファイルにはそれが含まれており、これを読むことは、このデータだけで正しくできる数少ないことの一つです。それは彼の父系を、先端近くにマーカーO-CTS713を持つ、O1b2a1という枝に位置づけます。この枝に至る道筋にある239個のマーカーは、すべて変異した状態で、矛盾するものは一つもありません。</p><p>この枝は、日本と韓国の男性の間で一般的です。研究者は、これを大陸からの稲作民の到来と結びつけてきましたが、それは一つの家系についての根拠のある推測であり、アキトの祖先全体についての測定ではありません。</p><p class="sure"><span class="meter m3"><i></i><i></i><i></i></span>確か。DNAから直接読み取り。弥生との関連は仮説</p></div></div>
+
+<div class="curious"><p class="curious-label">発掘</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">判定の短い解説</h3>
+    <p>Y染色体は父から息子へほとんど変わらずに伝わるため、その変異は男系の枝分かれした系統樹をつくります。アキトのファイルにはY染色体の8,447位置があり、そのうち7,179位置が読み取れました。系統樹を根元からたどると、O1b2a1へ至る道筋の枝を定義するマーカー239個のすべてが変異した状態で、ほかの枝のマーカーは一つもそうではありません。これが、きれいな判定の姿です。</p>
+
+    <p>この枝は日本と韓国で一般的で、中国の大部分ではまれです。2006年のHammer et al.の大規模な調査では、日本で二つのY系統が優勢でした。D（日本人男性の34.7%、縄文に関連するもの）とO（51.8%）です。そのサブクレードO-47zは、アキトのO1b2a1に相当し、拡大を始めたのはわずか約4000年前と推定され、彼らは弥生とともに到来したと示唆しました。別のサブクレードは韓国でより一般的です。韓国人男性の約31%が、より広いO1b2の系統に属しています。</p>
+
+    <p>その弥生との関連は、現代の分布と年代推定に基づく仮説であり、その時代の古代Y染色体に基づくものではなく、その後の古代DNAは古墳時代の第三の波を加えました（Cooke et al. 2021）。どの波がどの枝をもたらしたかは、未解決のままです。判定では、この枝の古典的なマーカーのいくつかが、アレイにないため確認できていません。隣接するマーカーが位置づけを支えています（詳細は付録）。</p>
+
+    <div class="insight-box">
+      <span class="insight-label">一本のY染色体が語れることと語れないこと</span>
+      父系は、何千もの糸のうちの一本です。数十世代さかのぼると、人には何千人もの祖先がいますが、Y染色体は父の父の父の線だけをたどります。そのためO1b2a1は、ゲノムの残りにおける縄文、弥生、古墳時代の祖先の割合について<em>何も</em>語りません。
+    </div>
+
+    <div class="plain-box">
+      <span class="plain-label">簡単に言うと</span>
+      アキトの父系は、日本と韓国で一般的な男系の家系図の枝にあり、文献では通常、約2300年前の稲作民の到来と結びつけられています。その関連は根拠のある推測であって証拠ではなく、一本の系統について述べているにすぎません。
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>要点：</strong>DNAからの確かな判定。弥生時代の到来は、最も裏付けのある、しかし未証明の物語であり、ゲノムの残りについては何も語りません。</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_historic" id="s_historic">
+  <div class="era-marker">
+    <span class="era-dot era-dot--mid"></span>
+    <span class="era-label">層3<br>農耕民と<br>国家の担い手</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>大陸からの二つの波、そして海峡の向こうにあるクラスター</h2>
+<div class="story"><p>約2300年前、水田稲作が大陸から列島に到達しました（弥生時代）。およそ3世紀から7世紀の古墳時代には、墳丘墓と最初の中央集権国家とともに、大陸からの第二の波が到来しました。2021年の古代ゲノム12個体の研究は、現代の日本人が三つの要素、すなわち縄文、弥生の農耕民、そして後の東アジア系渡来者を併せ持つと主張しています。</p><p>アキトの座標は、約1700年前の緊密な三つ組に最も近い位置にあります。加耶時代の韓国・金海の二人（0.019と0.020）と古墳時代の本州（0.022）です。これは公表されている歴史と一致します。どの層がどれだけ大きいかは分からず、参照シートには弥生のサンプルがないため、農耕民の層だけを位置づけることはできません。</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>近傍についてはほぼ確実。層の大きさと弥生は未解決</p></div></div>
+
+<div class="curious"><p class="curious-label">発掘</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">公表されている全体像</h3>
+    <p>考古学者は、日本の先史時代を、縄文（狩猟採集漁撈民、約1万6000〜3000年前）、弥生（紀元前約300年から西暦300年までの水田稲作）、古墳（墳丘墓と国家形成の時代、西暦3〜7世紀ごろ）に区分します。以前の「二重構造」モデルは、本土の現代日本人は縄文と弥生の混合だと述べていました。2021年の古代ゲノム12個体の研究は、第三の層を加えました。古墳時代の後の東アジア系祖先の流入です。</p>
+
+    <table class="dist-table">
+      <thead><tr><th>研究</th><th>サンプル</th><th>分かったこと</th></tr></thead>
+      <tbody>
+        <tr><td>Cooke et al. 2021, <em>Science Advances</em> 7: eabh2419</td><td>新たに解読された日本の古代ゲノム12個体（縄文、弥生、古墳時代）</td><td>現代の日本人は、三つの祖先要素を併せ持っています。縄文、弥生、そして後の古墳時代の東アジア系です。縄文は、数千年にわたり約1,000人の小さな集団を保っていました。</td></tr>
+        <tr><td>Gakuhari et al. 2020, <em>Communications Biology</em> 3: 437</td><td>縄文の1個体（伊川津貝塚）</td><td>縄文の1個体の全ゲノム配列で、縄文を東アジアの集団史の中に位置づけるために用いられた。</td></tr>
+        <tr><td>Gelabert et al. 2022, <em>Current Biology</em> 32</td><td>韓国・金海の三国時代の遺跡の個体</td><td>海峡の韓国側にも縄文に関連する成分を持つ北東アジア系祖先があり、朝鮮半島が同じネットワークの一部だったことを思い起こさせる。</td></tr>
+        <tr><td>Robbeets et al. 2021, <em>Nature</em> 599: 616–621</td><td>北東アジア全域の言語、考古学、古代ゲノム</td><td>農耕と、遼東地域に始まるトランスユーラシア諸語の拡散についての総合的な主張。日本はその物語の下流の一部。</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">これらのサンプルに対するアキトの座標の位置</h3>
+    <p>アキトの座標からGlobal25の古代集団平均（1,916行）までの距離。各ラベルの背後にあるサンプル数はシートに記録されていないため、各行は大きさ不明の集団平均であり、「Global25」のラベルはシート自身のものです。</p>
+
+    <table class="dist-table">
+      <thead><tr><th>参照サンプル</th><th>説明</th><th>距離</th></tr></thead>
+      <tbody>
+        <tr><td>SouthKorea_Gimhae_DaeseongDong_ThreeKingdoms.SG</td><td>加耶時代の韓国</td><td class="dist-val">0.0188</td></tr>
+        <tr><td>SouthKorea_Gimhae_YuhaRi_ThreeKingdoms.SG</td><td>加耶時代の韓国</td><td class="dist-val">0.0200</td></tr>
+        <tr><td>Japan_Honshu_Kofun.SG</td><td>古墳時代の本州</td><td class="dist-val">0.0218</td></tr>
+        <tr><td>Japan_Nagabaka_historic</td><td>宮古島、歴史時代</td><td class="dist-val">0.0423</td></tr>
+        <tr><td>China_YR_LBIA</td><td>黄河、後期青銅器〜鉄器時代</td><td class="dist-val">0.0451</td></tr>
+        <tr><td>China_YR_LN</td><td>黄河、後期新石器時代</td><td class="dist-val">0.0508</td></tr>
+        <tr><td>Korea_Changhang</td><td>韓国の新石器時代</td><td class="dist-val">0.1014</td></tr>
+      </tbody>
+    </table>
+
+    <p>混合座標に最も近い古代のサンプルは、加耶時代の韓国・金海の二人（0.019と0.020）と、古墳時代の本州（0.022）です。海峡の両側のほぼ同じ約1700年前の世界の三つのサンプルが、ほとんど重なって位置しています。使う計算機によってそれらの順序は入れ替わるので、一つのクラスターとして読むのが最善です。この結果は層構造の歴史が予測するとおりです。古墳時代の日本と加耶時代の韓国は、祖先の多くを共有していたからです。アキトがどちらかの集団の子孫であることを意味するものではありません。</p>
+
+    <p>宮古島の歴史時代の平均（ナガバカ）は0.042とさらに遠く、黄河のサンプルはそれよりも遠い位置にあります（0.045〜0.051）。黄河のサンプルは大陸の地図上の目印であって、供給源ではありません。<strong>シートには弥生時代のサンプルがない</strong>ため、弥生の層は、このデータからはまったく位置づけられません。</p>
+
+    <h3 class="sub-heading">アキトのデータが加えるもの、そして限界</h3>
+    <table class="dist-table">
+      <thead><tr><th>問い</th><th>データが示すもの</th><th>確からしさ</th></tr></thead>
+      <tbody>
+        <tr><td>最も近い既知の古代サンプルは？</td><td>金海（加耶時代の韓国）と古墳時代の本州が同点（0.019〜0.022）</td><td>参照データに基づく。近似的</td></tr>
+        <tr><td>大陸寄りのシグナルはあるか？</td><td>ある。会社の推定（中国人8.7%）と、古墳と金海のサンプルの近さに表れている。漢族の集団は、日本人や韓国人の集団よりも遠い</td><td>参照データに基づく</td></tr>
+        <tr><td>父系は、農耕時代またはそれ以降の渡来と合うか？</td><td>O1b2a1は、文献が弥生時代の渡来と結びつけている枝（層2）</td><td>仮説。一つの系統</td></tr>
+        <tr><td>弥生と古墳のサンプルのどちらに近いか？</td><td>検証不可：シートに弥生の行がない</td><td>未解決</td></tr>
+        <tr><td>各層の大きさは？</td><td>未測定：混合モデルがなく、距離は割合ではない</td><td>未解決</td></tr>
+        <tr><td>日本人と韓国人の参照集団のどちらが近いか？</td><td>同点（層1）</td><td>未解決</td></tr>
+      </tbody>
+    </table>
+
+    <div class="plain-box">
+      <span class="plain-label">簡単に言うと</span>
+      アキトのDNAは、日本の古墳時代と加耶時代の韓国の人々のそばに位置しており、それはまさに、大陸系の層を上に重ねた日本人のプロフィールが位置するはずの場所です。この比較では、それぞれの成分をどれだけ持っているかは言えず、弥生の層はデータにありません。
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>要点：</strong>公表されている歴史が予測するとおり、古墳時代と金海のクラスターに最も近い位置にあります。各層の大きさは測定していません。</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_continental" id="s_continental">
+  <div class="era-marker">
+    <span class="era-dot era-dot--mid"></span>
+   <span class="era-label">層4<br>大陸のルーツ</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>検証された中国人のラベル：住所のない大陸寄りの傾き</h2>
+<div class="story"><p>MyHeritageはアキトに<strong>中国人8.7%</strong>を割り当てており、より広い遺伝的モデリングも、大陸の東アジアへのわずかな引力を示します。彼は、平均的な日本人の参照集団より、古代の黄河の農耕民にわずかに近い位置にあります。それは、漢族、満洲族、韓国人、そしてアキトへと続く、明確な地理的な勾配に沿っています。</p><p>しかし、その大陸への引力は小さく、シミュレーション座標のうち最もノイズの多い部分を除くとさらに小さくなり、中国のどの一か所も指していません。要するに、DNAが裏づけるのは、わずかな大陸寄りの傾きであって、特定の祖先の故郷や移住の道筋ではありません。</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>わずかな大陸寄りの傾きはほぼ確実。黄河という住所は裏づけられない</p></div></div>
+<div class="curious"><p class="curious-label">発掘</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">大陸の問い</h3>
+    <p>MyHeritageは中国人8.7%と報告しています。これは検証する価値のある問いです。公表されている日本の歴史には、朝鮮海峡の韓国側から渡来した大陸の農耕民と、現代の漢族に似た人々が到来した古墳時代の後の波が含まれているからです（Cooke et al. 2021）。アイの報告書では、龍山文化の後期新石器時代の黄河の農耕民（紀元前約2300〜1800年、約4000年前）が、同じ問いの目印として使われました。同じ検証を、ここではアキトの座標に対して実行しました。</p>
+
+    <h3 class="sub-heading">検証1：大陸のほうへ傾いているか？</h3>
+    <p>各グループからGlobal25シートの黄河のサンプルまでの距離。小さいほど近いことを意味します。階段は地理が予測するとおりに並びます。最も近いのが漢族、次に満洲族、次に韓国人、次にアキト、次に日本側の集団です。</p>
+
+    <table class="dist-table">
+      <thead><tr><th>グループ</th><th>黄河・後期新石器時代まで</th><th>黄河・後期青銅器〜鉄器時代まで</th></tr></thead>
+      <tbody>
+        <tr><td>漢族（山東）</td><td class="dist-val">0.019</td><td class="dist-val">0.014</td></tr>
+        <tr><td>漢族（河南）</td><td class="dist-val">0.021</td><td class="dist-val">0.015</td></tr>
+        <tr><td>漢族（山西）</td><td class="dist-val">0.023</td><td class="dist-val">0.018</td></tr>
+        <tr><td>満洲族</td><td class="dist-val">0.024</td><td class="dist-val">0.018</td></tr>
+        <tr><td>韓国人</td><td class="dist-val">0.039</td><td class="dist-val">0.035</td></tr>
+        <tr><td><strong>アキト</strong></td><td class="dist-val"><strong>0.051</strong></td><td class="dist-val"><strong>0.045</strong></td></tr>
+        <tr><td>古墳時代の本州</td><td class="dist-val">0.063</td><td class="dist-val">0.057</td></tr>
+        <tr><td>金海（加耶時代の韓国）</td><td class="dist-val">0.063</td><td class="dist-val">0.058</td></tr>
+        <tr><td>日本人平均</td><td class="dist-val">0.066</td><td class="dist-val">0.061</td></tr>
+      </tbody>
+    </table>
+
+    <p>アキトは、日本人平均（0.051対0.066）、古墳時代の本州（0.063）、加耶時代の金海（0.063）よりも、黄河のサンプルに近い位置にあります。これは大陸寄りの傾きで、MyHeritageの中国人ラベルと同じ方向を指しています。</p>
+
+    <h3 class="sub-heading">検証2：その傾きはストレステストに耐えるか？</h3>
+    <p>25個の数字のうち最も細かいものを除いた同じ比較です。これは、計算機で作った座標の中で最も不確かな部分です：</p>
+
+    <table class="dist-table">
+      <thead><tr><th>グループ</th><th>25個の数字すべて</th><th>最も細かい数字を除く</th></tr></thead>
+      <tbody>
+        <tr><td>アキト</td><td class="dist-val">0.051</td><td class="dist-val">0.040</td></tr>
+        <tr><td>日本人平均</td><td class="dist-val">0.066</td><td class="dist-val">0.042</td></tr>
+        <tr><td>古墳時代の本州</td><td class="dist-val">0.063</td><td class="dist-val">0.045</td></tr>
+        <tr><td>金海（加耶時代の韓国）</td><td class="dist-val">0.063</td><td class="dist-val">0.046</td></tr>
+      </tbody>
+    </table>
+
+    <p>古墳時代の本州と金海に対しては、傾きは保たれます（0.040対0.045と0.046）。日本人平均に対しては、ほぼ消えます（0.040対0.042）。つまり、傾きは方向としては本物ですが小さく、座標の中で最も不確かな部分に最も強く現れています。</p>
+
+    <h3 class="sub-heading">検証3：中国東北部か、それとも黄河か？</h3>
+    <p>アキトの座標に最も近い、「中国」と表示された古代サンプル：</p>
+
+    <table class="dist-table">
+      <thead><tr><th>サンプル</th><th>説明</th><th>距離</th></tr></thead>
+      <tbody>
+        <tr><td>China_NEastAsia_Coastal_EN</td><td>新石器時代前期、北東アジア沿岸</td><td class="dist-val">0.034</td></tr>
+        <tr><td>China_YR_LBIA</td><td>黄河、後期青銅器〜鉄器時代</td><td class="dist-val">0.045</td></tr>
+        <tr><td>China_YR_LN</td><td>黄河、後期新石器時代（龍山文化）</td><td class="dist-val">0.051</td></tr>
+        <tr><td>China_YR_MN</td><td>黄河、新石器時代中期</td><td class="dist-val">0.052</td></tr>
+        <tr><td>China_Shimao_LN</td><td>石峁、後期新石器時代</td><td class="dist-val">0.058</td></tr>
+        <tr><td>China_AmurRiver_LPaleolithic</td><td>アムール川、後期旧石器時代</td><td class="dist-val">0.082</td></tr>
+        <tr><td>China_AmurRiver_Mesolithic</td><td>アムール川、中石器時代</td><td class="dist-val">0.124</td></tr>
+        <tr><td>China_AmurRiver_N</td><td>アムール川、新石器時代</td><td class="dist-val">0.141</td></tr>
+      </tbody>
+    </table>
+
+    <p>ここには、特定の住所を指すものは何もありません。最も近いのは新石器時代前期の北東アジア沿岸のサンプルで、その次に三つの時代の黄河のグループが続きます。遠い北東部の通常の代役であるアムール川のサンプルは、はるかに遠い位置にあります（0.082〜0.141）。距離の近いサンプルが、近い祖先というわけではありません。これらはすべて東アジアの地図の中央部周辺の目印であり、その地図の真ん中に近い集団は、ほぼあらゆる東アジアの集団に近いのです。</p>
+
+    <div class="insight-box">
+      <span class="insight-label">「食い違い」が実はそうではない理由</span>
+      MyHeritageの中国人8.7%と、この報告書の日本人・韓国人の近傍という答えは、異なる問いに答えています。MyHeritageは人を自社の参照クラスターに振り分け、その一つが「中国人」という名前です。この報告書は集団平均との比較です。漢族に似た、わずかな大陸寄りの傾きは、前者ではわずかな中国人の割合として、後者ではやや大陸寄りの位置として現れます。二つの結果はまさにそうなっています。どちらも、中国人の祖先の数、到来の日付、経路を数えたものではありません。
+    </div>
+
+    <div class="insight-box">
+      <span class="insight-label">何が精度を高めるか</span>
+      生ファイルから直接投影した座標が、シミュレーションのものに取って代わります。アイの報告書で使われた個体別の黄河ゲノム8個体があれば、そこで地図の中心性に従っているだけだと示した、個体ごとの順位づけの同じ検証ができます。新石器時代と青銅器時代の韓国のサンプルと遼東地域の供給源があれば、農耕の経路の問いを正しく検証できます。
+    </div>
+
+    <div class="plain-box">
+      <span class="plain-label">簡単に言うと</span>
+      アキトはわずかに大陸のほうへ傾いており、それはMyHeritageの中国人ラベルと、日本への大陸からの渡来についての公表されている歴史に合致します。データは、中国のどの地域か、いつ頃か、どの経路かを語れません。黄河の農耕民は地図上の目印であって、彼へと続く道ではありません。
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>要点：</strong>わずかな大陸寄りの傾きは、中国人8.7%のラベルと一致します。黄河や中国東北部という住所は裏づけられません。</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+  
+<div class="era-block pn-s_jomon" id="s_jomon">
+  <div class="era-marker">
+    <span class="era-dot era-dot--ancient"></span>
+    <span class="era-label">層5<br>縄文</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>もともとここにいた人々</h2>
+<div class="story"><p>農耕民が来る前、列島は縄文の人々のものでした。狩猟採集漁撈民として、1万年以上にわたって、小さく孤立した集団で暮らし、世界最古級の土器の一部を作りました。彼らは消えませんでした。その祖先は今も現代の日本人の中に流れており、極北と極南でより強く残っています。</p><p>確認できることは二つあります。彼のY染色体は、これまでに配列が解読された縄文男性のすべてに見られたタイプではありません。それはゲノムの残りの祖先についてはほとんど語りません。父系は何千もの糸のうちの一本だからです。そしてゲノム全体の座標は縄文のサンプル（約0.17）からはるかに遠く、古墳時代や加耶時代のサンプルよりずっと遠い位置にあります。これは縄文がいかに特異だったかを反映しており、彼がどれだけ少ししか縄文を持たないかを示すものではありません。</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>距離と一つの系統検査は測定済み。縄文の割合は未解決</p></div></div>
+
+<div class="curious"><p class="curious-label">発掘</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">もともとそこにいた人々</h3>
+    <p>縄文の人々は、何千年もの間、列島に暮らしていました。Cooke et al.（2021）は、その有効集団が数千年にわたって約1,000人にとどまり、大陸の集団からの深い分岐が約2万〜1万5000年前と推定しています。これは海面上昇が島々を孤立させた時期です。彼らの土器は世界で最も古いものの一つです。縄文の祖先は、現代の日本人に地域によって異なる量で残っており、北のアイヌと南の琉球人で最も顕著で、Hammer et al.（2006）は縄文に関連するY系統の最も高い頻度を、そこで見いだしました。</p>
+
+    <h3 class="sub-heading">実行できる直接の検証：縄文のY系統</h3>
+    <p>Cooke et al.は、彼らのデータセットの縄文男性3人全員が、Yハプログループ D1b1（別の場所ではD-M55と呼ばれる同じ系統）を持っていたことを見いだしました。これは現代の日本人には存在しますが、ほかの東アジア人にはほとんど見られません。アキトのファイルでは、その明確な検証ができます。ハプログループDは、系統樹の上流でハプログループE（「DE」）とマーカーを共有しており、そのマーカーはアレイに含まれているからです。</p>
+
+    <table class="dist-table">
+      <thead><tr><th>検査</th><th>結果</th><th>読み方</th></tr></thead>
+      <tbody>
+        <tr><td>DE枝を定義するマーカー</td><td>17個を読み取り、すべて祖先型</td><td>D枝ではない</td></tr>
+        <tr><td>彼自身の枝（O）を定義するマーカー</td><td>42個を読み取り、すべて派生型</td><td>O枝にある</td></tr>
+      </tbody>
+    </table>
+
+    <p>したがって、アキトの父系は縄文に関連するタイプではありません。これは測定された事実であり、一つのことしか語りません。彼のY染色体は、縄文の男性から男系で来たものではない、ということです。縄文系祖先を持つ日本人男性の多くも、ほかのY型を持っており、縄文は父系だけでなく、母方やほかのあらゆる系統を通じて貢献しています。日本でほぼ完全にD-M55であるハプログループDは、Hammer et al.で日本人男性の34.7%に見られたため、Dではない父系は、珍しいことではなく、より一般的な状況です。</p>
+
+    <h3 class="sub-heading">言えないこと</h3>
+    <p>Global25シートの縄文の参照サンプルは、アキトの座標からはるかに遠い位置にあります。縄文狩猟採集民の平均で0.168、ほかの縄文サンプル（本州の早期と中〜後期、四国の草創期と後期）で0.171〜0.175、2800年前のナガバカのサンプルで0.175です。計算機はこの点で一致しています。目安として、これは古墳時代の本州までの距離のおよそ8倍です。しかし距離は割合ではありません。ほぼすべての東アジアの人々は、この空間で縄文から遠く離れています。縄文は大陸の集団から非常に早く分かれたためで、公表されている三つの流れのモデルでは、ある集団が本物の縄文の要素を持っていても、大陸寄りの端に位置することがありえます。混合モデルは実行していないため、<strong>アキトのゲノムにおける縄文の全体的な割合は、ここでは測定されていません</strong>。MyHeritageの「日本（沖縄）」というクラスターも縄文の証拠にはなりません。それは商業的な参照グループの名前であり、南の琉球の問い、つまり沖縄特有の祖先をどれだけ持っているかには、今回の分析に含まれていない専用の琉球人の参照ゲノムが必要です。この問いは未解決のままです。</p>
+
+    <div class="plain-box">
+      <span class="plain-label">簡単に言うと</span>
+      縄文の層について測定されたのは二つです。彼の父系は縄文型ではなく、ゲノム全体の座標は、ほぼすべての東アジア系の座標と同じように、すべての縄文サンプルから遠い位置にあります。どちらも、彼の縄文の割合がどれだけかを教えてくれません。
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>要点：</strong>彼の父系は縄文型ではなく、座標はすべての縄文サンプルから遠くにあります。どちらも実際の測定ですが、どちらも縄文のパーセンテージではありません。</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_archaic" id="s_archaic">
+  <div class="era-marker">
+    <span class="era-dot era-dot--ancient"></span>
+    <span class="era-label">層6<br>古代人類</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>この頁のどの集団よりも古い</h2>
+<div class="story"><p>アフリカ以外にルーツを持つほぼすべての人が、わずかなネアンデルタール人のDNAを持っています。約5万〜6万年前の交配により、ゲノムの平均約1〜2%です。東アジアの集団は、デニソワ人のDNAのかすかな痕跡も持っています。</p><p>アキトのファイルは、公表されているネアンデルタール人様およびデニソワ人様の変異のリストと照合されました。読み取れた位置の多くで一致があり、ネアンデルタール人で233位置、デニソワ人で179位置です。情報量の多い種類の一致は、デニソワ人（17）よりネアンデルタール人（135）ではるかに多く見られます。これらは部分的な標本の数であり、祖先のパーセンテージではありません。</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>数は測定済み。古代人類由来の祖先の量は未測定</p></div></div>
+
+<div class="curious"><p class="curious-label">発掘</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">集団レベルの背景</h3>
+    <p>アフリカ以外にルーツを持つ人々は、平均しておよそ1〜2%のネアンデルタール人由来のDNAを持っています。約5万〜6万年前の交配の遺産です（Green et al. 2010; Prüfer et al. 2014）。東アジアの集団は、デニソワ人に関連する祖先のごくわずかな追加の痕跡も、1%をかなり下回る量で持っています（Browning et al. 2018）。これらは集団の性質です。</p>
+
+    <h3 class="sub-heading">アキトのファイルが示すこと</h3>
+    <p>彼の生ファイルを、Vespasiani et al.（2022）がまとめた、ヒト参照ゲノムbuild 37におけるネアンデルタール人様およびデニソワ人様の変異の公表カタログと照合しました。カタログの各位置について、確認では次の点を調べます。彼のファイルにその位置があるか、そして古代人類型の対立遺伝子を持っているか。</p>
+
+    <table class="dist-table">
+      <thead><tr><th></th><th>ネアンデルタール人カタログ</th><th>デニソワ人カタログ</th></tr></thead>
+      <tbody>
+        <tr><td>カタログの位置</td><td>88,625</td><td>140,916</td></tr>
+        <tr><td>アキトのファイルに存在する位置</td><td>1,070（1.2%）</td><td>428（0.3%）</td></tr>
+        <tr><td>古代人類型の対立遺伝子を持つ位置</td><td>233（2コピー94、1コピー139）</td><td>179（2コピー117、1コピー62）</td></tr>
+        <tr><td>カバーされているが古代人類型の対立遺伝子を持たない位置</td><td>837</td><td>249</td></tr>
+        <tr><td>古代人類型の対立遺伝子が派生型（新しい）である一致</td><td>135（2コピー23、1コピー112）</td><td>17（2コピー4、1コピー13）</td></tr>
+        <tr><td>祖先型（古く、広く共有）である一致</td><td>94</td><td>161</td></tr>
+        <tr><td>状態が不明の一致</td><td>4</td><td>1</td></tr>
+      </tbody>
+    </table>
+
+    <p>カタログの位置の大半は、そもそもファイルにありません。アレイがゲノムのごく一部しかカバーしていないため、これらは標本の数であって、合計ではありません。一致にも二つの種類があります。古代人類型の対立遺伝子が<em>派生型</em>であるとき、それは古代人類の集団に由来しうる、より新しい変異であり、これが情報量の多い種類です。<em>祖先型</em>であるとき、それはほとんどの人類が共有する古い状態なので、持っていても古代人類の特徴的なシグナルにはなりません。この観点で見ると、二つのカタログは異なって見えます。アキトのネアンデルタール人との一致233件のうち135件が情報量の多い種類であるのに対し、デニソワ人との一致179件のうち情報量の多いものは17件だけです。デニソワ人との一致は、ほとんどが祖先型の変異です。これは小さく、かすかなデニソワ人の痕跡と合致しますが、二つのカタログは大きさとカバー範囲が異なるため、数を量として比較してはいけません。</p>
+
+    <p>一部の一致は、染色体上で互いに近くに並んでいます。デニソワ人の派生型の一致4件は、すべて1コピーで、12番染色体上の約24,000塩基以内（約4080万〜4083万）に入っており、16番染色体上のカバーされたネアンデルタール人の位置10か所のうち6か所（約5710万〜5770万）は、すべて派生型の一致です。一緒に一致する隣り合った変異は、孤立した一致より示唆的ですが、一致する文字が並んでいることは、受け継いだ古代人類の領域であることの証明にはなりません。</p>
+
+    <div class="insight-box">
+      <span class="insight-label">これらの数が語れる範囲</span>
+      カタログはパプア人のゲノムから作られているため、東アジアの人々の古代人類型変異の完全なリストではありません。ファイルにない位置は、彼のゲノムにないことを意味しません。遺伝子型の品質スコアは利用できませんでした。ネアンデルタール人やデニソワ人由来の祖先のパーセンテージは計算しておらず、数から導いてはなりません。
+    </div>
+
+    <div class="plain-box">
+      <span class="plain-label">簡単に言うと</span>
+      東アジア人におけるネアンデルタール人とデニソワ人の遺産についての一般的な事実は、十分に確立されています。アキトのファイルは両方のカタログとの一致を示し、情報量の多い種類は、デニソワ人よりネアンデルタール人で多くなっています。ゲノムの部分的な標本が到達できるのは、ここまでです。量ではなく、数です。
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>要点：</strong>両方の古代人類カタログとの一致が見つかりました：情報量の多いネアンデルタール人が135、デニソワ人が17。部分的な標本の数であり、祖先のパーセンテージではありません。</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_surprises" id="s_surprises">
+  <div class="era-marker">
+    <span class="era-dot era-dot--ancient"></span>
+    <span class="era-label">注目すべき<br>発見</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>目を引く詳細</h2>
+<div class="story"><p>この報告書の大部分は、ラベルが示唆したことを裏づけています。いくつかの詳細は、もう少し詳しく見る価値があります。計算機どうしの食い違いから生じる日本人と韓国人の参照集団の同点、日本と韓国の枝にきれいに位置する父系、そして、よく知られた東アジア型の遺伝子変異を1コピーだけ持っていることです。</p><p class="sure"><span class="meter m3"><i></i><i></i><i></i></span>観察としては確か。日本人と韓国人の同点は未解決</p></div></div>
+
+<div class="curious"><p class="curious-label">発掘</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">注目に値する六つのこと</h3>
+    <table class="dist-table">
+      <thead><tr><th>発見</th><th>内容</th><th>確からしさ</th></tr></thead>
+      <tbody>
+        <tr><td>日本人と韓国人は同点</td><td>アキトは、韓国人（Antu）、韓国人、日本人から0.0255〜0.0266の位置にあります。座標のもとになった計算機どうしの食い違いはこの差より大きいため、順位づけは裏づけられません。最も細かい数字を除くと日本人が一位になります（0.018）</td><td>参照データに基づく</td></tr>
+        <tr><td>父系は縄文型ではない</td><td>DE枝のマーカー17個すべてが祖先型。Oの道筋のマーカー239個が派生型。このY型は日本と韓国で一般的で、日本人男性の約3分の1が、縄文に関連するDを持っています</td><td>直接読み取り</td></tr>
+        <tr><td>EDAR変異は2コピーではなく1コピー</td><td>rs3827760の遺伝子型はAG。この変異は東アジアで非常に一般的なので、1コピーを持つことは普通の結果であり、混合した祖先の印ではありません</td><td>直接読み取り</td></tr>
+        <tr><td>デニソワ人より多い、ネアンデルタール人の情報量の多い一致</td><td>ネアンデルタール人カタログに対する派生型対立遺伝子の一致が135、デニソワ人カタログに対しては17。カタログの大きさが異なるため、数は量ではありません</td><td>参照データに基づく</td></tr>
+        <tr><td>判定不能の位置はすべてY染色体上</td><td>ファイルには判定不能（no-call）が1,268位置あり、そのすべてがY染色体上です（Y染色体位置の15.0%）。常染色体とX染色体は完全に読み取られており、Yの判定は欠損に対して頑健です</td><td>測定済み</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:1rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>要点：</strong>二つの意外な点は、DNAではなく計算機から生じた日本人と韓国人の同点と、父系の判定がいかにきれいかということです。</span></p>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_snps" id="s_snps">
+  <div class="era-marker">
+    <span class="era-dot "></span>
+    <span class="era-label">祖先<br>SNPマーカー</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>一文字で書かれた手がかり</h2>
+<div class="story"><p>DNAの中には、一文字で書かれた手がかりがあります。アキトの生ファイルから直接読み取ったものです。最もよく研究されているもののいくつかは、大陸ごとに大きく異なります。太い髪に関わる遺伝子変異、乾いた耳垢の変異、東アジアでの明るい肌の色素沈着に関わる変異、そして、肌、目、乳糖分解酵素の遺伝子のヨーロッパ型です。</p><p>これらは推定ではなく、直接の読み取りです。すべて東アジア系祖先と一致しますが、小さな詳細が一つあります。太い髪の変異を持っているのは、2コピーではなく1コピーです。</p><p class="sure"><span class="meter m3"><i></i><i></i><i></i></span>確か。DNAから直接読み取り</p></div></div>
+
+<div class="curious"><p class="curious-label">発掘</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">主要な祖先情報遺伝子型</h3>
+    <p class="descent-note">MyHeritageの生ファイル（build 37、順方向鎖）からの直接の判定です。解釈は、公表されているアレル頻度の研究に基づいており、付録に引用しています。</p>
+
+    <div class="snp-table-wrap">
+      <table class="snp-table">
+        <thead><tr><th>rsID</th><th>遺伝子</th><th>遺伝子型</th><th>意義</th></tr></thead>
+        <tbody>
+          <tr><td class="snp-rsid">rs3827760</td><td class="snp-gene">EDAR</td><td class="snp-geno snp-found">AG</td><td class="snp-desc">東アジア型の変異（EDAR 370A。太い毛幹、多めの汗腺、シャベル型切歯に関連）は、東アジア全域で一般的で、ヨーロッパ人やアフリカ人にはほとんどありません。ここでは1コピーです（順方向鎖ではGが東アジア型の対立遺伝子）。この変異は非常に一般的なため、東アジア人のかなりの少数派が1コピーだけを持っています。</td></tr>
+          <tr><td class="snp-rsid">rs17822931</td><td class="snp-gene">ABCC11</td><td class="snp-geno snp-found">TT</td><td class="snp-desc">耳垢の遺伝子：乾いた耳垢の変異（T）が2コピー。東アジアで多数派の型で、ヨーロッパ人やアフリカ人ではまれです。わきの下のにおいが弱いことにも関連します。</td></tr>
+          <tr><td class="snp-rsid">rs671</td><td class="snp-gene">ALDH2</td><td class="snp-geno snp-found">GG</td><td class="snp-desc">一般的な型。A対立遺伝子（東アジア特有のアルコールによる顔面紅潮の変異）は持っていません。東アジアでも持たない人は多いため、持っていないことの情報量はわずかです。</td></tr>
+          <tr><td class="snp-rsid">rs1800414</td><td class="snp-gene">OCA2</td><td class="snp-geno snp-found">CC</td><td class="snp-desc">派生型対立遺伝子（His615Arg）のCを2コピー持っています。これは東アジアに限られ、そこでの明るい肌の色素沈着に関連します（Edwards et al. 2010; Donnelly et al. 2011）。</td></tr>
+          <tr><td class="snp-rsid">rs1426654</td><td class="snp-gene">SLC24A5</td><td class="snp-geno snp-found">GG</td><td class="snp-desc">ヨーロッパ系の主要な肌の明色化の遺伝子座：祖先型で、ヨーロッパと南アジア以外から予想されるとおりです。</td></tr>
+          <tr><td class="snp-rsid">rs16891982</td><td class="snp-gene">SLC45A2</td><td class="snp-geno snp-found">CC</td><td class="snp-desc">ヨーロッパ系の第二の肌の明色化の遺伝子座：こちらも祖先型です。</td></tr>
+          <tr><td class="snp-rsid">rs1042602</td><td class="snp-gene">TYR</td><td class="snp-geno snp-found">CC</td><td class="snp-desc">チロシナーゼ：祖先型です。派生型（A）対立遺伝子はヨーロッパ人に一般的で、東アジア人にはまれです。</td></tr>
+          <tr><td class="snp-rsid">rs12913832</td><td class="snp-gene">HERC2</td><td class="snp-geno snp-found">AA</td><td class="snp-desc">青い目のスイッチ：AAは祖先型の茶色い目の遺伝子型で、東アジアで普通のものです。</td></tr>
+          <tr><td class="snp-rsid">rs4988235</td><td class="snp-gene">LCT/MCM6</td><td class="snp-geno snp-found">GG</td><td class="snp-desc">ヨーロッパ型の乳糖持続性変異（A対立遺伝子）はありません。これは、乳糖持続性がまれな東アジアで普通のパターンです。</td></tr>
+          <tr><td class="snp-rsid">rs2814778</td><td class="snp-gene">DARC</td><td class="snp-geno snp-found">TT</td><td class="snp-desc">アフリカ以外の通常の型。C対立遺伝子（ダッフィー陰性）はサハラ以南のアフリカでほぼ全員が持ち、ここにはありません。</td></tr>
+          <tr><td class="snp-rsid">rs1805007</td><td class="snp-gene">MC1R</td><td class="snp-geno snp-missing">ファイルにありません</td><td class="snp-desc">赤毛の変異。この位置はMyHeritageのアレイに含まれていません。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>ファイルには、22本の番号付き染色体に560,853位置、X染色体に24,045位置、Y染色体に8,447位置が含まれています。よく研究された11の位置を確認し、10位置が存在しました。そのうち三つ（EDAR、ABCC11、OCA2）は東アジアに集中している変異を持ち、アキトはその三つすべてで東アジア型の対立遺伝子を持っています。残りの七つは、派生型の対立遺伝子ならヨーロッパ、南アジア、アフリカ系の祖先を示す遺伝子座で祖先型であり、どれもそうではありません。これらは単一の遺伝子座であるため、一部の地域からの大きな割合は除外できますが、小さな割合は除外できません。</p>
+
+    <div class="plain-box">
+      <span class="plain-label">簡単に言うと</span>
+      10位置を読み取り、すべてが東アジア系祖先と一致しました。そこには、ヨーロッパ、南アジア、アフリカの混血を示唆するものは何もありませんが、50万のうちの10文字では、小さな割合は測れません。
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>要点：</strong>単一遺伝子の手がかりは、東アジア系祖先と一致します。それらはヒントであり、測定ではありませんが、Y染色体およびゲノム全体の座標と一致しています。</span></p>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_synthesis" id="s_synthesis">
+  <div class="era-marker">
+    <span class="era-dot "></span>
+    <span class="era-label">全体像</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>海峡をまたぐ近傍にある日本人のプロフィール</h2>
+<div class="story"><p>最初にここにいた狩猟採集民、大陸から来た稲作民、そして墳丘墓と国家とともに来た後の渡来者：これが列島の公表されている歴史であり、アキトのDNAが位置づけられる枠組みです。</p><p>彼の父系は、日本と韓国に共通する枝にあります。ゲノム全体は、日本人と韓国人の集団が出会う場所にあり、古代のサンプルの中では、古墳時代の日本と加耶時代の韓国のいずれにも最も近い位置にあります。各層の大きさや、海峡のどちらの側に少し近いかは、このデータからは決まりません。</p><p class="sure"><span class="meter m2"><i></i><i></i><i></i></span>全体としてほぼ確実</p></div></div>
+
+<div class="curious"><p class="curious-label">発掘</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">完全な発掘：七つの層すべてが共に語ること</h3>
+    <p>表層では、MyHeritageはアキトを、より小さな中国寄りの割合を持つ日本人と説明しています。その下では、検証できる証拠が一つにまとまります。彼のY染色体は、日本と韓国で一般的な枝にあります。単一遺伝子の変異は東アジアと一致します。ゲノム全体の座標は、日本人と韓国人の集団が共有する近傍にあり、古代のサンプルの中では、約1700年前の古墳時代と金海のクラスターに最も近い位置にあります。</p>
+
+    <p>公表されている列島の歴史が、構造を与えてくれます。縄文の狩猟採集民、弥生の稲作民、そして古墳時代の渡来者です。アキトのデータはその歴史と矛盾せず、整合しますが、まだそれを測定してはいません。縄文のサンプルは、ほぼすべての東アジアの人からと同じように、座標空間で彼から遠く離れています。シートには弥生の行がありません。そして混合モデルは実行していないため、どの層の大きさも分かりません。</p>
+
+    <p>二つの問いが未解決のまま残っています。証拠が不明瞭だからではなく、欠けているか、同点だからです。アキトは日本人と韓国人のどちらの参照集団に近いのか（計算機どうしの食い違いが、その差より大きい）、そして琉球や沖縄に特有の祖先を持っているか（シートに参照集団がなく、「日本（沖縄）」というラベルは会社のクラスター名にすぎません）。</p>
+
+    <div class="plain-box">
+      <span class="plain-label">簡単に言うと：発掘全体を、最初から最後まで</span>
+      <p>層を上から下へ読んでいくと、ラベルから証拠へと薄くなっていきます。ラベルは、大陸寄りの割合を持つ日本人だと言います。父系は、日本と韓国の枝にあります。ゲノム全体は、日本人と韓国人の集団が出会う場所、古墳時代の日本と加耶時代の韓国のそばにあります。その下には、公表されている記録から知られるものの、アキトのDNAでは大きさを測っていない農耕民と縄文があり、さらにその下に、アフリカ以外のすべての人が共有する古代人類のかすかな痕跡があります。</p>
+      <p style="margin-top:.75rem"><span style="background-color:var(--parchment); padding:2px 5px;"><strong>要点：</strong>列島の層をなす歴史に合致する、日本人と韓国人の近傍にあるプロフィールで、父系の枝は確かです。各層の大きさと、より細かい順位づけは未解決です。</span></p>
+    </div>
+
+    <div class="insight-box insight-box--final">
+      <span class="insight-label insight-label--white">証拠の台帳</span>
+      ファイルから直接読み取り：Y染色体の枝O1b2a1（O-CTS713、派生型マーカー239個、矛盾0） · 東アジアと一致する十の単一遺伝子位置<br>
+        参照データに基づく、近似：韓国人 0.026 · 日本人 0.027（同点） · 満洲族 0.036 · 北方の漢族 0.040 · 金海 0.019 / 0.020 · 古墳時代の本州 0.022 · 縄文のサンプル 0.168–0.175<br>
+        会社の推定：日本人 91.3% · 中国人 8.7%<br>
+        古代人類の数：ネアンデルタール人との一致233（派生型135） · デニソワ人との一致179（派生型17）<br>
+        未解決：日本人と韓国人の順位 · 弥生の層 · 琉球の問い · 層の大きさ · 古代人類由来の祖先の量<br>
+        <strong>すべての距離はシミュレーション座標によるもので、どれも祖先のパーセンテージではありません</strong>
+    </div>
+</div></div>
+  </div>
+</div>
+
+<div class="era-block pn-s_methods" id="s_methods" style="border-bottom:none">
+  <div class="era-marker">
+    <span class="era-dot era-dot--special"></span>
+    <span class="era-label">付録<br>方法と<br>データ</span>
+  </div>
+  <div class="era-content">
+<div class="story-panel"><h2>測定はどのように行われたか</h2>
+<div class="story"><p>上の層のすべては、一つの生DNAファイル、五つの座標行、二つの参照シート、そして公表されているY染色体の枝の系統樹一つに支えられています。この付録は、それらと、信頼する前に行った確認、そしてどの結論が確かなもの、近似的なもの、未解決のものかの監査を一覧にします。</p></div></div>
+
+<div class="curious"><p class="curious-label">付録</p>
+<div class="curious-body">
+<h3 class="sub-heading" style="margin-top:.2rem">データセットとその出所</h3>
+    <table class="dist-table">
+      <thead><tr><th>データ</th><th>内容</th><th>どこまで信頼できるか</th></tr></thead>
+      <tbody>
+        <tr><td>生のDNAファイル</td><td>MyHeritage MHv1.0、低カバレッジ全ゲノムシーケンス、build 37、順方向鎖、タイムスタンプ2026-11-15。593,345レコード</td><td>直接の読み取り。ミトコンドリアの位置はなく、mtDNAハプログループもありません。</td></tr>
+        <tr><td>アキトの座標</td><td>四つの計算機の行（HarappaWorld、K13、K15、K36）。それぞれにスケール済みとスケール前の値があり、さらにAkito_Consensus_G25_v1_sim_scaled（RTF形式のテキストを解析）</td><td>シミュレーションであり、生ファイルから投影したものではありません。誤差の幅は数百分の一。</td></tr>
+        <tr><td>現代の参照</td><td>Global25_PCA_modern_pop_averages_scaled.txt、集団平均1,083件</td><td>集団平均。サンプル数はファイルにありません。</td></tr>
+        <tr><td>古代の参照</td><td>Global25_PCA_pop_averages_scaled.txt、集団平均1,916件</td><td>サンプル数はファイルにありません。弥生のラベルの行も、沖縄・琉球人の行もありません。</td></tr>
+        <tr><td>古代人類の照合</td><td>Neanderthal_full_audit.csv（88,625行）、Denisovan_full_audit.csv（140,916行）、Audit_summary.txt。Vespasiani et al. 2022の補足表S3とS2から作成、GRCh37、593,341件の固有のエクスポート位置に対して（重複4件）</td><td>部分的なカバー範囲。パプア人由来のカタログ。</td></tr>
+        <tr><td>Yハプログループの判定ツール</td><td>yhaplo（Poznik 2016、23andMe）、ISOGG系統樹の2016年1月4日時点のスナップショット。サンプル主体のテキスト形式のY遺伝子型に対して実行</td><td>系統樹は古く、後のリリースで枝の名前が変更されています。SNPの名前は安定しています。</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">ファイルの品質確認</h3>
+    <table class="dist-table">
+      <thead><tr><th>検査</th><th>結果</th></tr></thead>
+      <tbody>
+        <tr><td>レコード</td><td>593,345（常染色体560,853、X 24,045、Y 8,447）</td></tr>
+        <tr><td>判定不能（no-call）</td><td>1,268、すべてY染色体上（Y染色体位置の15.0%）。ほかにはなし</td></tr>
+        <tr><td>X染色体</td><td>24,045位置、ヘテロ接合の判定0（X染色体が1本であることと一致）</td></tr>
+        <tr><td>常染色体のヘテロ接合の判定</td><td>560,853のうち98,838（17.6%）。アレイが選んだ位置であり、ゲノム全体の割合ではありません</td></tr>
+        <tr><td>ミトコンドリアの位置</td><td>0</td></tr>
+        <tr><td>座標のスケーリング</td><td>スケール済みとスケール前の比は、ファイル間で次元ごとに一定であるため、すべての行が同じ形式を共有しています</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">距離の計算方法</h3>
+    <p>各距離は、座標行と集団平均行との間の、25個すべてのGlobal25の数字にわたる通常の直線（ユークリッド）距離です。小さいほど近いことを意味します。座標のうち最も不確かな端にどの結果が依存しているかを確かめるため、順位は最初の24個と最初の10個の数字でもやり直しました。計算機の行も一つずつ実行しました。混合の当てはめ、主成分のプロット、混合のパーセンテージは作成していません。</p>
+
+    <h3 class="sub-heading">座標の技術的な確認</h3>
+    <p>合意行は、丸め誤差の範囲で、K15の行の35%、K13の30%、HarappaWorldの25%、K36の10%に等しくなっています。四つの計算機の行は互いに0.010〜0.047離れています。HarappaWorldが外れ値で（ほかから0.035〜0.047）、その主な原因は25番目の最も細かい数字で、それをほぼゼロに置く一方、ほかは約−0.03に置いています。古代と現代の順位は、最初の24個と最初の10個の数字でもやり直しました。</p>
+
+    <h3 class="sub-heading">Y染色体の判定の詳細</h3>
+    <table class="dist-table">
+      <thead><tr><th>枝</th><th>派生型の状態で読み取ったマーカーの例</th><th>派生型の判定数</th></tr></thead>
+      <tbody>
+        <tr><td>O（およびそれより上流）</td><td>P186, P196, F171 …</td><td class="dist-val">42</td></tr>
+        <tr><td>O1</td><td>F265, F75, F429, F465</td><td class="dist-val">4</td></tr>
+        <tr><td>O1b</td><td>M268, P31, L463, L690 …</td><td class="dist-val">8</td></tr>
+        <tr><td>O1b2</td><td>Page92 (= F1942)</td><td class="dist-val">1</td></tr>
+        <tr><td>O1b2a</td><td>K10, F3356, F1805, F2634 …</td><td class="dist-val">8</td></tr>
+        <tr><td>O1b2a1</td><td>CTS713, CTS10341, CTS10674, CTS11723</td><td class="dist-val">4</td></tr>
+      </tbody>
+    </table>
+    <p>隣接する枝は、当然のことながら祖先型として読み取られています：M95（O1b1a1a）、L682（O1b2a2）、CTS10687（O1b2a3）、CTS562（O1b2b）。ファイルにないもの：M176、P49（O1b2）、F1204（O1b2a）、CTS11986とK7（47zマーカー）、M122（O2）。ISOGG 2016の名前を使っているのは、yhaploが同梱している系統樹がそれだからです。後の系統樹は多くのO枝の名前を変更しているため、マーカー名で検索してください。</p>
+
+    <h3 class="sub-heading">結論の監査</h3>
+    <table class="dist-table">
+      <thead><tr><th>結論</th><th>根拠</th><th>依存関係と限界</th><th>現状</th></tr></thead>
+      <tbody>
+        <tr><td>Yハプログループ O1b2a1（O-CTS713）</td><td>遺伝子型から直接読み取り</td><td>系統樹と命名法は外部のもの（ISOGG 2016）。M176、P49、CTS11986はファイルにない</td><td>確定</td></tr>
+        <tr><td>単一遺伝子のパターンは東アジアと一致</td><td>遺伝子型から直接読み取り</td><td>解釈は公表されているアレル頻度の研究に基づく</td><td>確定。遺伝子座は10個のみ</td></tr>
+        <tr><td>座標の混合は、四つの計算機の35/30/25/10の加重平均で、計算機どうしは最大0.047異なる</td><td>提供されたベクトルで測定済み</td><td>なし</td><td>確定</td></tr>
+        <tr><td>最も近い現代集団：韓国人、日本人、次に満洲族と北方の漢族</td><td>参照シート（Global25の現代集団平均）</td><td>シミュレーション座標。誤差±数百分の一</td><td>裏づけあり。日本人と韓国人の順序は不確か</td></tr>
+        <tr><td>最も近い古代のサンプル：金海、古墳時代の本州</td><td>参照シート（Global25の古代集団平均）</td><td>ラベルごとのサンプル数はシートにない。シミュレーション座標</td><td>裏づけあり。三つ組の中の順序は不確か</td></tr>
+        <tr><td>大陸の東アジアへのわずかな傾き（古墳、金海、日本人平均より黄河のサンプルに近い）</td><td>参照シート</td><td>シミュレーション座標。最も細かい数字を除くと傾きは縮む</td><td>裏づけあり。小さい</td></tr>
+        <tr><td>中国東北部または黄河流域の起源、あるいは年代や経路</td><td>裏づけなし</td><td>アムールのサンプルは遠い（0.082〜0.141）。最も近い「中国」ラベルのサンプルは、沿岸の新石器時代前期のもの</td><td>裏づけなし</td></tr>
+        <tr><td>縄文のサンプルは座標から遠い（0.168〜0.175）</td><td>参照シート</td><td>距離は割合ではない</td><td>距離としてのみ裏づけあり</td></tr>
+        <tr><td>父系は弥生時代の渡来と関連</td><td>文献（Hammer et al. 2006）</td><td>現代の分布とSTR年代推定に基づく仮説。古代のYデータは少ない</td><td>不確か</td></tr>
+        <tr><td>MyHeritage 日本人91.3% / 中国人8.7%</td><td>会社の推定</td><td>再現していない。パネル固有</td><td>ここでは検証していない</td></tr>
+        <tr><td>縄文、弥生、古墳の層の大きさ</td><td>未測定</td><td>混合モデルなし。弥生の行なし</td><td>未解決</td></tr>
+        <tr><td>沖縄または琉球人の祖先</td><td>ここでは測定不可</td><td>シートに参照集団なし</td><td>未解決</td></tr>
+        <tr><td>ネアンデルタール人233、デニソワ人179のカタログ一致（派生型は135と17）</td><td>生ファイルのカタログ照合（Vespasiani et al. 2022）</td><td>パプア人由来のカタログ。カバーされた位置は1.2%と0.3%。品質スコアなし</td><td>数としては確定</td></tr>
+        <tr><td>ネアンデルタール人またはデニソワ人由来の祖先の量</td><td>未測定</td><td>数はパーセンテージではない</td><td>未解決</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">未解決の問いに決着をつけるもの</h3>
+    <div class="insight-box">
+      <span class="insight-label">次のステップ</span>
+      生ファイルから投影した本物のGlobal25座標があれば、最大の未知数であるシミュレーション座標を取り除けます。弥生時代の参照行と、沖縄または琉球人の参照行があれば、農耕民の層と南の問いを検証できます。遺伝子型の品質スコアがあれば、古代人類の数がより明確になります。ミトコンドリアのハプログループには別の検査が必要です。ファイルにミトコンドリアの位置がないからです。
+    </div>
+
+    <h3 class="sub-heading">参考文献</h3>
+    <p>Hammer MF, Karafet TM, Park H, Omoto K, Harihara S, Stoneking M, Horai S (2006). Dual origins of the Japanese: common ground for hunter-gatherer and farmer Y chromosomes. <em>Journal of Human Genetics</em> 51: 47–58. doi:10.1007/s10038-005-0322-0.</p>
+    <p>Cooke NP, Mattiangeli V, Cassidy LM, Okazaki K, Stokes CA, Onbe S, Hatakeyama S, Machida K, Kasai K, Tomioka N, Matsumoto A, Ito M, Kojima Y, Bradley DG, Gakuhari T, Nakagome S (2021). Ancient genomics reveals tripartite origins of Japanese populations. <em>Science Advances</em> 7: eabh2419. doi:10.1126/sciadv.abh2419.</p>
+    <p>Poznik GD (2016). Identifying Y-chromosome haplogroups in arbitrarily large samples of sequenced or genotyped men. bioRxiv. doi:10.1101/088716.</p>
+    <p>Gakuhari T, et al. (2020). Ancient Jomon genome sequence analysis sheds light on migration patterns of early East Asian populations. <em>Communications Biology</em> 3: 437.</p>
+    <p>Gelabert P, et al. (2022). Northeastern Asian and Jomon-related genetic structure in the Three Kingdoms period of Gimhae, Korea. <em>Current Biology</em> 32. 金海のゲノムの出典。</p>
+    <p>Robbeets M, et al. (2021). Triangulation supports agricultural spread of the Transeurasian languages. <em>Nature</em> 599: 616–621.</p>
+    <p>Y-haplogroup O2b-SRY465 survey of Korean men. <em>Investigative Genetics</em> 2: 10. doi:10.1186/2041-2223-2-10. 31.4%という数値の出典（この報告書では著者を確認していません）。</p>
+    <p>Ning C, et al. (2020). Ancient genomes from northern China suggest links between subsistence changes and human migration. <em>Nature Communications</em> 11: 2700. 黄河の後期新石器時代の個体の出典。シートのラベルごとのサンプル数は記録されておらず、サンプルのラベルも独自には検証していません。</p>
+    <p>Yoshiura K, et al. (2006). A SNP in the ABCC11 gene is the determinant of human earwax type. <em>Nature Genetics</em> 38: 324–330.</p>
+    <p>Kamberov YG, et al. (2013). Modeling recent human evolution in mice by expression of a selected EDAR variant. <em>Cell</em> 152: 691–702.</p>
+    <p>Edwards M, et al. (2010). Association of the OCA2 polymorphism His615Arg with melanin content in East Asian populations. <em>PLoS Genetics</em> 6: e1000867. doi:10.1371/journal.pgen.1000867. Donnelly MP, et al. (2011). A global view of the OCA2-HERC2 region and pigmentation. <em>Human Genetics</em>.</p>
+    <p>Brooks PJ, et al. (2009). The alcohol flushing response: an unrecognized risk factor for esophageal cancer from alcohol consumption. <em>PLoS Medicine</em> 6: e50.</p>
+    <p>Green RE, et al. (2010). A draft sequence of the Neandertal genome. <em>Science</em> 328: 710–722. Prüfer K, et al. (2014). The complete genome sequence of a Neanderthal from the Altai Mountains. <em>Nature</em> 505: 43–49. Browning SR, et al. (2018). Analysis of human sequence data reveals two pulses of archaic Denisovan admixture. <em>Cell</em> 173: 53–61.</p>
+    <p>Global25のデータシート（Davidski、Eurogenesブログ）とVahaduoのツールを、参照の枠組みとして使用。集団平均シートには、サンプルごとの出所は記録されていません。</p>
+</div></div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
