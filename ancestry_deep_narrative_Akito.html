@@ -608,7 +608,7 @@ body{color:var(--ink)}
         <tr><td>1 · Living populations</td><td>Simulated coordinate versus Global25 modern averages</td><td>Reference-based; approximate; front-runners tied</td></tr>
         <tr><td>2 · Paternal line</td><td>Y markers read from the file, ISOGG 2016 tree</td><td>Read directly; interpretation from literature</td></tr>
         <tr><td>3 · Farmers and state-builders</td><td>Distances to Kofun, Gimhae, Nagabaka and Yellow River samples; published studies</td><td>Reference-based; Yayoi not in the sheet</td></tr>
-        <tr><td>4 · Mainland roots</td><td>Distances to Yellow River and northern East Asian samples; stress test</td><td>Reference-based; small continental lean, no specific source</td></tr>
+        <tr><td>4 · Mainland roots</td><td>Distances to Yellow River (average and eight individuals) and northern East Asian samples; stress test</td><td>Reference-based; small continental lean, no specific source</td></tr>
         <tr><td>5 · Jomon</td><td>Distances to Jomon samples; Y-marker check on the file</td><td>Distance and one lineage test; proportion open</td></tr>
         <tr><td>6 · Archaic</td><td>Catalogue check of his file against Vespasiani et al. 2022</td><td>Counts measured; amount of archaic ancestry not</td></tr>
         <tr><td>Ancestry SNPs</td><td>Ten single-gene positions from the file</td><td>Read directly</td></tr>
@@ -874,6 +874,61 @@ body{color:var(--ink)}
 
     <p>Nothing here points to a particular address. The Early Neolithic northeast Asian coastal sample is nearest, then the Yellow River groups from three periods. The Amur River samples, the usual stand-ins for the far northeast, are much further (0.082 to 0.141). A sample closer in distance is not a closer ancestor: these are all landmarks around the central part of the East Asian map, and a population nearer the middle of that map is close to nearly every East Asian group.</p>
 
+<h3 class="sub-heading">Test 4: Which Yellow River Individual Is Nearest, and Does It Mean Anything?</h3>
+    <p>The sheet’s Yellow River Late Neolithic row is an average of eight individuals from three Longshan-period sites: Haojiatai (2), Pingliangtai (4) and Wadian (2) (Ning et al. 2020). Their separate coordinates average to within 0.006 of that sheet row, so they share its coordinate space, and they allow a finer question: is Akito closer to some of the eight than to others, and would that point to a particular lineage? Distances from Akito’s coordinate to each:</p>
+
+    <table class="dist-table">
+      <thead><tr><th>Individual</th><th>Site</th><th>Catalogue class</th><th>Distance to Akito</th></tr></thead>
+      <tbody>
+        <tr><td>WD-WT1H16</td><td>Wadian</td><td>Inlier</td><td class="dist-val">0.043</td></tr>
+        <tr><td>PLTM310</td><td>Pingliangtai</td><td>Inlier</td><td class="dist-val">0.044</td></tr>
+        <tr><td>PLTM313</td><td>Pingliangtai</td><td>Inlier</td><td class="dist-val">0.047</td></tr>
+        <tr><td>PLTM311</td><td>Pingliangtai</td><td>Inlier</td><td class="dist-val">0.050</td></tr>
+        <tr><td>PLTM312</td><td>Pingliangtai</td><td>Outlier</td><td class="dist-val">0.054</td></tr>
+        <tr><td>HJTM107</td><td>Haojiatai</td><td>Inlier</td><td class="dist-val">0.058</td></tr>
+        <tr><td>HJTM109</td><td>Haojiatai</td><td>Outlier</td><td class="dist-val">0.066</td></tr>
+        <tr><td>WD-WT5M2</td><td>Wadian</td><td>Outlier</td><td class="dist-val">0.066</td></tr>
+      </tbody>
+    </table>
+
+    <p>Two features stand out. First, the order is steady: across the four calculator runs behind the coordinate (HarappaWorld, K13, K15 and K36), the same three individuals, PLTM310, WD-WT1H16 and PLTM313, always come first and PLTM311 always fourth. The four runs are four readings of the same simulation, so their agreement shows that the result is steady within this method, not that it was independently reproduced. Second, the catalogue’s “inliers”, individuals near the middle of their group, sit closer to Akito on average (0.048) than the “outliers” (0.062). The pattern is not perfectly clean: the outlier PLTM312 ranks fifth, ahead of the inlier HJTM107.</p>
+
+    <p>The outliers are far for a simple reason: they are far from everyone. Measured from the sheet’s Yellow River row, the inliers sit 0.019 to 0.023 away and the outliers 0.027 to 0.034. Being far from Akito therefore says something about those individuals, not about him. The catalogue classes are used as supplied and were not checked against the supplementary tables of the source paper.</p>
+
+    <p><strong>Does the same order appear for other groups?</strong> Almost exactly. Ranking the eight by their distance to Korean, Kofun-period Honshu, Gimhae or the Japanese average gives the same order as Akito’s (rank correlation 0.98 for each, and 0.95 for Han Henan). PLTM310 and WD-WT1H16 are simply the two individuals nearest the middle of the East Asian map, so almost every group sits closest to them. How far several groups stand from those two:</p>
+
+    <table class="dist-table">
+      <thead><tr><th>Group</th><th>To PLTM310</th><th>To WD-WT1H16</th><th>Same order as Akito’s</th></tr></thead>
+      <tbody>
+        <tr><td>Han Henan</td><td class="dist-val">0.023</td><td class="dist-val">0.025</td><td class="dist-val">0.95</td></tr>
+        <tr><td>Korean</td><td class="dist-val">0.033</td><td class="dist-val">0.034</td><td class="dist-val">0.98</td></tr>
+        <tr><td><strong>Akito</strong></td><td class="dist-val"><strong>0.044</strong></td><td class="dist-val"><strong>0.043</strong></td><td class="dist-val">—</td></tr>
+        <tr><td>Kofun-period Honshu</td><td class="dist-val">0.052</td><td class="dist-val">0.053</td><td class="dist-val">0.98</td></tr>
+        <tr><td>Gimhae (Daeseong-dong)</td><td class="dist-val">0.054</td><td class="dist-val">0.054</td><td class="dist-val">0.98</td></tr>
+        <tr><td>Japanese average</td><td class="dist-val">0.056</td><td class="dist-val">0.056</td><td class="dist-val">0.98</td></tr>
+      </tbody>
+    </table>
+
+    <p>The staircase follows geography, as in Test 1: Han Chinese nearest, then Koreans, then Akito, then Kofun-period Honshu, Gimhae and the Japanese average. Akito’s place on it is the same small continental lean found above. The individual genomes show where he stands on the ladder. They do not show a particular Yellow River thread running to him.</p>
+
+    <p><strong>Does the order survive the stress test?</strong> Not at the fine end. Without the finest-scale number, PLTM313 becomes the nearest individual and the outlier WD-WT5M2 jumps from last place to sixth. With only the ten coarsest numbers, WD-WT5M2 is the nearest of all (0.019) and the gap between inliers and outliers is gone:</p>
+
+    <table class="dist-table">
+      <thead><tr><th>Numbers used</th><th>Nearest individual</th><th>Average distance, inliers</th><th>Average distance, outliers</th></tr></thead>
+      <tbody>
+        <tr><td>All 25</td><td>WD-WT1H16 (0.043)</td><td class="dist-val">0.048</td><td class="dist-val">0.062</td></tr>
+        <tr><td>Without the finest-scale number</td><td>PLTM313 (0.038)</td><td class="dist-val">0.041</td><td class="dist-val">0.051</td></tr>
+        <tr><td>Coarsest 10 only</td><td>WD-WT5M2 (0.019)</td><td class="dist-val">0.032</td><td class="dist-val">0.034</td></tr>
+      </tbody>
+    </table>
+
+    <p>So the ranking lives in the part of the coordinate that is least certain, and it cannot support a historical claim. What Test 4 adds is a negative result: with the individual genomes in hand, the Yellow River still reads as a landmark on the map, not as a source of Akito’s ancestry.</p>
+
+    <div class="insight-box">
+      <span class="insight-label">What Can Be Said</span>
+      Quite a lot, as long as it stays modest. The Yellow River farmers of 4,000 years ago are a snapshot of the northern part of the East Asian gene pool from which later Han Chinese populations descend. Cooke et al. (2021) found that the Kofun-period arrivals in Japan resembled modern Han Chinese, so a Han-like continental element has long been part of the Japanese gene pool, and Akito’s nearness to these individuals is compatible with that. It does not say that any of these people was an ancestor of his, that a Yellow River population moved to Japan, or that he has more Yellow River ancestry than other Japanese people, and no migration route can be read from it. Confidence that Akito sits within the East Asian range, as near the Yellow River group as any East Asian population, is high; confidence in anything specific to the Yellow River is low.
+    </div>
+  
     <div class="insight-box">
       <span class="insight-label">Why the “Discrepancy” Is Not Really One</span>
       MyHeritage’s Chinese 8.7% and this report’s Japanese–Korean neighborhood answer different questions. MyHeritage sorts a person into its own reference clusters, one of which is named Chinese; the report compares him with population averages. A small Han-like continental lean would show up as a modest Chinese share in the first and as a slightly continental position in the second. That is what both show. Neither is a count of Chinese ancestors, a date of arrival, or a route.
@@ -881,7 +936,7 @@ body{color:var(--ink)}
 
     <div class="insight-box">
       <span class="insight-label">What Would Sharpen It</span>
-      A coordinate projected straight from his raw file would replace the simulated one. The eight individual Yellow River genomes used for Ai’s report would allow the same individual-by-individual ranking test, which showed there that the order simply follows centrality on the map. Korean Neolithic and Bronze Age samples and a Liaodong-region source would let the farmer-route question be tested properly.
+      A coordinate projected straight from his raw file would replace the simulated one. Korean Neolithic and Bronze Age samples and a Liaodong-region source would let the farmer-route question be tested properly.
     </div>
 
     <div class="plain-box">
@@ -1107,6 +1162,7 @@ body{color:var(--ink)}
         <tr><td>Akito coordinates</td><td>Four calculator rows (HarappaWorld, K13, K15, K36), each with scaled and unscaled values, plus Akito_Consensus_G25_v1_sim_scaled (RTF-wrapped text, parsed)</td><td>Simulated, not projected from the raw file. Margin of a few hundredths.</td></tr>
         <tr><td>Modern reference</td><td>Global25_PCA_modern_pop_averages_scaled.txt, 1,083 population averages</td><td>Population averages; sample counts not in the file.</td></tr>
         <tr><td>Ancient reference</td><td>Global25_PCA_pop_averages_scaled.txt, 1,916 population averages</td><td>Sample counts not in the file. No Yayoi-labeled or Okinawan/Ryukyuan rows.</td></tr>
+        <tr><td>Yellow River individuals</td><td>China_YR_LN_8_samples_G25.txt: eight Late Neolithic (Longshan) individuals from three sites (Haojiatai 2, Pingliangtai 4, Wadian 2), Ning et al. 2020</td><td>Their average lies 0.006 from the sheet’s China_YR_LN row. Catalogue classes as supplied; not checked against the paper’s supplementary tables.</td></tr>
         <tr><td>Archaic audit</td><td>Neanderthal_full_audit.csv (88,625 rows), Denisovan_full_audit.csv (140,916 rows) and Audit_summary.txt, built from Vespasiani et al. 2022 Supplementary S3 and S2, GRCh37, against 593,341 unique export positions (4 duplicates)</td><td>Partial coverage; Papuan-derived catalogues.</td></tr>
         <tr><td>Y-haplogroup caller</td><td>yhaplo (Poznik 2016, 23andMe), ISOGG tree snapshot 4 January 2016, run on Y genotypes in sample-major text format</td><td>Tree is dated; later releases renamed branches. SNP names are stable.</td></tr>
       </tbody>
@@ -1156,6 +1212,7 @@ body{color:var(--ink)}
         <tr><td>Nearest ancient samples: Gimhae, Kofun Honshu</td><td>Reference sheet (Global25 ancient averages)</td><td>Sample counts per label not in sheet; simulated coordinate</td><td>Supported; order within the trio uncertain</td></tr>
         <tr><td>Slight lean toward continental East Asia (nearer Yellow River samples than Kofun, Gimhae or the Japanese average)</td><td>Reference sheet</td><td>Simulated coordinate; lean shrinks without the finest-scale number</td><td>Supported; small</td></tr>
         <tr><td>Origin in northeastern China or the Yellow River basin, or a date or route</td><td>Not supported</td><td>Amur samples far (0.082–0.141); nearest Chinese-labeled sample is a coastal Early Neolithic one</td><td>Not supported</td></tr>
+        <tr><td>Nearest individual Yellow River genomes: WD-WT1H16 and PLTM310 (0.043–0.044)</td><td>Eight individual coordinates against the consensus coordinate</td><td>Same order for Korean, Kofun, Gimhae and Japanese groups; changes without the finest-scale number</td><td>Landmark only</td></tr>
         <tr><td>Jomon samples far from the coordinate (0.168–0.175)</td><td>Reference sheet</td><td>Distance is not proportion</td><td>Supported as a distance only</td></tr>
         <tr><td>Paternal line links to a Yayoi-era arrival</td><td>Literature (Hammer et al. 2006)</td><td>Modern-distribution and STR-dating hypothesis; few ancient Y data</td><td>Uncertain</td></tr>
         <tr><td>MyHeritage 91.3% Japanese / 8.7% Chinese</td><td>Company estimate</td><td>Not reproduced; panel-specific</td><td>Not tested here</td></tr>
