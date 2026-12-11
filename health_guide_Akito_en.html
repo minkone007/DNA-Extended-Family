@@ -265,10 +265,10 @@
             <p>This guide reads your raw genome independently of the earlier automated report (health_report_Akito.html), which was audited and found unreliable in several places (see Quality &amp; Evidence Notes). Every polygenic score is <strong>centred on a Japanese reference population</strong> (1000 Genomes JPT frequencies carried in the supplied audit file), so zero means typical for a Japanese man. Genotypes were re-read from your raw file and the 1,553 scored loci match (the X-linked ones are correctly counted as single copies for a man). 152 of them (10%) are A/T or C/G variants whose strand was rescued by comparing allele frequencies; unresolved loci were excluded, and the guide reports how much each score depends on the rescued ones.</p>
             <p>No high-penetrance single-gene finding is visible, and nearly every score sits close to the population average. Where your genome does lean away from average:</p>
             <ul>
-              <li><strong>One raised score, low confidence</strong> - melanoma (z +2.00), driven by two European-derived pigmentation loci that transfer poorly to Japanese; nothing else reaches the moderate or elevated tier.</li>
+              <li><strong>One raised score, low confidence</strong> - melanoma (z +2.00), driven by two European-derived pigmentation loci that transfer poorly to Japanese; nothing else reaches the moderate or elevated tier. The quantitative scores for BMI (z +1.01), LDL cholesterol (+0.71) and triglycerides (+0.52) are slightly above average and rest on only about half of the independent signals.</li>
               <li><strong>Lower-than-typical scores</strong> - height (z -1.45, the most robust score here, from 1,437 loci), Parkinson&rsquo;s disease (z -1.52) and rheumatoid arthritis (z -1.08); LRRK2 G2385R is not typed.</li>
               <li><strong>Medicine-relevant variants</strong> - one copy each of NUDT15 R139C (thiopurines), SLCO1B1 *5 (statins) and UGT1A1 *6 (irinotecan), a probable CYP2D6 *10 copy, and slower CYP1A2 caffeine clearance. These are low-pass calls: confirm with a clinical test before acting.</li>
-              <li><strong>Lipid axis</strong> - none of the strong LDL-lowering APOE alleles (&epsilon;2 haplotype) and no APOA5 Gly185Cys allele; triglyceride-raising APOA5 -1131 (one copy) and GCKR (two copies), partly offset by an LPL gain-of-function copy; PNPLA3 I148M is absent. The 9p21 coronary risk haplotype is homozygous, yet the centred coronary score is slightly below average.</li>
+              <li><strong>Lipid axis</strong> - none of the strong LDL-lowering APOE alleles (&epsilon;2 haplotype) and no APOA5 Gly185Cys allele; triglyceride-raising APOA5 -1131 (one copy) and GCKR (two copies), partly offset by an LPL gain-of-function copy; the combined LDL and triglyceride scores are close to typical; PNPLA3 I148M is absent. The 9p21 coronary risk haplotype is homozygous, yet the centred coronary score is slightly below average.</li>
               <li><strong>Rare-variant screen</strong> - a ClinVar check of the 535 usable overlapping sites found no valid pathogenic allele carried; that covers only a small part of the genome, so it is reassurance about those sites, not a clean bill of health.</li>
               <li><strong>Not assessable on this file</strong> - APOE &epsilon;4 (rs429358 missing; &epsilon;2 absent and both proxies negative), CYP2C19 *2, DPYD main variants, HLA drug alleles, BRCA1/2 and other rare variants.</li>
             </ul>
@@ -276,7 +276,7 @@
           </div>
           <div class="zchart">
             <h3 class="zchart-title">Where your genetic scores fall</h3>
-            <p class="zchart-note">Each dot is your score for one condition against a Japanese reference, where zero is typical and the shaded band is the typical range (within one standard deviation). A hollow ring shows the score without its strongest single locus: when ring and dot disagree, the score rests on one locus and deserves less weight. Alzheimer&rsquo;s disease is not shown because its score cannot include APOE &epsilon;4; breast, ovarian, endometrial and osteoporosis groups are not interpreted for you.</p>
+            <p class="zchart-note">Each dot is your score for one condition against a Japanese reference, where zero is typical and the shaded band is the typical range (within one standard deviation). A hollow ring shows the score without its strongest single locus: when ring and dot disagree, the score rests on one locus and deserves less weight. BMI, LDL cholesterol and triglycerides come from a different source (a combined Korean and Japanese meta-analysis, Quality note 7), cover only part of the signal, and LDL alone carries a ring. Alzheimer&rsquo;s disease is not shown because its score cannot include APOE &epsilon;4; breast, ovarian, endometrial and osteoporosis groups are not interpreted for you.</p>
             <div class="zrow">
               <span class="zrow-name">Melanoma</span>
               <div class="zstrip-track">
@@ -286,6 +286,15 @@
                 <span class="zstrip-dot" style="left:83.4%;background:var(--risk-moderate)" title="z +2.00"></span>
               </div>
               <span class="zrow-z">+2.00</span>
+            </div>
+            <div class="zrow">
+              <span class="zrow-name">BMI</span>
+              <div class="zstrip-track">
+                <span class="zstrip-band"></span>
+                <span class="zstrip-tick"></span>
+                <span class="zstrip-dot" style="left:66.7%;background:var(--blue)" title="z +1.01"></span>
+              </div>
+              <span class="zrow-z">+1.01</span>
             </div>
             <div class="zrow">
               <span class="zrow-name">Gout</span>
@@ -318,6 +327,16 @@
               <span class="zrow-z">+0.75</span>
             </div>
             <div class="zrow">
+              <span class="zrow-name">LDL Cholesterol</span>
+              <div class="zstrip-track">
+                <span class="zstrip-band"></span>
+                <span class="zstrip-tick"></span>
+                <span class="zstrip-ring" style="left:70.3%;color:var(--blue)" title="without the most influential locus: z +1.23"></span>
+                <span class="zstrip-dot" style="left:61.9%;background:var(--blue)" title="z +0.71"></span>
+              </div>
+              <span class="zrow-z">+0.71</span>
+            </div>
+            <div class="zrow">
               <span class="zrow-name">Migraine</span>
               <div class="zstrip-track">
                 <span class="zstrip-band"></span>
@@ -334,6 +353,15 @@
                 <span class="zstrip-tick"></span>
                 <span class="zstrip-ring" style="left:52.8%;color:var(--blue)" title="without the strongest locus: z +0.17"></span>
                 <span class="zstrip-dot" style="left:58.6%;background:var(--blue)" title="z +0.52"></span>
+              </div>
+              <span class="zrow-z">+0.52</span>
+            </div>
+            <div class="zrow">
+              <span class="zrow-name">Triglycerides</span>
+              <div class="zstrip-track">
+                <span class="zstrip-band"></span>
+                <span class="zstrip-tick"></span>
+                <span class="zstrip-dot" style="left:58.7%;background:var(--blue)" title="z +0.52"></span>
               </div>
               <span class="zrow-z">+0.52</span>
             </div>
@@ -1321,10 +1349,10 @@
         <section class="report-section" id="s_cardio">
           <h2 class="section-heading">Cardiovascular Health</h2>
           <div class="trait-row" id="n_ldl_apoe">
-            <div class="trait-spine" style="color:var(--ink-3)">
+            <div class="trait-spine" style="color:var(--blue)">
               <span class="spine-dot"></span>
               <span class="spine-line"></span>
-              <span class="spine-risk">No &epsilon;2 allele; &epsilon;4 unresolved (both proxies negative)</span>
+              <span class="spine-risk">Slightly above average (z +0.71); no &epsilon;2 allele; &epsilon;4 unresolved</span>
             </div>
             <div class="trait-content">
               <h3 class="trait-title">LDL Cholesterol &amp; APOE</h3>
@@ -1335,12 +1363,34 @@
                     <p>LDL cholesterol is 50-80% heritable. The APOE locus is the largest common effect, followed by <em>SORT1/CELSR2, PCSK9, LDLR</em> and <em>APOB</em>; <em>LPA</em> variants set lipoprotein(a) levels, an inherited and largely diet-independent risk factor.</p>
                   </div>
                 </div>
+                <div class="zstrips">
+                  <div class="zstrip">
+                    <div class="zstrip-name">
+                      <span>LDL cholesterol</span>
+                      <span>z +0.71 &middot; 76th percentile &middot; 72 loci</span>
+                    </div>
+                    <div class="zstrip-track">
+                      <span class="zstrip-band"></span>
+                      <span class="zstrip-tick"></span>
+                      <span class="zstrip-ring" style="left:70.3%;color:var(--blue)" title="without the most influential locus (rs1160985): z +1.22"></span>
+                      <span class="zstrip-dot" style="left:61.9%;background:var(--blue)" title="z +0.71"></span>
+                    </div>
+                  </div>
+                  <div class="zstrip-scale">
+                    <span>lower than typical</span>
+                    <span>typical Japanese range</span>
+                    <span>higher than typical</span>
+                  </div>
+                  <div class="zstrip-key">Filled dot: your score. Hollow ring: your score without its most influential single locus.</div>
+                </div>
                 <div class="narrative-unit narrative-unit--gwas">
                   <div class="narrative-kicker">Genetic Prediction</div>
                   <div class="narrative-text">
                     <p><strong>Genotype:</strong> rs7412 is CC, which means <strong>no &epsilon;2 allele</strong> (the &epsilon;2-defining allele is T). rs429358, the second APOE marker, is not on your file, so &epsilon;3/&epsilon;3 cannot be told apart from &epsilon;3/&epsilon;4 directly.</p>
                     <p>Both &epsilon;4 proxies are homozygous for the non-&epsilon;4 allele (APOC1 rs4420638 AA, TOMM40 rs2075650 AA), which makes &epsilon;4 unlikely but does not exclude it, since the proxies track &epsilon;4 less tightly in Japanese than in Europeans. You carry one copy of the Lp(a)-raising C allele at LPA rs3798220 (CT).</p>
                     <p><strong>Large-cohort check:</strong> in a combined Korean and Japanese study of about 251,000 people, the variants that tag the &epsilon;2 haplotype (rs7412 T, with rs72654473 A and rs141622900 A, which are the same haplotype) lower LDL by about 0.5 standard deviations per copy in both cohorts, and a separate APOC1-region variant (rs445925 A) by about 0.25 to 0.4. You are homozygous for the common allele at all four (CC, CC, GG, GG), so you carry none of these LDL-lowering alleles. The two cohorts use slightly different SD-type scales, and these are cohort effect sizes, not a prediction of your own LDL.</p>
+                    <p><strong>Centred score (KoGES-BBJ meta-analysis, Japanese reference):</strong> z +0.71, 76th percentile, across 72 independent loci; a second East Asian reference gives z +0.95. The &epsilon;2 haplotype enters as one locus (approximate betas, flagged), and you carry none of it. Because &epsilon;2 carriers lower the reference average and widen its spread, including it moves your score from about +1.04 to +0.71. The most influential locus is rs1160985 in the APOE-TOMM40 region (you carry two LDL-lowering T alleles); without it the score is +1.22, and without the loci whose strand was inferred it is +0.60.</p>
+                    <p><strong>Coverage:</strong> your file can represent 72 of 158 independent signals. The other 86 carry 61% of the summed effect size, including strong signals near PCSK9 and APOB, and cannot be scored. A third &epsilon;4-region variant (rs56131196, GG) stands in for rs429358 in the score (r&sup2; 0.9 in the Japanese reference); that is a statistical inference, not an &epsilon;4 call, so &epsilon;4 stays unresolved.</p>
                   </div>
                 </div>
                 <div class="marker-votes">
@@ -1453,18 +1503,18 @@
                 <div class="narrative-unit narrative-unit--deep">
                   <div class="narrative-kicker">Interpretation &amp; Limits</div>
                   <div class="narrative-text">
-                    <p>LDL is a quantitative trait, so no centred score is shown. A lipid panel outranks any genotype; an Lp(a) measurement is worth having once because it is mostly genetic and was not directly measured here.</p>
+                    <p>The centred score covers common variants only and is a position in a Japanese reference, not a predicted LDL value. A lipid panel outranks any genotype; an Lp(a) measurement is worth having once because it is mostly genetic and was not directly measured here.</p>
                   </div>
-                  <p class="evidence"><strong>Evidence:</strong> APOE allele definitions (rs7412, rs429358); hand-checked SORT1, PCSK9 and LPA markers; the earlier report&rsquo;s rs7412 reading was checked against the pipeline source (trait_synthesizer.py, CHOLESTEROL_SNPS).</p>
+                  <p class="evidence"><strong>Evidence:</strong> APOE allele definitions (rs7412, rs429358); hand-checked SORT1, PCSK9 and LPA markers; the earlier report&rsquo;s rs7412 reading was checked against the pipeline source (trait_synthesizer.py, CHOLESTEROL_SNPS); centred score from the KoGES-BBJ meta-analysis with LD clumping (Quality note 7).</p>
                 </div>
               </div>
             </div>
           </div>
           <div class="trait-row" id="n_triglycerides">
-            <div class="trait-spine" style="color:var(--ink-3)">
+            <div class="trait-spine" style="color:var(--blue)">
               <span class="spine-dot"></span>
               <span class="spine-line"></span>
-              <span class="spine-risk">Mild tendency (APOA5 one copy, GCKR two copies); no centred score</span>
+              <span class="spine-risk">Slightly above average (z +0.52); APOA5 one copy, GCKR two copies</span>
             </div>
             <div class="trait-content">
               <h3 class="trait-title">Triglycerides</h3>
@@ -1475,11 +1525,32 @@
                     <p>Triglycerides are 40-60% heritable. <em>APOA5</em> (-1131T&gt;C) is the dominant common locus, followed by <em>GCKR</em> P446L, <em>APOC3</em>, <em>LPL</em> and <em>MLXIPL</em>. Diet, alcohol and body weight interact strongly with them.</p>
                   </div>
                 </div>
+                <div class="zstrips">
+                  <div class="zstrip">
+                    <div class="zstrip-name">
+                      <span>Triglycerides</span>
+                      <span>z +0.52 &middot; 70th percentile &middot; 89 loci</span>
+                    </div>
+                    <div class="zstrip-track">
+                      <span class="zstrip-band"></span>
+                      <span class="zstrip-tick"></span>
+                      <span class="zstrip-dot" style="left:58.7%;background:var(--blue)" title="z +0.52"></span>
+                    </div>
+                  </div>
+                  <div class="zstrip-scale">
+                    <span>lower than typical</span>
+                    <span>typical Japanese range</span>
+                    <span>higher than typical</span>
+                  </div>
+                  <div class="zstrip-key">Filled dot: your score. No hollow ring is drawn: the analysis recorded how far the most influential locus moves this score (0.41), not in which direction.</div>
+                </div>
                 <div class="narrative-unit narrative-unit--gwas">
                   <div class="narrative-kicker">Genetic Prediction</div>
                   <div class="narrative-text">
-                    <p><strong>Markers:</strong> one copy of the triglyceride-raising G allele at APOA5 rs662799 (rs651821 CT is the same -1131 haplotype, so it counts once), one at the nearby, partly overlapping rs964184, none of the APOA5 Gly185Cys allele (rs2075291 CC), and two copies of the GCKR T allele (rs1260326 TT), which raises triglycerides while lowering fasting glucose. LPL rs328 is GC, one copy of the gain-of-function S447X allele (G), which lowers triglycerides. Net: a mild raised tendency, not a score.</p>
+                    <p><strong>Markers:</strong> one copy of the triglyceride-raising G allele at APOA5 rs662799 (rs651821 CT is the same -1131 haplotype, so it counts once), one at the nearby, partly overlapping rs964184, none of the APOA5 Gly185Cys allele (rs2075291 CC), and two copies of the GCKR T allele (rs1260326 TT), which raises triglycerides while lowering fasting glucose. LPL rs328 is GC, one copy of the gain-of-function S447X allele (G), which lowers triglycerides. Net: a mild raised tendency.</p>
                     <p><strong>Large-cohort check:</strong> in the combined Korean and Japanese study (about 251,000 people) the -1131 haplotype raises triglycerides by about 0.22 to 0.28 SD per copy and Gly185Cys by about 0.3 to 0.4 SD per copy, in both cohorts. You carry one copy of the first and none of the second. These are cohort effect sizes, not a prediction of your own triglycerides.</p>
+                    <p><strong>Centred score (KoGES-BBJ meta-analysis, Japanese reference):</strong> z +0.52, 70th percentile, across 89 independent loci; a second East Asian reference gives z +0.92. The -1131 haplotype (rs651821 CT) is scored as one locus with an approximate beta, and the score is +0.41 without it. Without the loci whose strand was inferred it is +0.21, and the most influential locus (rs1059611, in the LPL region) moves it by 0.41, so treat the exact number as soft.</p>
+                    <p><strong>Coverage:</strong> your file can represent 89 of 217 independent signals. The other 128 carry 69% of the summed effect size, including the rarest and strongest APOA5-region signals, which are not on your file. Your rs2075291 result (CC, no Gly185Cys allele) is reported above as a marker but is not used as a stand-in in the score.</p>
                   </div>
                 </div>
                 <div class="marker-votes">
@@ -1564,9 +1635,9 @@
                 <div class="narrative-unit narrative-unit--deep">
                   <div class="narrative-kicker">Interpretation &amp; Limits</div>
                   <div class="narrative-text">
-                    <p>A fasting lipid panel is the real test. The earlier report called this &ldquo;Elevated triglyceride tendency, 6 of 6 markers agree&rdquo; from an uncentred sum (&ldquo;PGS +151.6&rdquo;); the direction is plausible but the size was not measured.</p>
+                    <p>A fasting lipid panel is the real test. The earlier report called this &ldquo;Elevated triglyceride tendency, 6 of 6 markers agree&rdquo; from an uncentred sum (&ldquo;PGS +151.6&rdquo;); the direction was plausible, and the centred score above now puts the size at slightly above average.</p>
                   </div>
-                  <p class="evidence"><strong>Evidence:</strong> APOA5, GCKR, LPL allele definitions; genotypes from the raw file; GWAS Catalog triglyceride rows not centred.</p>
+                  <p class="evidence"><strong>Evidence:</strong> APOA5, GCKR, LPL allele definitions; genotypes from the raw file; centred score from the KoGES-BBJ meta-analysis with LD clumping (Quality note 7).</p>
                 </div>
               </div>
             </div>
@@ -2364,10 +2435,10 @@
             </div>
           </div>
           <div class="trait-row" id="n_bmi">
-            <div class="trait-spine" style="color:var(--ink-3)">
+            <div class="trait-spine" style="color:var(--blue)">
               <span class="spine-dot"></span>
               <span class="spine-line"></span>
-              <span class="spine-risk">Modest signals only (no centred score yet)</span>
+              <span class="spine-risk">Slightly above average (z +1.01); one FTO risk copy</span>
             </div>
             <div class="trait-content">
               <h3 class="trait-title">Body Weight &amp; BMI</h3>
@@ -2378,10 +2449,31 @@
                     <p>BMI is 40-70% heritable. <em>FTO</em> and <em>MC4R</em> are the strongest common loci in Europeans; effects are smaller in East Asians and modifiable by physical activity.</p>
                   </div>
                 </div>
+                <div class="zstrips">
+                  <div class="zstrip">
+                    <div class="zstrip-name">
+                      <span>Body mass index</span>
+                      <span>z +1.01 &middot; 84th percentile &middot; 137 loci</span>
+                    </div>
+                    <div class="zstrip-track">
+                      <span class="zstrip-band"></span>
+                      <span class="zstrip-tick"></span>
+                      <span class="zstrip-dot" style="left:66.7%;background:var(--blue)" title="z +1.01"></span>
+                    </div>
+                  </div>
+                  <div class="zstrip-scale">
+                    <span>lower than typical</span>
+                    <span>typical Japanese range</span>
+                    <span>higher than typical</span>
+                  </div>
+                  <div class="zstrip-key">Filled dot: your score. No hollow ring is drawn: the analysis recorded how far the most influential locus moves this score (0.67), not in which direction.</div>
+                </div>
                 <div class="narrative-unit narrative-unit--gwas">
                   <div class="narrative-kicker">Genetic Prediction</div>
                   <div class="narrative-text">
-                    <p><strong>Markers:</strong> FTO rs9939609 is AT (one copy of the BMI-raising A allele) and rs8050136 is AC (one copy of A); <em>MC4R</em> rs17782313 is TT (none of the risk C allele). No centred score is computed because BMI is a quantitative trait and the reference frequencies are not in the audit file.</p>
+                    <p><strong>Markers:</strong> FTO rs9939609 is AT (one copy of the BMI-raising A allele) and rs8050136 is AC (one copy of A); <em>MC4R</em> rs17782313 is TT (none of the risk C allele).</p>
+                    <p><strong>Centred score (KoGES-BBJ meta-analysis, Japanese reference):</strong> z +1.01, 84th percentile, across 137 independent loci. A second East Asian reference gives z +0.66, and the score is +1.05 without the loci whose strand had to be inferred, so it sits at the upper edge of the typical range rather than clearly above it. It rests more on single loci than the other scores here: the most influential one (rs11904365, a proxy for a chromosome 2 signal) moves it by 0.67. These are cohort effect sizes in standard-deviation units, not a prediction of your own BMI.</p>
+                    <p><strong>Coverage:</strong> your file can represent 137 of 275 independent signals. The rest, which carry 53% of the summed effect size, are not on your file and have no close proxy, so the score describes common variation only.</p>
                   </div>
                 </div>
                 <div class="marker-votes">
@@ -2427,7 +2519,7 @@
                 <div class="narrative-unit narrative-unit--deep">
                   <div class="narrative-kicker">Deeper Analysis</div>
                   <div class="narrative-text">
-                    <p>The FTO effect is about 0.3-0.4 kg/m&sup2; per allele in Europeans and attenuates with regular physical activity. The earlier report called the BMI tendency &ldquo;Elevated, 7 of 7 markers agree&rdquo; from an uncentred sum (&ldquo;PGS +494.7&rdquo;); several of those markers are protective or neutral in your genotype and the sum cannot be interpreted.</p>
+                    <p>The FTO effect is about 0.3-0.4 kg/m&sup2; per allele in Europeans and attenuates with regular physical activity. The earlier report called the BMI tendency &ldquo;Elevated, 7 of 7 markers agree&rdquo; from an uncentred sum (&ldquo;PGS +494.7&rdquo;); several of those markers are protective or neutral in your genotype and the sum could not be interpreted. The centred score above replaces it and is only slightly above average.</p>
                   </div>
                 </div>
                 <div class="narrative-unit narrative-unit--deep">
@@ -2439,9 +2531,9 @@
                 <div class="narrative-unit narrative-unit--deep">
                   <div class="narrative-kicker">Interpretation &amp; Limits</div>
                   <div class="narrative-text">
-                    <p>Actual body weight is shaped far more by diet and activity than by these markers.</p>
+                    <p>Actual body weight is shaped far more by diet and activity than by these markers. Effect sizes are standardised units from a combined Korean and Japanese study (two slightly different phenotype scales), so the score is a position in a Japanese reference, not kilograms or BMI points.</p>
                   </div>
-                  <p class="evidence"><strong>Evidence:</strong> FTO and MC4R allele directions from published BMI GWAS; genotypes from the raw file; no centred score.</p>
+                  <p class="evidence"><strong>Evidence:</strong> FTO and MC4R allele directions from published BMI GWAS; genotypes from the raw file; centred score from the KoGES-BBJ meta-analysis with LD clumping (Quality note 7).</p>
                 </div>
               </div>
             </div>
@@ -5308,6 +5400,33 @@
                   <td>69%</td>
                   <td>One locus dominates</td>
                 </tr>
+                              <tr>
+                  <td>BMI (KoGES-BBJ)</td>
+                  <td>137</td>
+                  <td>+1.01</td>
+                  <td>not recorded (shift 0.67)</td>
+                  <td>+1.05</td>
+                  <td>4%</td>
+                  <td>Shown; no ring</td>
+                </tr>
+                <tr>
+                  <td>LDL cholesterol (KoGES-BBJ)</td>
+                  <td>72</td>
+                  <td>+0.71</td>
+                  <td>+1.22</td>
+                  <td>+0.60</td>
+                  <td>15%</td>
+                  <td>Shown</td>
+                </tr>
+                <tr>
+                  <td>Triglycerides (KoGES-BBJ)</td>
+                  <td>89</td>
+                  <td>+0.52</td>
+                  <td>not recorded (shift 0.41)</td>
+                  <td>+0.21</td>
+                  <td>6%</td>
+                  <td>Shown; no ring</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -5344,7 +5463,7 @@
               </tbody>
             </table>
           </div>
-          <h3 class="q-h">7. KoGES-BBJ meta-analysis audit (BMI, LDL, triglycerides; no scores yet)</h3>
+          <h3 class="q-h">7. KoGES-BBJ meta-analysis audit and centred scores (BMI, LDL, triglycerides)</h3>
           <div class="audit-wrap">
             <table class="audit-table">
               <thead>
@@ -5378,10 +5497,27 @@
                   <td>Scales</td>
                   <td>BBJ phenotypes are Z-scored (LDL-C) or log-transformed then Z-scored (triglycerides); KoGES uses rank-based inverse-normal transformation. Effects are SD-type but not identical, and are not changes in mg/dL or kg/m2.</td>
                 </tr>
-                <tr>
-                  <td>Still pending</td>
-                  <td>LD clumping with a Japanese or East Asian 1000 Genomes GRCh37 reference (JPT n = 104 primary, EAS n = 504 sensitivity), then scoring. Until then the BMI, LDL and triglyceride cards show marker panels, not centred scores.</td>
+                                <tr>
+                  <td>LD clumping and scoring</td>
+                  <td>Significant variants (p &lt; 5e-8) were clumped greedily by p-value (r&sup2; &lt; 0.1, 5 Mb window, the paper&rsquo;s setting) against 1000 Genomes Phase 3 GRCh37, JPT (n = 104) as primary and EAS (n = 504) as sensitivity. Each locus is represented by its lead variant if it is on your file, otherwise by the best proxy on the file (r&sup2; &ge; 0.8 within 250 kb, using the proxy&rsquo;s own beta); a variant can represent only one locus. The score is the sum of beta &times; your dose of the effect allele, centred against the same score in every reference individual. All 298 scored loci (137, 72, 89) match your raw genotypes.</td>
                 </tr>
+                <tr>
+                  <td>Results (JPT primary / EAS sensitivity)</td>
+                  <td>BMI z +1.01 / +0.66; LDL z +0.71 / +0.95; triglycerides z +0.52 / +0.92. Leads only: +0.21, -0.17, +0.19. Without strand-inferred (palindromic) loci: +1.05, +0.60, +0.21. Largest single-locus shift: 0.67, 0.51, 0.41. A 500 kb clumping window gives +1.32, +0.70, +0.11, but it splits long-range LD regions (the major histocompatibility region and 11q23) and leaves loci with r&sup2; up to 0.79, 0.55 and 0.95 in the score, so the 5 Mb setting (largest r&sup2; between scored loci 0.16, 0.19, 0.13) is used.</td>
+                </tr>
+                <tr>
+                  <td>Coverage</td>
+                  <td>Scored loci: 137 of 275 BMI, 72 of 158 LDL and 89 of 217 triglyceride independent signals. Unrepresented signals carry 53%, 61% and 69% of the summed lead effect size, and a further 38, 32 and 34 significant variants are absent from 1000 Genomes and could not be clumped or centred. The strongest signals are mostly rare imputed variants that your file does not contain (the APOE &epsilon;2-region haplotype is scored; PCSK9, APOB and rare APOA5 variants are not). The scores therefore describe common variation only.</td>
+                </tr>
+                <tr>
+                  <td>Reconstructed betas</td>
+                  <td>The 10 LDL and 7 triglyceride variants with an undefined beta enter through approximate betas and are flagged. They form one scored locus each (the APOE &epsilon;2 haplotype, where you carry no &epsilon;2 allele, and the APOA5 -1131 haplotype, one copy). A first run that silently omitted them gave LDL z +1.04 and triglyceride z -0.07; the figures above include them.</td>
+                </tr>
+                <tr>
+                  <td>Limits</td>
+                  <td>JPT has only 104 people, so percentiles have about 1% resolution and rare-variant LD is noisy; the EAS panel (several East Asian populations) gives a higher z by 0.2 to 0.4 for all three traits. Palindromic variants are accepted on a direct allele match with strand assumed consistent. Effects are SD-type but come from two different phenotype scales, and the scores are standardised positions, not predicted BMI, LDL or triglyceride values. About 10% of proxies carry a beta of opposite sign to their lead, as expected when alleles are negatively correlated; signed LD was not output to confirm this.</td>
+                </tr>
+
               </tbody>
             </table>
           </div>
@@ -5415,7 +5551,11 @@
                   <td>SNPedia</td>
                   <td>The earlier report cites &quot;SNPedia 2025&quot; (offline SQLite). Not used for any finding here.</td>
                 </tr>
-                <tr>
+                                <tr>
+                  <td>KoGES-BBJ scoring</td>
+                  <td>Zenodo 7042518 meta-analysis files (BMI, LDL, TG); 1000 Genomes Phase 3 GRCh37 (JPT, EAS) genotypes and sample panel; clump_and_score_koges_bbj_v4.py (31 synthetic self-test checks, then run on the real files); reconstructed betas from the missing-beta audit. Versions v1 to v3 are kept; v1 to v3 counted missing reference calls as reference genotypes and ran without the reconstruction table when its path was wrong, both fixed in v4.</td>
+                </tr>
+<tr>
                   <td>Scripts</td>
                   <td>run_pipeline.py (945 lines) and trait_synthesizer.py (1,592 lines) as supplied; scoring reimplemented independently here and matched the audit file exactly.</td>
                 </tr>
